@@ -76,18 +76,18 @@ ifest15/
 ## Panduan Instalasi Lokal
 
 ### Prasyarat
-- PHP `>= 8.2` (teruji pada `8.3` dengan `ext-gd`, `ext-zip`, `ext-pdo_sqlite` / `ext-pdo_mysql`, `ext-mbstring`, `ext-openssl`, `ext-fileinfo`)
+- PHP `>= 8.2` (teruji pada `8.3` dengan `ext-gd`, `ext-zip`, `ext-pdo_sqlite` / `ext-pdo_mysql`, `ext-mbstring`, `ext-openssl`, `ext-fileinfo`, `ext-dom`, `ext-xml`, `ext-xmlreader`, `ext-xmlwriter`, `ext-simplexml`, `ext-iconv`, `ext-zlib`)
 - Composer
-- Node.js `>= 20` dan npm
+- Node.js `^20.19.0` atau `>= 22.12.0` dan npm
 
 ### Langkah Pemasangan
 
 ```bash
 composer install
-npm ci
-npm run build
 cp .env.example .env
 php artisan key:generate
+npm ci
+npm run build
 ```
 
 Atur koneksi basis data di `.env`:
