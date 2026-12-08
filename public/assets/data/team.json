@@ -1,0 +1,129 @@
+[
+    {
+        "bidang": "Pengurus Harian",
+        "koordinator": {
+            "nama": "Alegra Bone Fasia Samosir",
+            "img": ""
+        },
+        "anggota": [
+            { "nama": "Daniel Nomorisa", "img": "" },
+            { "nama": "Tabita Adventina Omegasari", "img": "" }
+        ]
+    },
+    {
+        "bidang": "Acara",
+        "koordinator": {
+            "nama": "Natasya Yosepha Devianica Br Sitepu",
+            "img": ""
+        },
+        "anggota": [
+            { "nama": "R Haryo Adhitio Prabowo", "img": "" },
+            { "nama": "Petrus Leonidas Cokrodiharjo", "img": "" },
+            { "nama": "Clarence Valencia", "img": "" },
+            { "nama": "Gustav Adam Athar Rakhman", "img": "" },
+            { "nama": "Tristan Hengtie Linardi", "img": "" },
+            { "nama": "Karina Felisitas Lolong", "img": "" },
+            { "nama": "Reynard Justin Wibisana", "img": "" }
+        ]
+    },
+    {
+        "bidang": "Multimedia dan Dokumentasi",
+        "koordinator": {
+            "nama": "Aldiondra Ahira Saputra",
+            "img": ""
+        },
+        "anggota": [
+            {
+                "nama": "Raymundus Epifani Mahendra Bayuaji B. N.",
+                "img": ""
+            },
+            { "nama": "Kadek Yudi Darmawan", "img": "" },
+            { "nama": "Tegar Bima Samudra", "img": "" },
+            { "nama": "Maximillian Marveloise Tristiandika", "img": "" },
+            { "nama": "Vandeco Windy Danarta", "img": "" },
+            { "nama": "Amaragathi Gandhes Nrpaduhita Hendartanto", "img": "" },
+            { "nama": "Jonea Satwika Ardra", "img": "" },
+            { "nama": "Hadriel Pascale Pagilalo", "img": "" },
+            { "nama": "Iwang Petra Dheerendra", "img": "" }
+        ]
+    },
+    {
+        "bidang": "Sekretariat",
+        "koordinator": {
+            "nama": "Rhexsen Thenzie",
+            "img": ""
+        },
+        "anggota": [
+            { "nama": "Catharina Cindy Setiawati", "img": "" },
+            { "nama": "Devina Neisya Setiadi", "img": "" },
+            { "nama": "Elizabeth Edina Laksawana", "img": "" },
+            { "nama": "Willy Susanto", "img": "" },
+            { "nama": "Riandy Johansen Tengker", "img": "" },
+            { "nama": "Silvanus Febrianesha Widyatama", "img": "" },
+            { "nama": "M Fajar Bangsawan", "img": "" },
+            { "nama": "Joseph Diamond Marci", "img": "" },
+            { "nama": "Alexandria Audrey Deitra Wijaya", "img": "" }
+        ]
+    },
+    {
+        "bidang": "Public Affairs",
+        "koordinator": {
+            "nama": "Graciano Marcel Christianto",
+            "img": ""
+        },
+        "anggota": [
+            { "nama": "Grace Christa Michella", "img": "" },
+            { "nama": "Emanita Chatarina Br Ginting", "img": "" },
+            { "nama": "Farelino Alexander Kim", "img": "" },
+            { "nama": "Pebi Paulina Manullang", "img": "" },
+            { "nama": "Nathanael Kahisa Wojtyla", "img": "" },
+            { "nama": "Samuel Gavril Eleazra", "img": "" },
+            { "nama": "Ni Putu Nadya Maharani", "img": "" }
+        ]
+    },
+    {
+        "bidang": "Web Development",
+        "koordinator": {
+            "nama": "Joaquin Thiogo",
+            "img": ""
+        },
+        "anggota": [
+            { "nama": "Bagus Tito Wijoyo", "img": "" },
+            { "nama": "Reinhart Gabriel Marshall", "img": "" },
+            { "nama": "Bryan Jacquellino", "img": "" }
+        ]
+    },
+    {
+        "bidang": "Usaha Dana",
+        "koordinator": {
+            "nama": "Thomas Wilson",
+            "img": ""
+        },
+        "anggota": [
+            { "nama": "Christian Arya Setiawan", "img": "" },
+            { "nama": "Michelle Valencia Susanto Njo", "img": "" },
+            { "nama": "Vionita", "img": "" },
+            { "nama": "Vincensius Bijann Gaudi Setiawan", "img": "" },
+            { "nama": "Fajri Dwinata Putra", "img": "" }
+        ]
+    },
+    {
+        "bidang": "Perlengkapan",
+        "koordinator": {
+            "nama": "Silvester Segi Pangestu",
+            "img": ""
+        },
+        "anggota": [
+            { "nama": "Aloysius Gonzaga Dipta Krisna Atmaja", "img": "" },
+            { "nama": "Fedrico Valentino Salim", "img": "" },
+            { "nama": "Valentino Krisna Dwi Gunawan", "img": "" },
+            { "nama": "Michael Darren Prasetyo", "img": "" },
+            { "nama": "Rafael Juan Cahyadi", "img": "" },
+            { "nama": "Putu Bagus Susila Dinata Pranoto", "img": "" },
+            { "nama": "Albertus Gian Marbun", "img": "" },
+            { "nama": "Valentino Febrian", "img": "" },
+            { "nama": "Andrew Wangsa Soeparjanto", "img": "" },
+            { "nama": "Sebastian Abhi Mahesa Novantiosercia", "img": "" }
+        ]
+    }
+]
