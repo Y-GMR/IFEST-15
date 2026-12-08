@@ -1,6 +1,6 @@
 # Platform Web IFEST #15
 
-## thingymajig
+## Stack
 
 | Layer | Tech | Versi & Catatan |
 | :--- | :--- | :--- |
