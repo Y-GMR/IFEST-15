@@ -27,7 +27,7 @@ class CustomResetPassword extends Notification
         ], false));
 
         return (new MailMessage)
-            ->subject('Reset Password IFEST #14')
+            ->subject('Reset Password IFEST #15')
             ->view('emails.reset-password', [
                 'url' => $resetUrl,
                 'user' => $notifiable,

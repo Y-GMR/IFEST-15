@@ -94,7 +94,7 @@
                     TENTANG KAMI
                 </h1>
                 <p class="text-[#BDBAC6] text-lg md:text-xl mt-2">
-                    Di IFEST #14, tim kami berdedikasi untuk menjadikan setiap rangkaian acara lebih terstruktur,
+                    Di IFEST #15, tim kami berdedikasi untuk menjadikan setiap rangkaian acara lebih terstruktur,
                     <br class="hidden md:block">
                     interaktif, dan bermakna bagi peserta, sponsor, dan seluruh pihak yang terlibat.
                 </p>
@@ -259,7 +259,7 @@
                     divisi,
                     dengan semangat
                     yang
-                    sama untuk mengembangkan pionir melalui kompetisi dan workshop teknologi untuk berinovasi dan
+                    sama untuk mengembangkan pionir melalui kompetisi dan sandbox teknologi untuk berinovasi dan
                     bersinergi.
                 </h2>
                 <h3 class="mt-5 text-md md:text-xl text-white italic">
@@ -560,7 +560,7 @@
         <div class="relative max-w-7xl mx-auto px-6 z-10 min-h-screen">
             <div class="mt-10 md:mt-16">
                 <h1 class="font-jersey text-2xl md:text-3xl text-[#BDBAC6]">$ groups
-                    <span class="text-white">ifest14</span>
+                    <span class="text-white">ifest15</span>
                 </h1>
             </div>
             <div class="mt-10">
@@ -570,7 +570,7 @@
                         PENGURUS HARIAN
                     </h1>
                     <p class="text-[#BDBAC6] text-lg md:text-xl mt-2">
-                        Tim inti yang bertanggung jawab atas perencanaan dan pelaksanaan IFEST #14.
+                        Tim inti yang bertanggung jawab atas perencanaan dan pelaksanaan IFEST #15.
                     </p>
                 </div>
                 <div class="mt-16 grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-8 max-w-6xl mx-auto pb-20 px-4">
@@ -620,7 +620,7 @@
                         ACARA
                     </h1>
                     <p class="text-[#BDBAC6] text-lg md:text-xl mt-2">
-                        Penyelenggara yang mengoordinasikan dan menjalankan acara IFEST #14.
+                        Penyelenggara yang mengoordinasikan dan menjalankan acara IFEST #15.
                     </p>
                 </div>
                 <div class="mt-16 grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-8 max-w-6xl mx-auto pb-20 px-4">
@@ -669,7 +669,7 @@
                         MULTIMEDIA & DOKUMENTASI
                     </h1>
                     <p class="text-[#BDBAC6] text-lg md:text-xl mt-2">
-                        Mengelola konten visual dan dokumentasi acara IFEST #14.
+                        Mengelola konten visual dan dokumentasi acara IFEST #15.
                     </p>
                 </div>
                 <div class="mt-16 grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-8 max-w-6xl mx-auto pb-20 px-4">
@@ -719,7 +719,7 @@
                         SEKRETARIAT
                     </h1>
                     <p class="text-[#BDBAC6] text-lg md:text-xl mt-2">
-                        Mengelola administrasi serta koordinasi internal acara IFEST #14.
+                        Mengelola administrasi serta koordinasi internal acara IFEST #15.
                     </p>
                 </div>
                 <div class="mt-16 grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-8 max-w-6xl mx-auto pb-20 px-4">
@@ -769,7 +769,7 @@
                         PUBLIC AFFAIRS
                     </h1>
                     <p class="text-[#BDBAC6] text-lg md:text-xl mt-2">
-                        Menjalin komunikasi, relasi, dan citra publik IFEST #14.
+                        Menjalin komunikasi, relasi, dan citra publik IFEST #15.
                     </p>
                 </div>
                 <div class="mt-16 grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-8 max-w-6xl mx-auto pb-20 px-4">
@@ -820,7 +820,7 @@
                         WEB DEVELOPMENT
                     </h1>
                     <p class="text-[#BDBAC6] text-lg md:text-xl mt-2">
-                        Mengembangkan dan mengelola website resmi IFEST #14.
+                        Mengembangkan dan mengelola website resmi IFEST #15.
                     </p>
                 </div>
                 <div class="mt-16 grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-8 max-w-6xl mx-auto pb-20 px-4">
@@ -869,7 +869,7 @@
                         USAHA DANA
                     </h1>
                     <p class="text-[#BDBAC6] text-lg md:text-xl mt-2">
-                        Mengelola penggalangan dana dan sumber pendanaan IFEST #14.
+                        Mengelola penggalangan dana dan sumber pendanaan IFEST #15.
                     </p>
                 </div>
                 <div class="mt-16 grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-8 max-w-6xl mx-auto pb-20 px-4">
@@ -920,7 +920,7 @@
                         PERLENGKAPAN
                     </h1>
                     <p class="text-[#BDBAC6] text-lg md:text-xl mt-2">
-                        Menyiapkan, mengelola, dan memastikan seluruh kebutuhan perlengkapan IFEST #14.
+                        Menyiapkan, mengelola, dan memastikan seluruh kebutuhan perlengkapan IFEST #15.
                     </p>
                 </div>
                 <div class="mt-16 grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-8 max-w-6xl mx-auto pb-20 px-4">

@@ -11,7 +11,7 @@
                     <div>
                         <a href="/">
                             <img src="/assets/logo_ifest.png" alt="" class="w-40" />
-                            <h1 class="font-interBold mt-3 text-3xl font-jersey">IFEST #14</h1>
+                            <h1 class="font-interBold mt-3 text-3xl font-jersey">IFEST #15</h1>
                         </a>
                     </div>
                     <h1 class="font-inter mt-3 max-w-sm text-sm">
@@ -32,15 +32,15 @@
                     <div class="flex flex-col space-y-5">
                         <h1 class="font-interBold text-3xl font-jersey">ACARA</h1>
                         <div class="hover:text-[#FFB700]">
-                            <a href="/muc" class="font-jersey text-xl">Mobile UI/UX Competition
-                                [MUC]</a>
+                            <a href="/ctf" class="font-jersey text-xl">Capture The Flag
+                                [CTF]</a>
                         </div>
                         <div class="hover:text-[#FFB700]">
                             <a href="/wdc" class="font-jersey text-xl">Web Design Competition
                                 [WDC]</a>
                         </div>
                         <div class="mt-5 hover:text-[#FFB700]">
-                            <a href="/semnas" class="font-jersey text-xl">Workshop</a>
+                            <a href="/sandbox" class="font-jersey text-xl">Sandbox</a>
                         </div>
                         <hr class="my-5" />
                         <div class="flex flex-col space-y-5">
@@ -85,7 +85,7 @@
                         <hr class="my-5" />
                         <div class="text-center pt-10">
                             <h1 class="text-white font-extrabold text-center text-xl font-jersey">
-                                © 2026 IFEST #14. Developed & Maintained by IFEST Team.
+                                © 2026 IFEST #15. Developed & Maintained by IFEST Team.
                             </h1>
                         </div>
                     </div>
@@ -107,7 +107,7 @@
                         <div>
                             <a href="/">
                                 <img src="/assets/logo_ifest.png" class="w-44" alt="" />
-                                <h1 class="font-interBold text-3xl mt-3 font-jersey">IFEST #14</h1>
+                                <h1 class="font-interBold text-3xl mt-3 font-jersey">IFEST #15</h1>
                             </a>
                         </div>
 
@@ -130,8 +130,8 @@
                     <div class="mx-auto text-white">
                         <h1 class="font-interBold text-3xl mt-5 font-jersey">ACARA</h1>
                         <div class="mt-5 hover:text-[#FFB700]">
-                            <a href="/muc" class="font-jersey text-xl">Mobile UI/UX Competition <br />
-                                [MUC]
+                            <a href="/ctf" class="font-jersey text-xl">Capture The Flag <br />
+                                [CTF]
                             </a>
                         </div>
                         <div class="mt-3 hover:text-[#FFB700]">
@@ -140,7 +140,7 @@
                             </a>
                         </div>
                         <div class="mt-5 hover:text-[#FFB700]">
-                            <a href="/workshop" class="font-jersey text-xl">Workshop</a>
+                            <a href="/sandbox" class="font-jersey text-xl">Sandbox</a>
                         </div>
                     </div>
                     <div class="mx-auto text-white">
@@ -185,7 +185,7 @@
                     </div>
                 </div>
                 <h1 class="pb-5 text-white font-jersey text-xl text-center">
-                    © 2026 IFEST #14. Developed & Maintained by WD IFEST #14.
+                    © 2026 IFEST #15. Developed & Maintained by WD IFEST #15.
                 </h1>
             </div>
         </div>

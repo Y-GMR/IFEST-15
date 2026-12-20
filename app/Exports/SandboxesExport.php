@@ -3,7 +3,7 @@
 namespace App\Exports;
 
 use App\Exports\Concerns\FormatsSafeExcel;
-use App\Models\Workshop;
+use App\Models\Sandbox;
 use Carbon\Carbon;
 use Maatwebsite\Excel\Concerns\FromCollection;
 use Maatwebsite\Excel\Concerns\ShouldAutoSize;
@@ -18,37 +18,37 @@ use PhpOffice\PhpSpreadsheet\Style\Alignment;
 use PhpOffice\PhpSpreadsheet\Style\NumberFormat;
 use PhpOffice\PhpSpreadsheet\Worksheet\Worksheet;
 
-class WorkshopsExport implements FromCollection, WithHeadings, WithMapping, ShouldAutoSize, WithStyles, WithEvents, WithCustomStartCell
+class SandboxesExport implements FromCollection, WithHeadings, WithMapping, ShouldAutoSize, WithStyles, WithEvents, WithCustomStartCell
 {
     use FormatsSafeExcel;
 
     public function collection()
     {
-        return Workshop::with('user')->get();
+        return Sandbox::with('user')->get();
     }
 
-    public function map($workshop): array
+    public function map($sandbox): array
     {
         static $index = 1;
 
         return [
             $index++,
-            $this->safeCell($workshop->user->name ?? ''),
-            $this->safeCell($workshop->user->email ?? ''),
-            $this->safeCell($workshop->institution ?? ''),
-            $this->safeCell($workshop->phone ?? ''),
-            ucfirst($workshop->gender ?? ''),
-            $workshop->birth_date
-                ? Carbon::parse($workshop->birth_date)->format('d-m-Y')
+            $this->safeCell($sandbox->user->name ?? ''),
+            $this->safeCell($sandbox->user->email ?? ''),
+            $this->safeCell($sandbox->institution ?? ''),
+            $this->safeCell($sandbox->phone ?? ''),
+            ucfirst($sandbox->gender ?? ''),
+            $sandbox->birth_date
+                ? Carbon::parse($sandbox->birth_date)->format('d-m-Y')
                 : '',
-            $this->safeFileHyperlink($workshop->ktm),
-            $this->safeFileHyperlink($workshop->payment),
-            $this->safeFileHyperlink($workshop->twibbon),
-            $this->safeFileHyperlink($workshop->follow_story),
-            ucfirst($workshop->status),
-            ucfirst($workshop->presence),
-            $workshop->created_at->format('d-m-Y H:i'),
-            $workshop->updated_at->format('d-m-Y H:i'),
+            $this->safeFileHyperlink($sandbox->ktm),
+            $this->safeFileHyperlink($sandbox->payment),
+            $this->safeFileHyperlink($sandbox->twibbon),
+            $this->safeFileHyperlink($sandbox->follow_story),
+            ucfirst($sandbox->status),
+            ucfirst($sandbox->presence),
+            $sandbox->created_at->format('d-m-Y H:i'),
+            $sandbox->updated_at->format('d-m-Y H:i'),
         ];
     }
 
@@ -103,7 +103,7 @@ class WorkshopsExport implements FromCollection, WithHeadings, WithMapping, Shou
                 $sheet = $event->sheet->getDelegate();
 
                 $sheet->mergeCells('A1:O1');
-                $sheet->setCellValue('A1', 'IFEST #14 - Workshop Participant Data');
+                $sheet->setCellValue('A1', 'IFEST #15 - Sandbox Participant Data');
                 $sheet->getStyle('A1')->getFont()->setBold(true)->setSize(16);
 
                 $sheet->mergeCells('A2:O2');

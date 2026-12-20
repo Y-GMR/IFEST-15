@@ -26,7 +26,7 @@ class TeamStatusUpdated extends Notification implements ShouldQueue
     public function toMail($notifiable)
     {
         return (new MailMessage)
-            ->subject('Update Status Tim IFEST #14 - ' . strtoupper($this->team->competition))
+            ->subject('Update Status Tim IFEST #15 - ' . strtoupper($this->team->competition))
             ->view('emails.team-status-updated', [
                 'user'        => $notifiable,
                 'team'        => $this->team,

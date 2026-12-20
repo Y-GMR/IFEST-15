@@ -36,25 +36,25 @@
                 </p>
                 <div class="flex items-center justify-center mt-8">
                     <div class="inline-flex rounded-full border-2 border-white p-1 bg-transparent divide-x-2 divide-white">
-                        <a href="#muc"
+                        <a href="#ctf"
                             class="text-white text-lg px-6 py-2 rounded-l-full hover:bg-[#FFB700] hover:text-gray-900 transition-all duration-300">
-                            MUC
+                            CTF
                         </a>
                         <a href="#wdc"
                             class="text-white text-lg px-6 py-2 hover:bg-[#FFB700] hover:text-gray-900 transition-all duration-300">
                             WDC
                         </a>
-                        <a href="#workshop"
+                        <a href="#sandbox"
                             class="text-white text-lg px-6 py-2 rounded-r-full hover:bg-[#FFB700] hover:text-gray-900 transition-all duration-300">
-                            Workshop
+                            Sandbox
                         </a>
                     </div>
                 </div>
             </div>
 
-            <div class="mt-14 scroll-mt-28" id="muc">
+            <div class="mt-14 scroll-mt-28" id="ctf">
                 <h1 class="font-jersey text-2xl md:text-3xl text-[#BDBAC6]">$ open
-                    <span class="text-white">MUC.jpeg</span>
+                    <span class="text-white">CTF.jpeg</span>
                 </h1>
 
                 <div class="mt-10 pb-16">
@@ -138,7 +138,7 @@
                         </div>
 
                         <div class="break-inside-avoid group relative overflow-hidden rounded-lg cursor-pointer aspect-[8/5]"
-                            @click="openModal('https://i.ibb.co.com/m5sYs866/C0392T01.jpg', 'Peserta Finalis', 'Para peserta finalis MUC')">
+                            @click="openModal('https://i.ibb.co.com/m5sYs866/C0392T01.jpg', 'Peserta Finalis', 'Para peserta finalis CTF')">
                             <img src="https://i.ibb.co.com/m5sYs866/C0392T01.jpg" alt="Event"
                                 class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
                             <div
@@ -147,7 +147,7 @@
                                     class="absolute bottom-0 left-0 right-0 p-6 transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
                                     <span class="text-lg text-[#FFB700] font-jersey mb-1 block">06 • Finalis</span>
                                     <h3 class="text-white text-2xl font-bold mb-2 font-jersey">Peserta Finalis</h3>
-                                    <p class="text-gray-300 text-md">Para peserta finalis MUC</p>
+                                    <p class="text-gray-300 text-md">Para peserta finalis CTF</p>
                                 </div>
                             </div>
                         </div>
@@ -471,14 +471,14 @@
         closeModal() {
             this.showModal = false;
         }
-    }" id="workshop">
+    }" id="sandbox">
         <img src="/assets/bg/bintang.svg" class="absolute inset-0 w-full h-full object-cover z-0" alt="Star">
         <img src="/assets/underground.svg" class="absolute w-full h-full object-cover z-0" alt="Hill">
 
         <div class="relative max-w-7xl mx-auto px-6 py-4 z-10">
             <div>
                 <h1 class="font-jersey text-2xl md:text-3xl text-[#BDBAC6]">$ open
-                    <span class="text-white">WORKSHOP.jpeg</span>
+                    <span class="text-white">SANDBOX.jpeg</span>
                 </h1>
 
                 <div class="mt-10 pb-16">
@@ -501,7 +501,7 @@
 
                         <div class="col-span-2 row-span-3 group relative overflow-hidden rounded-lg cursor-pointer aspect-[3/4]"
                             @click="openModal('https://placehold.co/1920x1080?text=-', '-', '-')">
-                            <img src="https://placehold.co/1080x1080?text=-" alt="Workshop"
+                            <img src="https://placehold.co/1080x1080?text=-" alt="Sandbox"
                                 class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
                             <div
                                 class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">

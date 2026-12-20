@@ -564,20 +564,20 @@
         </section>
     @endif
 
-    @if ($team->competition === 'muc')
+    @if ($team->competition === 'ctf')
         <section class="bg-white pt-20 max-w-7xl mx-auto px-6 py-6 pb-16">
             <h1 class="font-jersey text-[#1B211A] text-5xl mb-5">Edit Information</h1>
             @if ($team)
-                <button id="mucToggle"
+                <button id="ctfToggle"
                     class="w-full flex items-center justify-between font-jersey text-3xl bg-gray-100 p-3 rounded-lg text-[#1B211A] mt-5">
-                    <span>MUC</span>
-                    <svg id="mucArrow" class="w-6 h-6 transition-transform duration-300" fill="none"
+                    <span>CTF</span>
+                    <svg id="ctfArrow" class="w-6 h-6 transition-transform duration-300" fill="none"
                         stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
                     </svg>
                 </button>
 
-                <div id="mucContent" class=" transition-all duration-300 mt-6 mb-10 text-[#1B211A]">
+                <div id="ctfContent" class=" transition-all duration-300 mt-6 mb-10 text-[#1B211A]">
                     <div class="flex flex-col-reverse lg:flex-row gap-6">
                         <div class="flex-1 flex flex-col gap-5">
                             @foreach ($team->members as $index => $member)
@@ -613,7 +613,7 @@
                                         </div>
                                     @endif
 
-                                    <form id="updateMemberForm_muc{{ $member->id }}"
+                                    <form id="updateMemberForm_ctf{{ $member->id }}"
                                         action="{{ route('admin.team.edit.updateMember') }}" method="POST">
                                         @method('PATCH')
                                         @csrf
@@ -660,7 +660,7 @@
                                                     class="p-3 rounded-2xl border border-[#9195A4] bg-transparent focus:outline-none focus:ring-2 focus:ring-black">
                                             </div>
 
-                                            <button id="updateMemberMuc_{{ $member->id }}" type="submit"
+                                            <button id="updateMemberCtf_{{ $member->id }}" type="submit"
                                                 class="disabled:opacity-50 disabled:cursor-not-allowed
                                                 text-white mt-2 font-jersey text-xl p-3
                                                 rounded-2xl bg-green-600 hover:opacity-90 transition flex items-center justify-center">
@@ -704,7 +704,7 @@
                                                 Tambah Anggota
                                             </h2>
 
-                                            <form id="addMemberForm_muc" method="POST"
+                                            <form id="addMemberForm_ctf" method="POST"
                                                 action="{{ route('admin.team.edit.addMember') }}"
                                                 class="flex flex-col gap-4">
                                                 @csrf
@@ -748,7 +748,7 @@
                                                         class="p-3 rounded-2xl border border-[#9195A4] bg-transparent focus:outline-none focus:ring-2 focus:ring-black">
                                                 </div>
 
-                                                <button id="submitMemberMuc" type="submit"
+                                                <button id="submitMemberCtf" type="submit"
                                                     class="disabled:opacity-50 disabled:cursor-not-allowed mt-4 text-white font-jersey text-xl p-3
                        rounded-2xl bg-blue-600 hover:opacity-90 transition flex items-center justify-center">
                                                     <span class="btn-text">Tambah</span>
@@ -829,7 +829,7 @@
                                 </div>
                                 <div class="flex flex-col gap-4 mb-10">
                                     <form action="{{ route('admin.team.edit.updateTeam', $team->id) }}" method="POST"
-                                        id="informasi_muc">
+                                        id="informasi_ctf">
                                         @method('PATCH')
                                         @csrf
                                         <div class="flex flex-col gap-4">
@@ -880,7 +880,7 @@
                                                     class="p-3 rounded-2xl border border-[#9195A4] bg-transparent focus:outline-none focus:ring-2 focus:ring-black">
                                             </div>
 
-                                            <button id="submitMuc" type="submit"
+                                            <button id="submitCtf" type="submit"
                                                 class="disabled:opacity-50 disabled:cursor-not-allowed text-white mt-2 font-jersey text-xl p-3 flex items-center justify-center rounded-2xl bg-green-600 hover:opacity-90 transition ">
                                                 <span class="btn-text">Simpan</span>
 
@@ -906,7 +906,7 @@
                                     </h3>
                                 </div>
                                 <div class="flex flex-col gap-4">
-                                    <form action="{{ route('admin.muc.upload.project', $team->id) }}" method="POST"
+                                    <form action="{{ route('admin.ctf.upload.project', $team->id) }}" method="POST"
                                         enctype="multipart/form-data">
                                         @csrf
                                         <div class="flex flex-col font-jersey justify-center">
@@ -951,7 +951,7 @@
                                             </div>
                                         </div>
                                     </form>
-                                    <form action="{{ route('admin.muc.upload.student_card', $team->id) }}" method="POST"
+                                    <form action="{{ route('admin.ctf.upload.student_card', $team->id) }}" method="POST"
                                         enctype="multipart/form-data">
                                         @csrf
                                         <div class="flex flex-col font-jersey justify-center">
@@ -994,7 +994,7 @@
                                             </div>
                                         </div>
                                     </form>
-                                    <form action="{{ route('admin.muc.upload.payment', $team->id) }}" method="POST"
+                                    <form action="{{ route('admin.ctf.upload.payment', $team->id) }}" method="POST"
                                         enctype="multipart/form-data">
                                         @csrf
                                         <div class="flex flex-col font-jersey justify-center">
@@ -1038,7 +1038,7 @@
                                             </div>
                                         </div>
                                     </form>
-                                    <form action="{{ route('admin.muc.upload.approval_letter', $team->id) }}"
+                                    <form action="{{ route('admin.ctf.upload.approval_letter', $team->id) }}"
                                         method="POST" enctype="multipart/form-data">
                                         @csrf
                                         <div class="flex flex-col font-jersey justify-center">
@@ -1082,7 +1082,7 @@
                                             </div>
                                         </div>
                                     </form>
-                                    <form action="{{ route('admin.muc.upload.follow_story_twibbon', $team->id) }}"
+                                    <form action="{{ route('admin.ctf.upload.follow_story_twibbon', $team->id) }}"
                                         method="POST" enctype="multipart/form-data">
                                         @csrf
                                         <div class="flex flex-col font-jersey justify-center">
@@ -1150,12 +1150,12 @@
                         });
                     }
 
-                    handleSubmit('informasi_muc', 'submitMuc');
-                    handleSubmit('addMemberForm_muc', 'submitMemberMuc');
+                    handleSubmit('informasi_ctf', 'submitCtf');
+                    handleSubmit('addMemberForm_ctf', 'submitMemberCtf');
 
-                    document.querySelectorAll('form[id^="updateMemberForm_muc"]').forEach(form => {
-                        const memberId = form.id.replace('updateMemberForm_muc', '');
-                        handleSubmit(form.id, 'updateMemberMuc_' + memberId);
+                    document.querySelectorAll('form[id^="updateMemberForm_ctf"]').forEach(form => {
+                        const memberId = form.id.replace('updateMemberForm_ctf', '');
+                        handleSubmit(form.id, 'updateMemberCtf_' + memberId);
                     });
 
                     document.addEventListener('DOMContentLoaded', () => {
@@ -1165,9 +1165,9 @@
                         }
                     });
 
-                    const mucToggle = document.getElementById('mucToggle');
-                    const mucContent = document.getElementById('mucContent');
-                    const mucArrow = document.getElementById('mucArrow');
+                    const ctfToggle = document.getElementById('ctfToggle');
+                    const ctfContent = document.getElementById('ctfContent');
+                    const ctfArrow = document.getElementById('ctfArrow');
                 </script>
             @endif
 

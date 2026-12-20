@@ -14,7 +14,7 @@ return new class extends Migration
         Schema::create('announcements', function (Blueprint $table) {
             $table->id();
             $table->text('content');
-            $table->enum('type', ['wdc', 'muc', 'workshop']);
+            $table->enum('type', ['wdc', 'ctf', 'sandbox']);
             $table->timestamps();
         });
     }

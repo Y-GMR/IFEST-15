@@ -16,7 +16,7 @@ return new class extends Migration
             $table->string('name');
             $table->string('institution');
             $table->string('address')->nullable();
-            $table->enum('competition', ['wdc', 'muc']);
+            $table->enum('competition', ['wdc', 'ctf']);
             $table->foreignId('user_id')
                 ->constrained('users')
                 ->cascadeOnDelete();

@@ -5,7 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Announcement;
 use App\Models\Team;
 use App\Models\User;
-use App\Models\Workshop;
+use App\Models\Sandbox;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
@@ -15,32 +15,32 @@ use Illuminate\Validation\ValidationException;
 class AccountController extends Controller
 {
     private const DOC_FOLDERS = [
-        'docs/muc/approval_letter',
-        'docs/muc/follow_story_twibbon',
-        'docs/muc/payment',
-        'docs/muc/student_card',
-        'docs/muc/link_proj',
+        'docs/ctf/approval_letter',
+        'docs/ctf/follow_story_twibbon',
+        'docs/ctf/payment',
+        'docs/ctf/student_card',
+        'docs/ctf/link_proj',
         'docs/wdc/approval_letter',
         'docs/wdc/follow_story_twibbon',
         'docs/wdc/payment',
         'docs/wdc/ktm',
-        'docs/workshop/follow_story',
-        'docs/workshop/twibbon',
-        'docs/workshop/ktm',
-        'docs/workshop/payment',
+        'docs/sandbox/follow_story',
+        'docs/sandbox/twibbon',
+        'docs/sandbox/ktm',
+        'docs/sandbox/payment',
     ];
 
     public function dashboard(Request $request)
     {
-        $announcements = Announcement::whereIn('type', ['workshop', 'wdc', 'muc'])
+        $announcements = Announcement::whereIn('type', ['sandbox', 'wdc', 'ctf'])
             ->get()
             ->groupBy('type');
 
-        $workshopAnnouncements = $announcements->get('workshop', collect());
+        $sandboxAnnouncements = $announcements->get('sandbox', collect());
         $wdcAnnouncements = $announcements->get('wdc', collect());
-        $mucAnnouncements = $announcements->get('muc', collect());
+        $ctfAnnouncements = $announcements->get('ctf', collect());
 
-        return view('pages.participant.dashboard', compact('workshopAnnouncements', 'wdcAnnouncements', 'mucAnnouncements'));
+        return view('pages.participant.dashboard', compact('sandboxAnnouncements', 'wdcAnnouncements', 'ctfAnnouncements'));
     }
 
     public function edit(Request $request)
@@ -100,7 +100,7 @@ class AccountController extends Controller
             return true;
         }
 
-        return Workshop::where('user_id', $userId)
+        return Sandbox::where('user_id', $userId)
             ->where(function ($query) use ($path) {
                 foreach (['ktm', 'payment', 'twibbon', 'follow_story'] as $col) {
                     $query->orWhere($col, $path);

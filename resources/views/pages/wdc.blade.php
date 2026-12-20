@@ -220,7 +220,7 @@
                                     class="w-8 h-8 rounded-full bg-[#EA7078] flex items-center justify-center text-[#030841] text-xl font-bold mx-auto mb-2">
                                     1</div>
                                 <h2 class="text-3xl text-[#EA7078] whitespace-nowrap">22 Feb - 17 Mar 26</h2>
-                                <h3 class="text-xl text-[#1EC6C4] whitespace-nowrap">📌 Website <br> IFEST #14</h3>
+                                <h3 class="text-xl text-[#1EC6C4] whitespace-nowrap">📌 Website <br> IFEST #15</h3>
                                 <div class="flex gap-2">
                                     <img src="/assets/coin.svg" alt="" class="w-6 mb-10 lg:w-auto">
                                     <img src="/assets/coin.svg" alt="" class="w-6 lg:w-auto">
@@ -253,7 +253,7 @@
                                     class="w-8 h-8 rounded-full bg-[#CE7DD1] flex items-center justify-center text-[#030841] text-xl font-bold mx-auto mb-2">
                                     3</div>
                                 <h2 class="text-3xl text-[#CE7DD1] whitespace-nowrap">31 Mar 26</h2>
-                                <h3 class="text-xl text-[#1EC6C4] whitespace-nowrap">📌 Instagram & Web <br>IFEST #14</h3>
+                                <h3 class="text-xl text-[#1EC6C4] whitespace-nowrap">📌 Instagram & Web <br>IFEST #15</h3>
                                 <div class="flex gap-2">
                                     <img src="/assets/coin.svg" alt="" class="w-6 mb-10 lg:w-auto">
                                     <img src="/assets/coin.svg" alt="" class="w-6 lg:w-auto">
@@ -312,7 +312,7 @@
                                             class="w-8 h-8 rounded-full bg-[#EA7078] flex items-center justify-center text-[#030841] text-xl font-bold mx-auto mb-2">
                                             1</div>
                                         <h2 class="text-3xl lg:text-3xl text-[#EA7078]">22 Feb - 17 Mar 26</h2>
-                                        <h3 class="text-sm lg:text-xl text-[#1EC6C4]">📌 Web IFEST #14</h3>
+                                        <h3 class="text-sm lg:text-xl text-[#1EC6C4]">📌 Web IFEST #15</h3>
                                         <h3 class="text-sm lg:text-2xl text-white mt-8 lg:mt-16">Pendaftaran & <br>
                                             Pengumpulan Karya</h3>
                                     </div>
@@ -344,7 +344,7 @@
                                             class="w-8 h-8 rounded-full bg-[#CE7DD1] flex items-center justify-center text-[#030841] text-xl font-bold mx-auto mb-2">
                                             3</div>
                                         <h2 class="text-3xl lg:text-4xl text-[#CE7DD1]">31 Mar 26</h2>
-                                        <h3 class="text-sm lg:text-xl text-[#1EC6C4]">📌 Instagram & Web IFEST #14
+                                        <h3 class="text-sm lg:text-xl text-[#1EC6C4]">📌 Instagram & Web IFEST #15
                                         </h3>
                                         <h3 class="text-sm lg:text-2xl text-white mt-8 lg:mt-16">Pengumuman <br>Finalis
                                         </h3>

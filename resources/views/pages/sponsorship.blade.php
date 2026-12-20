@@ -73,7 +73,7 @@
                                     class="absolute -top-10 left-1/2 -translate-x-1/2 w-12
                 pointer-events-none select-none drop-shadow-lg">
 
-                                <a href="https://wa.me/+6287718652250?text=Halo%20Kak%2C%20saya%20tertarik%20untuk%20menjalin%20kerja%20sama%20sponsorship%20Paket%20Gold%20pada%20acara%20IFEST%20%2314.%20Mohon%20informasi%20lebih%20lanjut%20terkait%20detail%20dan%20benefit%20yang%20tersedia.%20Terima%20kasih."
+                                <a href="https://wa.me/+6287718652250?text=Halo%20Kak%2C%20saya%20tertarik%20untuk%20menjalin%20kerja%20sama%20sponsorship%20Paket%20Gold%20pada%20acara%20IFEST%20%2315.%20Mohon%20informasi%20lebih%20lanjut%20terkait%20detail%20dan%20benefit%20yang%20tersedia.%20Terima%20kasih."
                                     target="_blank"
                                     class="relative bg-gradient-to-r from-yellow-500 to-amber-600 text-white
                        p-3 rounded-xl w-full flex justify-center items-center
@@ -205,7 +205,7 @@
                                     class="absolute -top-10 left-1/2 -translate-x-1/2 w-12
                 pointer-events-none select-none drop-shadow-lg">
 
-                                <a href="https://wa.me/+6287718652250?text=Halo%20Kak%2C%20saya%20tertarik%20untuk%20menjalin%20kerja%20sama%20sponsorship%20Paket%20Platinum%20pada%20acara%20IFEST%20%2314.%20Mohon%20informasi%20lebih%20lanjut%20terkait%20detail%20dan%20benefit%20yang%20tersedia.%20Terima%20kasih."
+                                <a href="https://wa.me/+6287718652250?text=Halo%20Kak%2C%20saya%20tertarik%20untuk%20menjalin%20kerja%20sama%20sponsorship%20Paket%20Platinum%20pada%20acara%20IFEST%20%2315.%20Mohon%20informasi%20lebih%20lanjut%20terkait%20detail%20dan%20benefit%20yang%20tersedia.%20Terima%20kasih."
                                     target="_blank"
                                     class="relative bg-gradient-to-r from-slate-600 to-gray-800 text-white
                        p-3 rounded-xl w-full flex justify-center items-center
@@ -319,7 +319,7 @@
                                     class="absolute -top-10 left-1/2 -translate-x-1/2 w-20
                 pointer-events-none select-none drop-shadow-lg">
 
-                                <a href="https://wa.me/+6287718652250?text=Halo%20Kak%2C%20saya%20tertarik%20untuk%20menjalin%20kerja%20sama%20sponsorship%20Paket%20Diamond%20pada%20acara%20IFEST%20%2314.%20Mohon%20informasi%20lebih%20lanjut%20terkait%20detail%20dan%20benefit%20yang%20tersedia.%20Terima%20kasih."
+                                <a href="https://wa.me/+6287718652250?text=Halo%20Kak%2C%20saya%20tertarik%20untuk%20menjalin%20kerja%20sama%20sponsorship%20Paket%20Diamond%20pada%20acara%20IFEST%20%2315.%20Mohon%20informasi%20lebih%20lanjut%20terkait%20detail%20dan%20benefit%20yang%20tersedia.%20Terima%20kasih."
                                     target="_blank"
                                     class="relative bg-gradient-to-r from-cyan-500 to-blue-600 text-white
               p-3 rounded-xl w-full flex justify-center items-center
@@ -369,7 +369,7 @@
                                             clip-rule="evenodd" />
                                     </svg>
                                     <span class="text-sm text-gray-700 leading-tight">Booth stand di semua acara IFEST
-                                        #14</span>
+                                        #15</span>
                                 </li>
                                 <li class="flex items-start">
                                     <svg class="w-5 h-5 text-cyan-600 mr-2.5 flex-shrink-0 mt-0.5" fill="currentColor"
@@ -423,7 +423,7 @@
                             </div>
                             <h2 class="text-lg md:text-xl text-gray-600 mb-6 md:mb-10">Solusi promosi maksimal</h2>
 
-                            <a href="https://wa.me/+6287718652250?text=Halo%20Kak%2C%20saya%20tertarik%20untuk%20menjalin%20kerja%20sama%20sponsorship%20Paket%20A%20pada%20acara%20IFEST%20%2314.%20Mohon%20informasi%20lebih%20lanjut%20terkait%20detail%20dan%20benefit%20yang%20tersedia.%20Terima%20kasih."
+                            <a href="https://wa.me/+6287718652250?text=Halo%20Kak%2C%20saya%20tertarik%20untuk%20menjalin%20kerja%20sama%20sponsorship%20Paket%20A%20pada%20acara%20IFEST%20%2315.%20Mohon%20informasi%20lebih%20lanjut%20terkait%20detail%20dan%20benefit%20yang%20tersedia.%20Terima%20kasih."
                                 target="_blank"
                                 class="bg-gradient-to-r from-emerald-500 to-teal-600 text-white p-3 rounded-xl w-full flex justify-center items-center text-lg hover:from-emerald-600 hover:to-teal-700 transition-all duration-300 font-semibold shadow-md hover:shadow-lg">
                                 Pilih Paket
@@ -445,7 +445,7 @@
                                             clip-rule="evenodd" />
                                     </svg>
                                     <span class="text-sm text-gray-700 leading-tight">Posting produk/makanan oleh seluruh
-                                        anggota IFEST#14</span>
+                                        anggota IFEST#15</span>
                                 </li>
                                 <li class="flex items-start">
                                     <svg class="w-5 h-5 text-emerald-600 mr-2.5 flex-shrink-0 mt-0.5" fill="currentColor"
@@ -455,7 +455,7 @@
                                             clip-rule="evenodd" />
                                     </svg>
                                     <span class="text-sm text-gray-700 leading-tight">Penjualan produk/makanan saat acara
-                                        IFEST#14</span>
+                                        IFEST#15</span>
                                 </li>
                                 <li class="flex items-start">
                                     <svg class="w-5 h-5 text-emerald-600 mr-2.5 flex-shrink-0 mt-0.5" fill="currentColor"
@@ -465,7 +465,7 @@
                                             clip-rule="evenodd" />
                                     </svg>
                                     <span class="text-sm text-gray-700 leading-tight">Iklan adlibs oleh MC (semua acara
-                                        IFEST#14)</span>
+                                        IFEST#15)</span>
                                 </li>
                                 <li class="flex items-start">
                                     <svg class="w-5 h-5 text-emerald-600 mr-2.5 flex-shrink-0 mt-0.5" fill="currentColor"
@@ -507,7 +507,7 @@
                             </div>
                             <h2 class="text-lg md:text-xl text-gray-600 mb-6 md:mb-10">Promosi digital menyeluruh</h2>
 
-                            <a href="https://wa.me/+6287718652250?text=Halo%20Kak%2C%20saya%20tertarik%20untuk%20menjalin%20kerja%20sama%20sponsorship%20Paket%20B%20pada%20acara%20IFEST%20%2314.%20Mohon%20informasi%20lebih%20lanjut%20terkait%20detail%20dan%20benefit%20yang%20tersedia.%20Terima%20kasih."
+                            <a href="https://wa.me/+6287718652250?text=Halo%20Kak%2C%20saya%20tertarik%20untuk%20menjalin%20kerja%20sama%20sponsorship%20Paket%20B%20pada%20acara%20IFEST%20%2315.%20Mohon%20informasi%20lebih%20lanjut%20terkait%20detail%20dan%20benefit%20yang%20tersedia.%20Terima%20kasih."
                                 target="_blank"
                                 class="bg-gradient-to-r from-violet-500 to-purple-600 text-white p-3 rounded-xl w-full flex justify-center items-center text-lg hover:from-violet-600 hover:to-purple-700 transition-all duration-300 font-semibold shadow-md hover:shadow-lg">
                                 Pilih Paket
@@ -529,7 +529,7 @@
                                             clip-rule="evenodd" />
                                     </svg>
                                     <span class="text-sm text-gray-700 leading-tight">Posting produk/makanan oleh seluruh
-                                        anggota IFEST#14</span>
+                                        anggota IFEST#15</span>
                                 </li>
                                 <li class="flex items-start">
                                     <svg class="w-5 h-5 text-violet-600 mr-2.5 flex-shrink-0 mt-0.5" fill="currentColor"
@@ -539,7 +539,7 @@
                                             clip-rule="evenodd" />
                                     </svg>
                                     <span class="text-sm text-gray-700 leading-tight">Iklan adlibs oleh MC (semua acara
-                                        IFEST#14)</span>
+                                        IFEST#15)</span>
                                 </li>
                                 <li class="flex items-start">
                                     <svg class="w-5 h-5 text-violet-600 mr-2.5 flex-shrink-0 mt-0.5" fill="currentColor"
@@ -571,7 +571,7 @@
                             </div>
                             <h2 class="text-lg md:text-xl text-gray-600 mb-6 md:mb-10">Paket starter terjangkau</h2>
 
-                            <a href="https://wa.me/+6287718652250?text=Halo%20Kak%2C%20saya%20tertarik%20untuk%20menjalin%20kerja%20sama%20sponsorship%20Paket%20C%20pada%20acara%20IFEST%20%2314.%20Mohon%20informasi%20lebih%20lanjut%20terkait%20detail%20dan%20benefit%20yang%20tersedia.%20Terima%20kasih."
+                            <a href="https://wa.me/+6287718652250?text=Halo%20Kak%2C%20saya%20tertarik%20untuk%20menjalin%20kerja%20sama%20sponsorship%20Paket%20C%20pada%20acara%20IFEST%20%2315.%20Mohon%20informasi%20lebih%20lanjut%20terkait%20detail%20dan%20benefit%20yang%20tersedia.%20Terima%20kasih."
                                 target="_blank"
                                 class="bg-gradient-to-r from-orange-500 to-amber-600 text-white p-3 rounded-xl w-full flex justify-center items-center text-lg hover:from-orange-600 hover:to-amber-700 transition-all duration-300 font-semibold shadow-md hover:shadow-lg">
                                 Pilih Paket
@@ -593,7 +593,7 @@
                                             clip-rule="evenodd" />
                                     </svg>
                                     <span class="text-sm text-gray-700 leading-tight">Iklan adlibs oleh MC (2 acara
-                                        IFEST#14)</span>
+                                        IFEST#15)</span>
                                 </li>
                                 <li class="flex items-start">
                                     <svg class="w-5 h-5 text-orange-600 mr-2.5 flex-shrink-0 mt-0.5" fill="currentColor"

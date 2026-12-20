@@ -4,7 +4,7 @@
             <a href="/" class="flex items-center gap-2">
                 <img src="/assets/logo_ifest.png" alt="logo_ifest"
                     class="w-24 drop-shadow-[0_0_4px_rgba(255,255,255,0.3)]" />
-                <span class="text-white text-xl">IFEST #14</span>
+                <span class="text-white text-xl">IFEST #15</span>
             </a>
         </div>
 
@@ -20,11 +20,11 @@
                 </button>
                 <div id="kompetisiDropdownMenu"
                     class="absolute top-full left-0 hidden bg-[#030841] mt-2 w-72 rounded-lg border border-white shadow-lg z-50 text-white">
-                    <a href="/muc" class="block px-4 py-3 hover:text-[#FFB700]">Mobile UI/UX Competition
-                        [MUC]</a>
+                    <a href="/ctf" class="block px-4 py-3 hover:text-[#FFB700]">Capture The Flag
+                        [CTF]</a>
                     <a href="/wdc" class="block px-4 py-3 hover:text-[#FFB700]">Web Development Competition
                         [WDC]</a>
-                    <a href="/workshop" class="block px-4 py-3 hover:text-[#FFB700]">Workshop</a>
+                    <a href="/sandbox" class="block px-4 py-3 hover:text-[#FFB700]">Sandbox</a>
                 </div>
             </li>
             <a href="/sponsorship">
@@ -76,10 +76,10 @@
                 </div>
             </button>
             <div id="mobileKompetisiMenu" class="hidden flex flex-col bg-[#030841]">
-                <a href="/muc" class="px-8 py-2 hover:text-[#FFB700]">Mobile UI/UX Competition [MUC]</a>
+                <a href="/ctf" class="px-8 py-2 hover:text-[#FFB700]">Capture The Flag [CTF]</a>
                 <a href="/wdc" class="px-8 py-2 hover:text-[#FFB700]">Web Development Competition
                     [WDC]</a>
-                <a href="/workshop" class="px-8 py-2 hover:text-[#FFB700]">Workshop</a>
+                <a href="/sandbox" class="px-8 py-2 hover:text-[#FFB700]">Sandbox</a>
 
             </div>
         </li>

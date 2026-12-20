@@ -20,7 +20,7 @@
                         <td
                             style="background:#030841;background:linear-gradient(135deg, #030841 0%, #4f46e5 100%);
                                    padding:20px;text-align:center;">
-                            <h2 style="color:#fff;margin:0;font-size:20px;">Verifikasi Email IFEST #14</h2>
+                            <h2 style="color:#fff;margin:0;font-size:20px;">Verifikasi Email IFEST #15</h2>
                         </td>
                     </tr>
 
@@ -45,7 +45,7 @@
                             </p>
 
                             <p style="margin:20px 0 0 0;">
-                                Salam,<br><strong style="color:#7c3aed;">💜 Tim IFEST #14</strong>
+                                Salam,<br><strong style="color:#7c3aed;">💜 Tim IFEST #15</strong>
                             </p>
                         </td>
                     </tr>
@@ -53,7 +53,7 @@
                     <tr style="background:#f4f6f8;">
                         <td style="padding:40px 40px 40px 40px;text-align:center;border-top:1px solid #e5e7eb;">
                             <p style="margin:0;font-size:12px;color:#999;">
-                                &copy; 2026 IFEST #14. All rights reserved.
+                                &copy; 2026 IFEST #15. All rights reserved.
                             </p>
                         </td>
                     </tr>

@@ -12,7 +12,7 @@ class CustomVerifyEmail extends VerifyEmail
         $verifyUrl = $this->verificationUrl($notifiable);
 
         return (new MailMessage)
-            ->subject('Verifikasi Email IFEST #14')
+            ->subject('Verifikasi Email IFEST #15')
             ->view('emails.verify-email', [
                 'url' => $verifyUrl,
                 'user' => $notifiable,

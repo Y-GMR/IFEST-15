@@ -1,15 +1,15 @@
 @extends('layouts.main')
 
 @section('title')
-    Workshop
+    CTF
 @endsection
 
 @section('content')
     @php
         use Carbon\Carbon;
 
-        $start = config('events.workshop.start');
-        $end = config('events.workshop.end');
+        $start = config('events.ctf.start');
+        $end = config('events.ctf.end');
         $now = Carbon::now('Asia/Jakarta');
     @endphp
 
@@ -18,29 +18,21 @@
         <img src="/assets/hill.svg" class="absolute w-full h-full object-cover z-0"" alt="Hill">
         <div class="relative max-w-7xl mx-auto px-6 py-4 z-10 ">
             <div
-                class="font-jersey my-12 lg:my-14 flex flex-col md:flex-row items-center md:items-start justify-between gap-10">
+                class="font-jersey my-12 lg:my-28 flex flex-col md:flex-row items-center md:items-start justify-between gap-10">
                 <!-- KIRI -->
                 <div class="flex flex-col items-center text-center w-full lg:w-1/2">
-                    <div class="lg:hidden relative w-full flex justify-center mb-10 h-44">
-                        <img src="/assets/workshop_shadow.svg" alt=""
+                    <div class="lg:hidden relative w-full flex justify-center mb-10">
+                        <img src="/assets/ctf_shadow.svg" alt=""
                             class="w-60 absolute bottom-0 left-1/2 -translate-x-1/2 z-0">
-                        <div class="w-48 relative z-10">
-                            <img src="/assets/workshop_item.svg" alt=""
+                        <div class="w-32 relative z-10">
+                            <img src="/assets/ctf_item.svg" alt=""
                                 class="w-full -translate-y-1/2 animate-bounce [animation-duration:5s]">
                         </div>
                     </div>
 
-                    <h1 class="text-white text-5xl lg:text-7xl leading-tight text-center">
-                        <span class="[filter:drop-shadow(0_0_10px_#FF8800)] block">
-                            Workshop Lokal 2026 <br>x
-                        </span>
-
-                        <div class="flex items-center justify-center">
-                            <img src="https://devcode.ai/images/LOGO%20DEVCODE%20COLOR%202.png" alt="Devcode Logo"
-                                class="w-72 lg:w-96 filter-none drop-shadow-none" />
-                        </div>
+                    <h1 class="text-white text-5xl lg:text-7xl [filter:drop-shadow(0_0_10px_#06FCFE)] leading-tight">
+                        Capture The Flag
                     </h1>
-
 
                     <div class="flex gap-4 md:gap-8 mt-5 lg:mt-10 justify-center">
                         <div class="flex flex-col items-center">
@@ -74,6 +66,10 @@
                     </div>
 
                     <div class="flex flex-col items-center md:flex-row gap-4 lg:gap-6 mt-5 lg:mt-10">
+                        <a href="https://drive.google.com/file/d/1AZcymO9-PX-CIDlXpxLzL3k-BjpJXYJA/view?usp=drivesdk"
+                            target="_blank" class="transition-transform duration-300 hover:scale-105 hover:drop-shadow-lg">
+                            <img src="/assets/btn_download_rb.svg" class="w-64" alt="Button">
+                        </a>
                         <a href="/register" class="transition-transform duration-300 hover:scale-105 hover:drop-shadow-lg">
                             <img src="/assets/btn_daftar_detail.svg" class="w-[9rem]" alt="Button">
                         </a>
@@ -82,39 +78,43 @@
 
                 <!-- KANAN -->
                 <div
-                    class="hidden lg:block relative bg-[#000328] border w-1/2 border-[#FF8800] font-jersey text-white pt-20 pb-5 rounded-3xl self-end">
-                    <img src="/assets/workshop_shadow.svg" alt=""
+                    class="hidden lg:block relative bg-[#000328] border w-1/2 border-[#06FCFE] font-jersey text-white pt-20 pb-5 rounded-3xl self-end">
+                    <img src="/assets/ctf_shadow.svg" alt=""
                         class="w-80 absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 z-0">
 
-                    <div class="w-56 absolute -top-10 left-1/2 -translate-x-1/2 -translate-y-2/3 z-10">
-                        <img src="/assets/workshop_item.svg" alt=""
+                    <div class="w-32 absolute -top-10 left-1/2 -translate-x-1/2 -translate-y-2/3 z-10">
+                        <img src="/assets/ctf_item.svg" alt=""
                             class="w-full animate-bounce [animation-duration:5s]">
                     </div>
 
                     <p class="text-xl text-center my-5 mx-10">
-                        <span class="text-[#FF8800]">Workshop Lokal 2026 </span> adalah kegiatan yang berfokus pada
-                        pengembangan perangkat lunak dengan
-                        bantuan AI. Workshop ini berkolaborasi dengan Devcode yang mengangkat
-                        tema
-                        <span class="text-[#FF8800]">“Vibe Coding: Unleashing Creativity Beyond Syntax”</span>,
-                        workshop ini mengajak peserta sebagai programmer yang mampu fokus kepada ide kreatif mereka
-                        dibandingkan fokus memikirkan coding.
+                        <span class="text-[#06FCFE]">Capture The Flag </span> kompetisi yang berfokus pada
+                        perancangan tampilan serta pengalaman
+                        pengguna aplikasi digital berbasis mobile. Mengangkat tema <span class="text-[#06FCFE]">“Beyond
+                            Restriction Towards Greater
+                            Innovation”</span>, kompetisi ini mengajak siswa/i untuk menciptakan desain aplikasi yang
+                        inovatif,
+                        inklusif, dan fungsional guna membantu anak-anak tunawicara dan tunarungu dalam mendukung proses
+                        komunikasi serta pembelajaran sehari-hari.
                     </p>
                 </div>
+
+
             </div>
             <div class="lg:hidden mt-5 flex flex-col items-center justify-center mx-auto">
                 <h2 class="font-jersey text-4xl text-center text-white">
-                    Tentang <span class="text-[#FF8800] [filter:drop-shadow(0_0_15px_#FFFFFF)]">Workshop</span>
+                    Tentang <span class="text-[#06FCFE] [filter:drop-shadow(0_0_15px_#FFFFFF)]">CTF</span>
                 </h2>
-                <div class="bg-[#000328] max-w-2xl border border-[#FF8800] font-jersey text-white rounded-2xl mt-8">
+                <div class="bg-[#000328] max-w-2xl border border-[#A1A4C5] font-jersey text-white rounded-2xl mt-8">
                     <p class="text-lg text-center py-8 px-5">
-                        <span class="text-[#FF8800]">Workshop Lokal 2026 </span> adalah kegiatan yang berfokus pada
-                        pengembangan perangkat lunak dengan
-                        bantuan AI. Workshop ini berkolaborasi dengan Devcode yang mengangkat
-                        tema
-                        <span class="text-[#FF8800]">“Vibe Coding: Unleashing Creativity Beyond Syntax”</span>,
-                        workshop ini mengajak peserta sebagai programmer yang mampu fokus kepada ide kreatif mereka
-                        dibandingkan fokus memikirkan coding.
+                        <span class="text-[#06FCFE]">Capture The Flag </span> kompetisi yang berfokus pada
+                        perancangan tampilan serta pengalaman
+                        pengguna aplikasi digital berbasis mobile. Mengangkat tema <span class="text-[#06FCFE]">“Beyond
+                            Restriction Towards Greater
+                            Innovation”</span>, kompetisi ini mengajak siswa/i untuk menciptakan desain aplikasi yang
+                        inovatif,
+                        inklusif, dan fungsional guna membantu anak-anak tunawicara dan tunarungu dalam mendukung proses
+                        komunikasi serta pembelajaran sehari-hari.
                     </p>
                 </div>
             </div>
@@ -134,63 +134,63 @@
                         <!-- Set pertama -->
                         <div
                             class="bg-white w-48 md:w-64 h-36 md:h-48 rounded-sm flex justify-center items-center overflow-hidden flex-shrink-0">
-                            <img src="https://i.ibb.co.com/Q3xsZwcx/IMG-0036.jpg" alt=""
+                            <img src="https://i.ibb.co.com/PGdPPkBN/IMG-0080.jpg" alt=""
                                 class="w-full h-full object-cover drop-shadow-xl blur-sm transition-all duration-500"
                                 onload="this.classList.remove('blur-sm')">
                         </div>
                         <div
                             class="bg-white w-48 md:w-64 h-36 md:h-48 rounded-sm flex justify-center items-center overflow-hidden flex-shrink-0">
-                            <img src="https://i.ibb.co.com/xtdnZ20D/IMG-0121.jpg" alt=""
+                            <img src="https://i.ibb.co.com/sXjnGxt/DSCN3441.jpg" alt=""
                                 class="w-full h-full object-cover drop-shadow-xl blur-sm transition-all duration-500"
                                 onload="this.classList.remove('blur-sm')">
                         </div>
                         <div
                             class="bg-white w-48 md:w-64 h-36 md:h-48 rounded-sm flex justify-center items-center overflow-hidden flex-shrink-0">
-                            <img src="https://i.ibb.co.com/sYMDkKK/IMG-0149.jpg" alt=""
+                            <img src="https://i.ibb.co.com/W4zT2yfr/C0501T01.jpg" alt=""
                                 class="w-full h-full object-cover drop-shadow-xl blur-sm transition-all duration-500"
                                 onload="this.classList.remove('blur-sm')">
                         </div>
                         <div
                             class="bg-white w-48 md:w-64 h-36 md:h-48 rounded-sm flex justify-center items-center overflow-hidden flex-shrink-0">
-                            <img src="https://i.ibb.co.com/7tVLgpGZ/IMG-0127.jpg" alt=""
+                            <img src="https://i.ibb.co.com/B2DDz4bD/IMG-0092.jpg" alt=""
                                 class="w-full h-full object-cover drop-shadow-xl blur-sm transition-all duration-500"
                                 onload="this.classList.remove('blur-sm')">
                         </div>
                         <div
                             class="bg-white w-48 md:w-64 h-36 md:h-48 rounded-sm flex justify-center items-center overflow-hidden flex-shrink-0">
-                            <img src="https://i.ibb.co.com/DH4GydYN/IMG-0142.jpg" alt=""
+                            <img src="https://i.ibb.co.com/WWXX1D93/DSCN3432.jpg" alt=""
                                 class="w-full h-full object-cover drop-shadow-xl blur-sm transition-all duration-500"
                                 onload="this.classList.remove('blur-sm')">
                         </div>
 
                         <!-- Set kedua (duplikasi) -->
-                        <div //i.ibb.co.com/DH4GydYN/IMG-0142.jpg
+                        <div
                             class="bg-white w-48 md:w-64 h-36 md:h-48 rounded-sm flex justify-center items-center overflow-hidden flex-shrink-0">
-                            <img src="https://i.ibb.co.com/Q3xsZwcx/IMG-0036.jpg" alt=""
+                            <img src="https://i.ibb.co.com/PGdPPkBN/IMG-0080.jpg" alt=""
                                 class="w-full h-full object-cover drop-shadow-xl blur-sm transition-all duration-500"
                                 onload="this.classList.remove('blur-sm')">
                         </div>
                         <div
                             class="bg-white w-48 md:w-64 h-36 md:h-48 rounded-sm flex justify-center items-center overflow-hidden flex-shrink-0">
-                            <img src="https://i.ibb.co.com/xtdnZ20D/IMG-0121.jpg" alt=""
+                            <img src="https://i.ibb.co.com/sXjnGxt/DSCN3441.jpg" alt=""
                                 class="w-full h-full object-cover drop-shadow-xl blur-sm transition-all duration-500"
                                 onload="this.classList.remove('blur-sm')">
                         </div>
                         <div
                             class="bg-white w-48 md:w-64 h-36 md:h-48 rounded-sm flex justify-center items-center overflow-hidden flex-shrink-0">
-                            <img src="https://i.ibb.co.com/sYMDkKK/IMG-0149.jpg" alt=""
+                            <img src="https://i.ibb.co.com/W4zT2yfr/C0501T01.jpg" alt=""
                                 class="w-full h-full object-cover drop-shadow-xl blur-sm transition-all duration-500"
                                 onload="this.classList.remove('blur-sm')">
                         </div>
                         <div
                             class="bg-white w-48 md:w-64 h-36 md:h-48 rounded-sm flex justify-center items-center overflow-hidden flex-shrink-0">
-                            <img src="https://i.ibb.co.com/7tVLgpGZ/IMG-0127.jpg" alt=""
+                            <img src="https://i.ibb.co.com/B2DDz4bD/IMG-0092.jpg" alt=""
                                 class="w-full h-full object-cover drop-shadow-xl blur-sm transition-all duration-500"
                                 onload="this.classList.remove('blur-sm')">
                         </div>
                         <div
                             class="bg-white w-48 md:w-64 h-36 md:h-48 rounded-sm flex justify-center items-center overflow-hidden flex-shrink-0">
-                            <img src="https://i.ibb.co.com/DH4GydYN/IMG-0142.jpg" alt=""
+                            <img src="https://i.ibb.co.com/WWXX1D93/DSCN3432.jpg" alt=""
                                 class="w-full h-full object-cover drop-shadow-xl blur-sm transition-all duration-500"
                                 onload="this.classList.remove('blur-sm')">
                         </div>
@@ -218,45 +218,151 @@
                             class="hidden lg:block absolute right-0 top-1/2 -translate-y-1/2 w-16 z-10">
 
                         <!-- Mobile View -->
-                        <div class="lg:hidden flex flex-col gap-10 w-full px-4 custom-scrollbar p-3">
+                        <div class="lg:hidden flex overflow-x-auto gap-10 w-full px-4 custom-scrollbar p-3">
                             <div class="flex flex-col items-center text-center font-jersey flex-shrink-0">
                                 <div
                                     class="w-8 h-8 rounded-full bg-[#EA7078] flex items-center justify-center text-[#030841] text-xl font-bold mx-auto mb-2">
                                     1</div>
-                                <h2 class="text-4xl text-[#EA7078] whitespace-nowrap">01 - 30 Apr 26</h2>
-                                <h3 class="text-xl text-[#1EC6C4] whitespace-nowrap">📌 Web IFEST #14</h3>
+                                <h2 class="text-3xl text-[#EA7078] whitespace-nowrap">09 Feb - 13 Mar 26</h2>
+                                <h3 class="text-xl text-[#1EC6C4] whitespace-nowrap">📌 Website <br> IFEST #15</h3>
                                 <div class="flex gap-2">
-                                    <img src="/assets/coin.svg" alt="" class="w-8 mb-10 lg:w-auto">
-                                    <img src="/assets/coin.svg" alt="" class="w-8 lg:w-auto">
-                                    <img src="/assets/diamond.svg" alt="">
-                                    <img src="/assets/coin.svg" alt="" class="w-8 lg:w-auto">
-                                    <img src="/assets/coin.svg" alt="" class="w-8 mb-10 lg:w-auto">
+                                    <img src="/assets/coin.svg" alt="" class="w-6 mb-10 lg:w-auto">
+                                    <img src="/assets/coin.svg" alt="" class="w-6 lg:w-auto">
+                                    <img src="/assets/diamond.svg" alt="" class="w-10">
+                                    <img src="/assets/coin.svg" alt="" class="w-6 lg:w-auto">
+                                    <img src="/assets/coin.svg" alt="" class="w-6 mb-10 lg:w-auto">
                                 </div>
-                                <h3 class="text-2xl text-white whitespace-nowrap">Pendaftaran <br>Peserta</h3>
+                                <h3 class="text-xl text-white whitespace-nowrap">Pendaftaran & <br> Pengumpulan
+                                    Karya</h3>
                             </div>
 
                             <div class="flex flex-col items-center text-center font-jersey flex-shrink-0">
                                 <div
                                     class="w-8 h-8 rounded-full bg-[#E9C481] flex items-center justify-center text-[#030841] text-xl font-bold mx-auto mb-2">
                                     2</div>
-                                <h2 class="text-4xl text-[#E9C481] whitespace-nowrap">09 Mei 26</h2>
-                                <h3 class="text-xl text-[#1EC6C4] whitespace-nowrap">📌 Ruang Auditorium Gedung <br>
-                                    St. Bonaventura Lt. 4 UAJY
+                                <h2 class="text-3xl text-[#E9C481] whitespace-nowrap">14 - 16 Mar 26</h2>
+                                <h3 class="text-xl text-[#1EC6C4] whitespace-nowrap">📌 Dilaksanakan <br>Online</h3>
+                                <div class="flex gap-2">
+                                    <img src="/assets/coin.svg" alt="" class="w-6 mb-10 lg:w-auto">
+                                    <img src="/assets/coin.svg" alt="" class="w-6 lg:w-auto">
+                                    <img src="/assets/diamond.svg" alt="" class="w-10">
+                                    <img src="/assets/coin.svg" alt="" class="w-6 lg:w-auto">
+                                    <img src="/assets/coin.svg" alt="" class="w-6 mb-10 lg:w-auto">
+                                </div>
+                                <h3 class="text-xl text-white whitespace-nowrap">Seleksi & <br>Penilaian</h3>
+                            </div>
+
+                            <div class="flex flex-col items-center text-center font-jersey flex-shrink-0">
+                                <div
+                                    class="w-8 h-8 rounded-full bg-[#CE7DD1] flex items-center justify-center text-[#030841] text-xl font-bold mx-auto mb-2">
+                                    3</div>
+                                <h2 class="text-3xl text-[#CE7DD1] whitespace-nowrap">17 Mar 26</h2>
+                                <h3 class="text-xl text-[#1EC6C4] whitespace-nowrap">📌 Instagram & Web <br>IFEST #15</h3>
+                                <div class="flex gap-2">
+                                    <img src="/assets/coin.svg" alt="" class="w-6 mb-10 lg:w-auto">
+                                    <img src="/assets/coin.svg" alt="" class="w-6 lg:w-auto">
+                                    <img src="/assets/diamond.svg" alt="" class="w-10">
+                                    <img src="/assets/coin.svg" alt="" class="w-6 lg:w-auto">
+                                    <img src="/assets/coin.svg" alt="" class="w-6 mb-10 lg:w-auto">
+                                </div>
+                                <h3 class="text-xl text-white whitespace-nowrap">Pengumuman <br>Finalis</h3>
+                            </div>
+
+                            <div class="flex flex-col items-center text-center font-jersey flex-shrink-0">
+                                <div
+                                    class="w-8 h-8 rounded-full bg-[#EA7078] flex items-center justify-center text-[#030841] text-xl font-bold mx-auto mb-2">
+                                    4</div>
+                                <h2 class="text-3xl text-[#EA7078] whitespace-nowrap">17 Mar 26</h2>
+                                <h3 class="text-xl text-[#1EC6C4] whitespace-nowrap">📌 Online <br>Teams Meeting</h3>
+                                <div class="flex gap-2">
+                                    <img src="/assets/coin.svg" alt="" class="w-6 mb-10 lg:w-auto">
+                                    <img src="/assets/coin.svg" alt="" class="w-6 lg:w-auto">
+                                    <img src="/assets/diamond.svg" alt="" class="w-10">
+                                    <img src="/assets/coin.svg" alt="" class="w-6 lg:w-auto">
+                                    <img src="/assets/coin.svg" alt="" class="w-6 mb-10 lg:w-auto">
+                                </div>
+                                <h3 class="text-xl text-white whitespace-nowrap">Technical <br> Meeting</h3>
+                            </div>
+
+                            <div class="flex flex-col items-center text-center font-jersey flex-shrink-0">
+                                <div
+                                    class="w-8 h-8 rounded-full bg-[#E9C481] flex items-center justify-center text-[#030841] text-xl font-bold mx-auto mb-2">
+                                    5</div>
+                                <h2 class="text-3xl text-[#E9C481] whitespace-nowrap">27 Mar 26</h2>
+                                <h3 class="text-lg text-[#1EC6C4] whitespace-nowrap">📌 Lobby FBE Gedung
+                                    <br>
+                                    St. Bonaventura UAJY
                                 </h3>
                                 <div class="flex gap-2">
-                                    <img src="/assets/coin.svg" alt="" class="w-8 mb-10 mt-2 lg:w-auto">
-                                    <img src="/assets/coin.svg" alt="" class="w-8 mt-2 lg:w-auto">
-                                    <img src="/assets/diamond.svg" alt="">
-                                    <img src="/assets/coin.svg" alt="" class="w-8 mt-2 lg:w-auto">
-                                    <img src="/assets/coin.svg" alt="" class="w-8 mt-2 mb-10 lg:w-auto">
+                                    <img src="/assets/coin.svg" alt="" class="w-6 mb-10 lg:w-auto">
+                                    <img src="/assets/coin.svg" alt="" class="w-6 lg:w-auto">
+                                    <img src="/assets/diamond.svg" alt="" class="w-10">
+                                    <img src="/assets/coin.svg" alt="" class="w-6 lg:w-auto">
+                                    <img src="/assets/coin.svg" alt="" class="w-6 mb-10 lg:w-auto">
                                 </div>
-                                <h3 class="text-2xl text-white whitespace-nowrap">Pelaksanaan <br>Workshop</h3>
+                                <h3 class="text-xl text-white whitespace-nowrap">Pameran <br>Produk</h3>
                             </div>
                         </div>
 
                         <!-- Desktop View - Timeline Container -->
                         <div class="hidden lg:flex flex-col gap-52 mx-auto max-w-5xl">
                             <!-- Baris Pertama -->
+                            <div class="flex gap-3 lg:gap-5 items-center justify-center relative">
+                                <img src="/assets/coin.svg" alt="" class="w-8 lg:w-auto">
+                                <img src="/assets/coin.svg" alt="" class="w-8 lg:w-auto">
+                                <img src="/assets/coin.svg" alt="" class="w-8 lg:w-auto">
+                                <div class="relative flex flex-col items-center">
+                                    <div
+                                        class="absolute -top-28 left-1/2 -translate-x-1/2 font-jersey text-center whitespace-nowrap">
+                                        <div
+                                            class="w-8 h-8 rounded-full bg-[#EA7078] flex items-center justify-center text-[#030841] text-xl font-bold mx-auto mb-2">
+                                            1</div>
+                                        <h2 class="text-2xl lg:text-3xl text-[#EA7078]">09 Feb - 13 Mar 26</h2>
+                                        <h3 class="text-sm lg:text-xl text-[#1EC6C4]">📌 Web IFEST #15</h3>
+                                        <h3 class="text-sm lg:text-2xl text-white mt-8 lg:mt-16">Pendaftaran & <br>
+                                            Pengumpulan Karya</h3>
+                                    </div>
+                                    <img src="/assets/diamond.svg" alt="" class="w-8 lg:w-auto">
+                                </div>
+                                <img src="/assets/coin.svg" alt="" class="w-8 lg:w-auto">
+                                <img src="/assets/coin.svg" alt="" class="w-8 lg:w-auto">
+                                <img src="/assets/coin.svg" alt="" class="w-8 lg:w-auto">
+                                <div class="relative flex flex-col items-center">
+                                    <div
+                                        class="absolute -top-28 left-1/2 -translate-x-1/2 font-jersey text-center whitespace-nowrap">
+                                        <div
+                                            class="w-8 h-8 rounded-full bg-[#E9C481] flex items-center justify-center text-[#030841] text-xl font-bold mx-auto mb-2">
+                                            2</div>
+                                        <h2 class="text-3xl lg:text-4xl text-[#E9C481]">14 - 16 Mar 26</h2>
+                                        <h3 class="text-sm lg:text-xl text-[#1EC6C4]">📌 Dilaksanakan Online</h3>
+                                        <h3 class="text-sm lg:text-2xl text-white mt-8 lg:mt-16">Seleksi &<br>Penilaian
+                                        </h3>
+                                    </div>
+                                    <img src="/assets/diamond.svg" alt="" class="w-8 lg:w-auto">
+                                </div>
+                                <img src="/assets/coin.svg" alt="" class="w-8 lg:w-auto">
+                                <img src="/assets/coin.svg" alt="" class="w-8 lg:w-auto">
+                                <img src="/assets/coin.svg" alt="" class="w-8 lg:w-auto">
+                                <div class="relative flex flex-col items-center">
+                                    <div
+                                        class="absolute -top-28 left-1/2 -translate-x-1/2 font-jersey text-center whitespace-nowrap">
+                                        <div
+                                            class="w-8 h-8 rounded-full bg-[#CE7DD1] flex items-center justify-center text-[#030841] text-xl font-bold mx-auto mb-2">
+                                            3</div>
+                                        <h2 class="text-3xl lg:text-4xl text-[#CE7DD1]">17 Mar 26</h2>
+                                        <h3 class="text-sm lg:text-xl text-[#1EC6C4]">📌 Instagram & Web IFEST #15
+                                        </h3>
+                                        <h3 class="text-sm lg:text-2xl text-white mt-8 lg:mt-16">Pengumuman <br>Finalis
+                                        </h3>
+                                    </div>
+                                    <img src="/assets/diamond.svg" alt="" class="w-8 lg:w-auto">
+                                </div>
+                                <img src="/assets/coin.svg" alt="" class="w-8 lg:w-auto">
+                                <img src="/assets/coin.svg" alt="" class="w-8 lg:w-auto">
+                                <img src="/assets/coin.svg" alt="" class="w-8 lg:w-auto">
+                            </div>
+
+                            <!-- Baris Kedua -->
                             <div class="flex gap-3 lg:gap-5 items-center justify-center relative">
                                 <img src="/assets/coin.svg" alt="" class="w-8 lg:w-auto mt-8">
                                 <img src="/assets/coin.svg" alt="" class="w-8 lg:w-auto mt-8">
@@ -265,11 +371,12 @@
                                     <div
                                         class="absolute -top-28 left-1/2 -translate-x-1/2 font-jersey text-center whitespace-nowrap">
                                         <div
-                                            class="w-8 h-8 rounded-full bg-[#EA7078] flex items-center justify-center text-[#030841] text-xl font-bold mx-auto mb-2">
-                                            1</div>
-                                        <h2 class="text-3xl lg:text-4xl text-[#EA7078]">01 - 30 Apr 26</h2>
-                                        <h3 class="text-sm lg:text-xl text-[#1EC6C4]">📌 Website <br> IFEST #14</h3>
-                                        <h3 class="text-sm lg:text-2xl text-white mt-8 lg:mt-16">Pendaftaran <br>Peserta
+                                            class="w-8 h-8 rounded-full bg-[#CE7DD1] flex items-center justify-center text-[#030841] text-xl font-bold mx-auto mb-2">
+                                            4</div>
+                                        <h2 class="text-3xl lg:text-4xl text-[#CE7DD1]">17 Mar 26</h2>
+                                        <h3 class="text-sm lg:text-xl text-[#1EC6C4]">📌 Online <br>Teams Meeting
+                                        </h3>
+                                        <h3 class="text-sm lg:text-2xl text-white mt-8 lg:mt-16">Technical <br> Meeting
                                         </h3>
                                     </div>
                                     <img src="/assets/diamond.svg" alt="" class="w-8 lg:w-auto mt-8">
@@ -281,12 +388,12 @@
                                     <div
                                         class="absolute -top-28 left-1/2 -translate-x-1/2 font-jersey text-center whitespace-nowrap">
                                         <div
-                                            class="w-8 h-8 rounded-full bg-[#E9C481] flex items-center justify-center text-[#030841] text-xl font-bold mx-auto mb-2">
-                                            2</div>
-                                        <h2 class="text-3xl lg:text-4xl text-[#E9C481]">09 Mei 26</h2>
-                                        <h3 class="text-sm lg:text-xl text-[#1EC6C4]">📌 Ruang Auditorium Gedung <br>
-                                            St. Bonaventura Lt. 4 UAJY</h3>
-                                        <h3 class="text-sm lg:text-2xl text-white mt-8 lg:mt-16">Pelaksanaan <br>Workshop
+                                            class="w-8 h-8 rounded-full bg-[#EA7078] flex items-center justify-center text-[#030841] text-xl font-bold mx-auto mb-2">
+                                            5</div>
+                                        <h2 class="text-3xl lg:text-4xl text-[#EA7078]">27 Mar 26</h2>
+                                        <h3 class="text-sm lg:text-xl text-[#1EC6C4]">📌 Lobby FBE Gedung<br> St.
+                                            Bonaventura UAJY</h3>
+                                        <h3 class="text-sm lg:text-2xl text-white mt-8 lg:mt-16">Pameran <br>Produk
                                         </h3>
                                     </div>
                                     <img src="/assets/diamond.svg" alt="" class="w-8 lg:w-auto mt-8">
@@ -295,7 +402,6 @@
                                 <img src="/assets/coin.svg" alt="" class="w-8 lg:w-auto mt-8">
                                 <img src="/assets/coin.svg" alt="" class="w-8 lg:w-auto mt-8">
                             </div>
-
                         </div>
                     </div>
 
@@ -311,24 +417,61 @@
         <img src="/assets/hill_2.svg" class="absolute w-full h-full object-cover z-10"" alt="Hill">
         <div class="relative max-w-7xl mx-auto px-6 py-4 z-10">
             <h1 class="font-jersey text-2xl md:text-3xl text-[#BDBAC6]">$ nano
-                <span class="text-white">SPEAKER</span>.sql
+                <span class="text-white">PRIZES</span>.sql
             </h1>
             <div class="mt-16 md:mt-0 flex flex-col md:flex-row items-center justify-center gap-14 lg:gap-48">
-                <div class="flex flex-col mt-10">
-                    <img src="/assets/workshop_narsum.svg" alt="" class="w-32 lg:w-40 mx-auto">
+                <div class="flex flex-col order-2 md:order-1 mt-0 md:mt-28">
+                    <img src="/assets/juara_2.svg" alt="" class="w-32 lg:w-40 mx-auto">
                     <div class="font-jersey text-white">
-                        <h2 class="text-center my-2 text-2xl lg:text-3xl">Muhamad Jamaludin</h2>
-                        <h3 class="text-center text-2xl lg:text-3xl">Fullstack Developer & AI Engineer</h3>
-                        <h3 class="text-center text-xl lg:text-2xl">PT Skyshi Digital Indonesia</h3>
+                        <h2 class="text-center my-2 text-2xl lg:text-3xl">JUARA 2</h2>
+                        <h3 class="text-center text-2xl lg:text-3xl">💰 Rp1.000.000,00</h3>
+                        <h3 class="text-center text-xl lg:text-2xl">+ 🏆 Trofi</h3>
+                        <h3 class="text-center text-xl lg:text-2xl">+ 🔖 e-Certificate</h3>
+                    </div>
+                </div>
+
+                <div class="flex flex-col order-1 md:order-2">
+                    <img src="/assets/juara_1.svg" alt="" class="w-32 lg:w-40 mx-auto">
+                    <div class="font-jersey text-white">
+                        <h2 class="text-center my-2 text-2xl lg:text-3xl">JUARA 1</h2>
+                        <h3 class="text-center text-2xl lg:text-3xl">💰 Rp2.000.000,00</h3>
+                        <h3 class="text-center text-xl lg:text-2xl">+ 🏆 Trofi</h3>
+                        <h3 class="text-center text-xl lg:text-2xl">+ 🔖 e-Certificate</h3>
+                    </div>
+                </div>
+
+                <div class="flex flex-col order-3 mt-0 md:mt-44">
+                    <img src="/assets/juara_3.svg" alt="" class="w-32 lg:w-40 mx-auto">
+                    <div class="font-jersey text-white">
+                        <h2 class="text-center my-2 text-2xl lg:text-3xl">JUARA 3</h2>
+                        <h3 class="text-center text-2xl lg:text-3xl">💰 Rp500.000,00</h3>
+                        <h3 class="text-center text-xl lg:text-2xl">+ 🏆 Trofi</h3>
+                        <h3 class="text-center text-xl lg:text-2xl">+ 🔖 e-Certificate</h3>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-14 md:mt-0 flex justify-center">
+                <div class="flex flex-col items-center">
+                    <img src="/assets/juara_favorit.svg" alt="" class="w-28 lg:w-32 mx-auto">
+                    <div class="font-jersey text-white">
+                        <h2 class="text-center my-2 text-2xl lg:text-3xl">⭐ JUARA FAVORIT ⭐</h2>
+                        <h3 class="text-center text-2xl lg:text-3xl">💰 Rp200.000,00</h3>
+                        <h3 class="text-center text-xl lg:text-2xl">+ 🏆 Trofi</h3>
+                        <h3 class="text-center text-xl lg:text-2xl">+ 🔖 e-Certificate</h3>
                     </div>
                 </div>
             </div>
 
             <div class="font-jersey text-white text-center mt-28 md:mt-40 mb-10">
-                <h2 class="text-5xl md:text-6xl lg:text-7xl [filter:drop-shadow(0_0_10px_#FF8800)]">Tertarik?</h2>
-                <h2 class="text-5xl md:text-6xl lg:text-7xl [filter:drop-shadow(0_0_10px_#FF8800)]">Ayo segera daftar!
+                <h2 class="text-5xl md:text-6xl lg:text-7xl [filter:drop-shadow(0_0_10px_#06FCFE)]">Tertarik?</h2>
+                <h2 class="text-5xl md:text-6xl lg:text-7xl [filter:drop-shadow(0_0_10px_#06FCFE)]">Ayo segera daftar!
                 </h2>
                 <div class="flex flex-col justify-center items-center md:flex-row gap-4 lg:gap-6 mt-5 lg:mt-8">
+                    <a href="https://drive.google.com/file/d/1AZcymO9-PX-CIDlXpxLzL3k-BjpJXYJA/view?usp=drivesdk"
+                        target="_blank" class="transition-transform duration-300 hover:scale-105 hover:drop-shadow-lg">
+                        <img src="/assets/btn_download_rb.svg" class="w-64" alt="Button">
+                    </a>
                     <a href="/register" class="transition-transform duration-300 hover:scale-105 hover:drop-shadow-lg">
                         <img src="/assets/btn_daftar_detail.svg" class="w-[9rem]" alt="Button">
                     </a>
@@ -347,14 +490,13 @@
             </div>
 
             <div class="mt-16 mx-5 gap-10 md:gap-28 lg:gap-36 flex flex-col md:flex-row items-center justify-center">
-                <a href="https://wa.me/+6287730884095" target="_blank"
+                <a href="https://wa.me/+6282342311551" target="_blank"
                     class="transition-transform duration-300 hover:scale-105 hover:rotate-6 md:hover:-rotate-6 hover:drop-shadow-lg">
-                    <img src="/assets/ct_leon.svg" alt="" class="w-56 lg:w-64">
+                    <img src="/assets/ct_clarence.svg" alt="" class="w-56 lg:w-64">
                 </a>
-                <a href="https://wa.me/+6282122729535" target="_blank"
-                    class="transition-transform
-                    duration-300 hover:scale-105 hover:-rotate-6 md:hover:rotate-6 hover:drop-shadow-lg">
-                    <img src="/assets/ct_karina.svg" alt="" class="w-56 lg:w-64">
+                <a href="https://wa.me/+6282247125797" target="_blank"
+                    class="transition-transform duration-300 hover:scale-105 hover:-rotate-6 md:hover:rotate-6 hover:drop-shadow-lg">
+                    <img src="/assets/ct_justin.svg" alt="" class="w-56 lg:w-64">
                 </a>
             </div>
         </div>
@@ -367,16 +509,25 @@
             @php
                 $faqs = [
                     [
-                        'q' => 'Siapa saja yang boleh mendaftar?',
-                        'a' => 'Terbuka untuk seluruh mahasiswa di Yogyakarta ya.',
+                        'q' => 'Apakah wadah yang digunakan untuk men-design bebas?',
+                        'a' => 'Iya, bebas apa aja kok.',
                     ],
                     [
-                        'q' => 'Apakah peserta akan mendapatkan sertifikat?',
-                        'a' => 'Tentu dapat ya.',
+                        'q' => 'Apakah guru pendamping bakal ikut menemani kita saat pameran nanti kak?',
+                        'a' => 'Iya, guru pendamping juga diundang untuk menemani kalian!',
                     ],
                     [
-                        'q' => 'Apa saja yang harus dibawa nanti?',
-                        'a' => 'Wajib bawa laptop dan charger ya.',
+                        'q' => 'Satu tim isinya berapa?',
+                        'a' => 'Satu tim isinya minimal 1 orang dan maksimal 2 yaa.',
+                    ],
+                    [
+                        'q' => 'Referensi untuk desain apakah dibebaskan?',
+                        'a' => 'Diperbolehkan darimana saja asal sesuai dengan tema dan orisinil!',
+                    ],
+                    [
+                        'q' => 'Apa saja yang akan menjadi poin penilaian?',
+                        'a' =>
+                            'Layout yang unik, Kesesuaian dengan tema, dan fungsionalitas aplikasi sangat diperhatikan!',
                     ],
                 ];
             @endphp

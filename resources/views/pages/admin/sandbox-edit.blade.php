@@ -1,6 +1,6 @@
 @extends('layouts.main')
 
-@section('title', 'Edit Workshop')
+@section('title', 'Edit Sandbox')
 
 @section('content')
     @include('partials.nav-admin')
@@ -8,10 +8,10 @@
     <section class="bg-white pt-20 max-w-7xl mx-auto px-6 py-6 pb-16">
         <h1 class="font-jersey text-[#1B211A] text-5xl mb-5">Edit Information</h1>
 
-        @if ($workshop)
+        @if ($sandbox)
             <button id="toggle"
                 class="w-full flex items-center justify-between font-jersey text-3xl bg-gray-100 p-3 rounded-lg text-[#1B211A]">
-                <span>Workshop</span>
+                <span>Sandbox</span>
                 <svg id="arrow" class="w-6 h-6 transition-transform duration-300" fill="none" stroke="currentColor"
                     viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
@@ -21,8 +21,8 @@
             <div id="content" class=" transition-all duration-300 mt-6 mb-10 text-[#1B211A]">
                 <div class="flex flex-col-reverse lg:flex-row gap-6">
                     <div class="flex-1 flex flex-col gap-4">
-                        <form action="{{ route('admin.workshop.updatePersonal', $workshop->id) }}" method="POST"
-                            id="informasi_workshop">
+                        <form action="{{ route('admin.sandbox.updatePersonal', $sandbox->id) }}" method="POST"
+                            id="informasi_sandbox">
                             @method('PATCH')
                             @csrf
                             <div class="bg-white shadow rounded-lg p-6">
@@ -35,20 +35,20 @@
                                     <div class="flex flex-col font-jersey">
                                         <label class="text-lg mb-2">Nama Lengkap</label>
                                         <div class="p-3 rounded-2xl border border-[#9195A4] bg-gray-100">
-                                            {{ $workshop->user->name }}
+                                            {{ $sandbox->user->name }}
                                         </div>
                                     </div>
                                     <div class="flex flex-col font-jersey">
                                         <label class="text-lg mb-2">Institusi *</label>
                                         <input type="text" name="institution" required
                                             placeholder="Masukkan institusi pendidikan Anda"
-                                            value="{{ $workshop->institution }}"
+                                            value="{{ $sandbox->institution }}"
                                             class="p-3 rounded-2xl border border-[#9195A4] bg-transparent focus:outline-none focus:ring-2 focus:ring-black">
                                     </div>
                                     <div class="flex flex-col font-jersey">
                                         <label class="text-lg mb-2">Nomor Telepon *</label>
                                         <input type="tel" name="phone" required
-                                            placeholder="Masukkan nomor telepon Anda" value="{{ $workshop->phone }}"
+                                            placeholder="Masukkan nomor telepon Anda" value="{{ $sandbox->phone }}"
                                             class="p-3 rounded-2xl border border-[#9195A4] bg-transparent focus:outline-none focus:ring-2 focus:ring-black">
                                     </div>
                                     <div class="flex flex-col font-jersey">
@@ -57,23 +57,23 @@
                                             <label class="flex items-center gap-2 cursor-pointer">
                                                 <input type="radio" name="gender" value="pria"
                                                     class="accent-black w-5 h-5"
-                                                    {{ isset($workshop) && $workshop->gender === 'pria' ? 'checked' : '' }}>
+                                                    {{ isset($sandbox) && $sandbox->gender === 'pria' ? 'checked' : '' }}>
                                                 <span>Pria</span>
                                             </label>
                                             <label class="flex items-center gap-2 cursor-pointer">
                                                 <input type="radio" name="gender" value="perempuan"
                                                     class="accent-black w-5 h-5"
-                                                    {{ isset($workshop) && $workshop->gender === 'perempuan' ? 'checked' : '' }}>
+                                                    {{ isset($sandbox) && $sandbox->gender === 'perempuan' ? 'checked' : '' }}>
                                                 <span>Perempuan</span>
                                             </label>
                                         </div>
                                     </div>
                                     <div class="flex flex-col font-jersey">
                                         <label class="text-lg mb-2">Tanggal Lahir *</label>
-                                        <input type="date" name="birth_date" value="{{ $workshop->birth_date }}" required
+                                        <input type="date" name="birth_date" value="{{ $sandbox->birth_date }}" required
                                             class="p-3 rounded-2xl border border-[#9195A4] bg-transparent focus:outline-none focus:ring-2 focus:ring-black">
                                     </div>
-                                    <button id="submitWorkshop" type="submit"
+                                    <button id="submitSandbox" type="submit"
                                         class="disabled:opacity-50 disabled:cursor-not-allowed text-white mt-2 font-jersey text-xl p-3 flex items-center justify-center rounded-2xl bg-green-600 hover:opacity-90 transition ">
                                         <span class="btn-text">Simpan</span>
 
@@ -103,19 +103,19 @@
                                 <button x-data="{ open: true }" @mouseenter="open = true" @mouseleave="open = false"
                                     @click="open = !open" @click.outside="open = false" type="button"
                                     class="relative mt-1 font-jersey button border-l-8 border px-4 rounded-lg flex items-center gap-2
-                                        @if ($workshop->status === 'pending') border-orange-500 bg-orange-100 text-orange-800
-                                        @elseif($workshop->status === 'verified') border-green-500 bg-green-100 text-green-800
-                                        @elseif($workshop->status === 'revision') border-red-500 bg-red-100 text-red-800
+                                        @if ($sandbox->status === 'pending') border-orange-500 bg-orange-100 text-orange-800
+                                        @elseif($sandbox->status === 'verified') border-green-500 bg-green-100 text-green-800
+                                        @elseif($sandbox->status === 'revision') border-red-500 bg-red-100 text-red-800
                                         @else border-gray-500 bg-gray-100 text-gray-800 @endif">
 
-                                    <span>{{ ucfirst($workshop->status) }}</span>
+                                    <span>{{ ucfirst($sandbox->status) }}</span>
 
                                     <span
                                         class="flex items-center justify-center w-4 h-4 rounded-full border border-current text-current text-xs font-bold">
                                         i
                                     </span>
 
-                                    @if ($workshop->status_note)
+                                    @if ($sandbox->status_note)
                                         <span x-show="open" x-transition:enter="transition ease-out duration-200"
                                             x-transition:enter-start="opacity-0 translate-y-1 scale-95"
                                             x-transition:enter-end="opacity-100 translate-y-0 scale-100"
@@ -126,24 +126,24 @@
                                             inline-block w-64 max-w-[calc(100vw-2rem)]
                                             break-words  rounded-lg text-[#1B211A] text-sm border text-balance
                                             p-3 shadow-lg z-20
-                                            @if ($workshop->status === 'pending') border-orange-500 bg-orange-100
-                                            @elseif($workshop->status === 'verified') border-green-500 bg-green-100
-                                            @elseif($workshop->status === 'revision') border-red-500 bg-red-100
+                                            @if ($sandbox->status === 'pending') border-orange-500 bg-orange-100
+                                            @elseif($sandbox->status === 'verified') border-green-500 bg-green-100
+                                            @elseif($sandbox->status === 'revision') border-red-500 bg-red-100
                                             @else border-gray-500 bg-gray-100 @endif">
                                             <span>Catatan Admin</span>
                                             <span>
                                                 <hr
-                                                    class="@if ($workshop->status === 'pending') border-orange-500
-                                            @elseif($workshop->status === 'verified') border-green-500
-                                            @elseif($workshop->status === 'revision') border-red-500
+                                                    class="@if ($sandbox->status === 'pending') border-orange-500
+                                            @elseif($sandbox->status === 'verified') border-green-500
+                                            @elseif($sandbox->status === 'revision') border-red-500
                                             @else border-gray-500 @endif">
                                             </span>
 
-                                            {{ $workshop->status_note }}
+                                            {{ $sandbox->status_note }}
                                             <hr
-                                                class="@if ($workshop->status === 'pending') border-orange-500
-                                            @elseif($workshop->status === 'verified') border-green-500
-                                            @elseif($workshop->status === 'revision') border-red-500
+                                                class="@if ($sandbox->status === 'pending') border-orange-500
+                                            @elseif($sandbox->status === 'verified') border-green-500
+                                            @elseif($sandbox->status === 'revision') border-red-500
                                             @else border-gray-500 @endif">
                                             <span>CP: 085342420678 (Riandy)</span>
                                         </span>
@@ -152,7 +152,7 @@
                                 </button>
                             </div>
                             <div class="flex flex-col gap-4">
-                                <form action="{{ route('admin.workshop.upload.ktm', $workshop->id) }}" method="POST"
+                                <form action="{{ route('admin.sandbox.upload.ktm', $sandbox->id) }}" method="POST"
                                     enctype="multipart/form-data">
                                     @csrf
                                     <div class="flex flex-col font-jersey justify-center">
@@ -165,8 +165,8 @@
                                                 class="flex-1 border border-[#9195A4]
                                                     rounded-l-2xl border-r-0
                                                     p-3 min-w-0">
-                                            @if ($workshop->ktm)
-                                                <a href="{{ url('/files/' . basename($workshop->ktm)) }}" target="_blank"
+                                            @if ($sandbox->ktm)
+                                                <a href="{{ url('/files/' . basename($sandbox->ktm)) }}" target="_blank"
                                                     class="flex items-center justify-center
                                                         px-5 text-lg text-white bg-blue-600
                                                         border border-[#9195A4]
@@ -197,7 +197,7 @@
                                         </div>
                                     </div>
                                 </form>
-                                <form action="{{ route('admin.workshop.upload.payment', $workshop->id) }}" method="POST"
+                                <form action="{{ route('admin.sandbox.upload.payment', $sandbox->id) }}" method="POST"
                                     enctype="multipart/form-data">
                                     @csrf
                                     <div class="flex flex-col font-jersey justify-center">
@@ -210,8 +210,8 @@
                                                 class="flex-1 border border-[#9195A4]
                                                     rounded-l-2xl border-r-0
                                                     p-3 min-w-0">
-                                            @if ($workshop->payment)
-                                                <a href="{{ url('/files/' . basename($workshop->payment)) }}"
+                                            @if ($sandbox->payment)
+                                                <a href="{{ url('/files/' . basename($sandbox->payment)) }}"
                                                     target="_blank"
                                                     class="flex items-center justify-center
                                                         px-5 text-lg text-white bg-blue-600
@@ -241,7 +241,7 @@
                                         </div>
                                     </div>
                                 </form>
-                                <form action="{{ route('admin.workshop.upload.twibbon', $workshop->id) }}" method="POST"
+                                <form action="{{ route('admin.sandbox.upload.twibbon', $sandbox->id) }}" method="POST"
                                     enctype="multipart/form-data">
                                     @csrf
                                     <div class="flex flex-col font-jersey justify-center">
@@ -254,8 +254,8 @@
                                                 class="flex-1 border border-[#9195A4]
                                                     rounded-l-2xl border-r-0
                                                     p-3 min-w-0">
-                                            @if ($workshop->twibbon)
-                                                <a href="{{ url('/files/' . basename($workshop->twibbon)) }}"
+                                            @if ($sandbox->twibbon)
+                                                <a href="{{ url('/files/' . basename($sandbox->twibbon)) }}"
                                                     target="_blank"
                                                     class="flex items-center justify-center
                                                         px-5 text-lg text-white bg-blue-600
@@ -285,7 +285,7 @@
                                         </div>
                                     </div>
                                 </form>
-                                <form action="{{ route('admin.workshop.upload.follow_story', $workshop->id) }}"
+                                <form action="{{ route('admin.sandbox.upload.follow_story', $sandbox->id) }}"
                                     method="POST" enctype="multipart/form-data">
                                     @csrf
                                     <div class="flex flex-col font-jersey justify-center">
@@ -298,8 +298,8 @@
                                                 class="flex-1 border border-[#9195A4]
                                                     rounded-l-2xl border-r-0
                                                     p-3 min-w-0">
-                                            @if ($workshop->follow_story)
-                                                <a href="{{ url('/files/' . basename($workshop->follow_story)) }}"
+                                            @if ($sandbox->follow_story)
+                                                <a href="{{ url('/files/' . basename($sandbox->follow_story)) }}"
                                                     target="_blank"
                                                     class="flex items-center justify-center
                                                         px-5 text-lg text-white bg-blue-600
@@ -353,7 +353,7 @@
                     });
                 }
 
-                handleSubmit('informasi_workshop', 'submitWorkshop');
+                handleSubmit('informasi_sandbox', 'submitSandbox');
 
                 document.addEventListener('DOMContentLoaded', () => {
                     const container = document.querySelector('#content > div');

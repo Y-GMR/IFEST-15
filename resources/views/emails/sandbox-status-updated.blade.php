@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Update Status IFEST #14</title>
+    <title>Update Status IFEST #15</title>
     <style>
         @media only screen and (max-width: 600px) {
             .email-container {
@@ -39,7 +39,7 @@
                             style="background:#030841;background:linear-gradient(135deg, #030841 0%, #4f46e5 100%);
                                    padding:20px;text-align:center;">
                             <h2 style="color:#fff;margin:0;font-size:20px;">
-                                Update Status IFEST #14
+                                Update Status IFEST #15
                             </h2>
                         </td>
                     </tr>
@@ -97,7 +97,7 @@
 
                             <p style="margin:20px 0 0 0;">
                                 Salam,<br>
-                                <strong style="color:#7c3aed;">💜 Tim IFEST #14</strong>
+                                <strong style="color:#7c3aed;">💜 Tim IFEST #15</strong>
                             </p>
                         </td>
                     </tr>
@@ -106,7 +106,7 @@
                     <tr style="background:#f4f6f8;">
                         <td style="padding:40px;text-align:center;border-top:1px solid #e5e7eb;">
                             <p style="margin:0;font-size:12px;color:#999;">
-                                &copy; 2026 IFEST #14. All rights reserved.
+                                &copy; 2026 IFEST #15. All rights reserved.
                             </p>
                         </td>
                     </tr>

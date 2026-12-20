@@ -202,7 +202,7 @@
                     </h2>
 
                     <div class="text-white text-base lg:text-lg font-jersey">
-                        <p>Dengan mengisi formulir ini, saya menyetujui penggunaan data pribadi saya oleh panitia IFEST #14
+                        <p>Dengan mengisi formulir ini, saya menyetujui penggunaan data pribadi saya oleh panitia IFEST #15
                             untuk keperluan komunikasi dan informasi terkait acara, serta menjamin bahwa data tersebut akan
                             dijaga kerahasiaannya dan tidak disebarkan tanpa izin.</p>
                     </div>

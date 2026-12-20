@@ -7,15 +7,15 @@ use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Notifications\Messages\MailMessage;
 use Illuminate\Notifications\Notification;
 
-class WorkshopStatusUpdated extends Notification implements ShouldQueue
+class SandboxStatusUpdated extends Notification implements ShouldQueue
 {
     use Queueable;
 
-    protected $workshop;
+    protected $sandbox;
 
-    public function __construct($workshop)
+    public function __construct($sandbox)
     {
-        $this->workshop = $workshop;
+        $this->sandbox = $sandbox;
     }
 
     public function via($notifiable)
@@ -26,12 +26,12 @@ class WorkshopStatusUpdated extends Notification implements ShouldQueue
     public function toMail($notifiable)
     {
         return (new MailMessage)
-            ->subject('Update Status IFEST #14 - Workshop')
-            ->view('emails.workshop-status-updated', [
+            ->subject('Update Status IFEST #15 - Sandbox')
+            ->view('emails.sandbox-status-updated', [
                 'user'        => $notifiable,
-                'workshop'    => $this->workshop,
-                'status'      => $this->workshop->status,
-                'status_note' => $this->workshop->status_note,
+                'sandbox'     => $this->sandbox,
+                'status'      => $this->sandbox->status,
+                'status_note' => $this->sandbox->status_note,
             ]);
     }
 }
