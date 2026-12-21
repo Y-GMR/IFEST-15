@@ -14,28 +14,28 @@
     @php
         $now = now();
 
-        $workshopStart = config('events.workshop.start');
-        $workshopEnd = config('events.workshop.end');
-        $isWorkshopOpen = $now->between($workshopStart, $workshopEnd);
+        $sandboxStart = config('events.sandbox.start');
+        $sandboxEnd = config('events.sandbox.end');
+        $isSandboxOpen = $now->between($sandboxStart, $sandboxEnd);
 
         $wdcStart = config('events.wdc.start');
         $wdcEnd = config('events.wdc.end');
         $isWdcOpen = $now->between($wdcStart, $wdcEnd);
 
-        $mucStart = config('events.muc.start');
-        $mucEnd = config('events.muc.end');
+        $ctfStart = config('events.ctf.start');
+        $ctfEnd = config('events.ctf.end');
 
-        $registeredWorkshop = \App\Models\Workshop::where('user_id', auth()->id())->first();
+        $registeredSandbox = \App\Models\Sandbox::where('user_id', auth()->id())->first();
         $registeredWdc = \App\Models\Team::where('user_id', auth()->id())
             ->where('competition', 'wdc')
             ->first();
-        $registeredMuc = \App\Models\Team::where('user_id', auth()->id())
-            ->where('competition', 'muc')
+        $registeredCtf = \App\Models\Team::where('user_id', auth()->id())
+            ->where('competition', 'ctf')
             ->first();
 
-        $timelineWorkshop = config('events.workshop.timeline');
+        $timelineSandbox = config('events.sandbox.timeline');
         $timelineWdc = config('events.wdc.timeline');
-        $timelineMuc = config('events.muc.timeline');
+        $timelineCtf = config('events.ctf.timeline');
     @endphp
 
     <div x-data="{ open: false, competition: '' }">
@@ -43,25 +43,25 @@
         <section class="bg-white pt-20 max-w-7xl mx-auto px-6 py-6">
             <h1 class="font-jersey text-[#1B211A] text-5xl mb-5">Acara</h1>
 
-            <!-- Workshop -->
+            <!-- Sandbox -->
             <div>
-                <button @if (!$isWorkshopOpen) disabled @endif @click="open = true; competition = 'Workshop'"
+                <button @if (!$isSandboxOpen) disabled @endif @click="open = true; competition = 'Sandbox'"
                     class="relative w-full h-32 max-h-4xl overflow-hidden rounded-lg shadow-lg group
-                       @if (!$isWorkshopOpen) cursor-not-allowed @endif">
-                    <img src="assets/bg/workshop.jpg" alt="" class="w-full h-full object-cover brightness-50">
+                       @if (!$isSandboxOpen) cursor-not-allowed @endif">
+                    <img src="assets/bg/sandbox.jpg" alt="" class="w-full h-full object-cover brightness-50">
                     <div class="absolute inset-0 flex items-center justify-center">
                         <h1
                             class="text-white font-jersey text-4xl md:text-5xl lg:text-6xl text-center transition-opacity duration-300 group-hover:opacity-0
-                               {{ !$isWorkshopOpen ? '[filter:drop-shadow(0_0_5px_#DB282F)]' : '[filter:drop-shadow(0_0_5px_#FFB700)]' }}">
-                            Workshop
+                               {{ !$isSandboxOpen ? '[filter:drop-shadow(0_0_5px_#DB282F)]' : '[filter:drop-shadow(0_0_5px_#FFB700)]' }}">
+                            Sandbox
                         </h1>
 
-                        @if ($isWorkshopOpen)
+                        @if ($isSandboxOpen)
                             <h1
                                 class="text-[#FFB700] [filter:drop-shadow(0_0_2px_#FFB700)] m-5 font-jersey text-4xl md:text-5xl lg:text-6xl text-center absolute opacity-0 transition-opacity duration-300 group-hover:opacity-100">
-                                Daftar Workshop
+                                Daftar Sandbox
                             </h1>
-                        @elseif($now->lt($workshopStart))
+                        @elseif($now->lt($sandboxStart))
                             <h1
                                 class="text-[#ff5056] [filter:drop-shadow(0_0_5px_#DB282F)] m-5 font-jersey text-4xl md:text-5xl lg:text-6xl text-center absolute opacity-0 transition-opacity duration-300 group-hover:opacity-100">
                                 Belum Dibuka
@@ -76,7 +76,7 @@
                 </button>
             </div>
 
-            <!-- WDC & MUC -->
+            <!-- WDC & CTF -->
             <div class="flex w-full gap-3 mt-3 items-center">
                 <div class="w-full">
                     <button @if (!$isWdcOpen) disabled @endif @click="open = true; competition = 'WDC'"
@@ -110,25 +110,25 @@
                     </button>
                 </div>
 
-                @php $isMucOpen = $now->between($mucStart, $mucEnd); @endphp
+                @php $isCtfOpen = $now->between($ctfStart, $ctfEnd); @endphp
                 <div class="w-full">
-                    <button @if (!$isMucOpen) disabled @endif @click="open = true; competition = 'MUC'"
+                    <button @if (!$isCtfOpen) disabled @endif @click="open = true; competition = 'CTF'"
                         class="relative w-full h-32 max-h-4xl overflow-hidden rounded-lg shadow-lg group
-                           @if (!$isMucOpen) cursor-not-allowed @endif">
-                        <img src="assets/bg/muc.jpg" alt="" class="w-full h-full object-cover brightness-50">
+                           @if (!$isCtfOpen) cursor-not-allowed @endif">
+                        <img src="assets/bg/ctf.jpg" alt="" class="w-full h-full object-cover brightness-50">
                         <div class="absolute inset-0 flex items-center justify-center">
                             <h1
                                 class="text-white font-jersey text-4xl md:text-5xl lg:text-6xl text-center transition-opacity duration-300 group-hover:opacity-0
-                               {{ !$isMucOpen ? '[filter:drop-shadow(0_0_5px_#DB282F)]' : '[filter:drop-shadow(0_0_5px_#FFB700)]' }}">
-                                MUC
+                               {{ !$isCtfOpen ? '[filter:drop-shadow(0_0_5px_#DB282F)]' : '[filter:drop-shadow(0_0_5px_#FFB700)]' }}">
+                                CTF
                             </h1>
 
-                            @if ($isMucOpen)
+                            @if ($isCtfOpen)
                                 <h1
                                     class="text-[#FFB700] [filter:drop-shadow(0_0_2px_#FFB700)] m-5 font-jersey text-4xl md:text-5xl lg:text-6xl text-center absolute opacity-0 transition-opacity duration-300 group-hover:opacity-100">
-                                    Daftar MUC
+                                    Daftar CTF
                                 </h1>
-                            @elseif($now->lt($mucStart))
+                            @elseif($now->lt($ctfStart))
                                 <h1
                                     class="text-[#ff5056] [filter:drop-shadow(0_0_5px_#DB282F)] m-5 font-jersey text-4xl md:text-5xl lg:text-6xl text-center absolute opacity-0 transition-opacity duration-300 group-hover:opacity-100">
                                     Belum Dibuka
@@ -152,7 +152,7 @@
             <div @click.away="open = false"
                 class="bg-white rounded-2xl shadow-lg w-full p-8 relative
            max-h-[90vh] overflow-y-auto"
-                :class="competition === 'Workshop' ? 'max-w-xl' : 'max-w-md'">
+                :class="competition === 'Sandbox' ? 'max-w-xl' : 'max-w-md'">
 
                 <button @click="open = false"
                     class="absolute top-4 right-4 w-8 h-8 border border-[#9195A4] hover:border-[#1B211A] rounded-lg flex items-center justify-center transition">
@@ -166,13 +166,13 @@
 
                 <h2 class="text-2xl font-jersey mb-8 text-center" x-text="'Pendaftaran ' + competition "></h2>
                 <form method="POST" id="pendaftaran"
-                    :action="competition === 'Workshop' ? '{{ route('workshop.store') }}' : '{{ route('team.store') }}'">
+                    :action="competition === 'Sandbox' ? '{{ route('sandbox.store') }}' : '{{ route('team.store') }}'">
                     @csrf
                     <div class="gap-5 flex flex-col">
 
                         <input type="hidden" name="competition" :value="competition.toLowerCase()">
 
-                        <template x-if="competition === 'Workshop'">
+                        <template x-if="competition === 'Sandbox'">
                             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
 
                                 <div class="flex flex-col font-jersey order-1">
@@ -238,7 +238,7 @@
                             </div>
                         </template>
 
-                        <template x-if="competition === 'MUC'">
+                        <template x-if="competition === 'CTF'">
                             <div class="flex flex-col gap-4">
                                 <div class="flex flex-col font-jersey">
                                     <label class="text-lg mb-2">Nama Tim *</label>
@@ -274,7 +274,7 @@
                             <input type="checkbox" class="w-8 h-8 accent-yellow-600" id="agree">
                             <span
                                 x-html="`Saya telah membaca dan menyetujui
-        <a href='${competition === 'MUC'
+        <a href='${competition === 'CTF'
             ? 'https://drive.google.com/file/d/1AZcymO9-PX-CIDlXpxLzL3k-BjpJXYJA/view?usp=drivesdk'
             : 'https://bit.ly/RulebookWDC2026'}'
             class='text-blue-600 underline' target='_blank'>
@@ -304,17 +304,17 @@
 
     <section class="bg-white max-w-7xl mx-auto px-6 py-6 mb-10">
         <h1 class="font-jersey text-[#1B211A] text-5xl mb-5">Acara Saya</h1>
-        @if (!$registeredWorkshop && !$registeredWdc && !$registeredMuc)
+        @if (!$registeredSandbox && !$registeredWdc && !$registeredCtf)
             <div
                 class="w-full flex items-center justify-between font-jersey text-xl md:text-2xl mb-6
            bg-gray-50 border border-l-8 border-gray-400 p-4 rounded-lg text-[#1B211A] shadow-sm">
                 <span>Anda belum terdaftar pada acara apa pun saat ini.</span>
             </div>
         @endif
-        @if ($registeredWorkshop)
+        @if ($registeredSandbox)
             <button id="toggle"
                 class="w-full flex items-center justify-between font-jersey text-3xl bg-gray-100 p-3 rounded-lg text-[#1B211A]">
-                <span>Workshop</span>
+                <span>Sandbox</span>
                 <svg id="arrow" class="w-6 h-6 transition-transform duration-300" fill="none"
                     stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
@@ -322,19 +322,19 @@
             </button>
 
             <div id="content" class=" transition-all duration-300 mt-6 mb-10 text-[#1B211A]">
-                <div class="overflow-x-auto mb-6 relative" id="timelineContainerWorkshop">
+                <div class="overflow-x-auto mb-6 relative" id="timelineContainerSandbox">
                     <div class="flex items-start w-max px-4 py-4 relative">
-                        @foreach ($timelineWorkshop as $index => $step)
+                        @foreach ($timelineSandbox as $index => $step)
                             @php
                                 $isCompleted = $now->greaterThan($step['end_date']);
                                 $isActive =
                                     $now->lessThanOrEqualTo($step['end_date']) &&
-                                    ($index == 0 || $now->greaterThan($timelineWorkshop[$index - 1]['end_date']));
+                                    ($index == 0 || $now->greaterThan($timelineSandbox[$index - 1]['end_date']));
                                 $stepNumber = $index + 1;
                             @endphp
 
                             <div class="flex flex-col items-center min-w-[200px] relative z-10"
-                                @if ($isActive) id="activeStepWorkshop" @endif>
+                                @if ($isActive) id="activeStepSandbox" @endif>
                                 <div class="w-8 h-8 flex items-center justify-center rounded-lg
         border-2
         {{ $isCompleted ? 'border-purple-700 bg-purple-700 text-white' : ($isActive ? 'border-purple-700 bg-white text-purple-700' : 'border-gray-300 bg-white text-gray-400') }}"
@@ -358,9 +358,9 @@
 
                 <div @class([
                     'relative w-full mx-auto mb-6',
-                    'px-14 lg:px-20' => $workshopAnnouncements->count() > 1,
+                    'px-14 lg:px-20' => $sandboxAnnouncements->count() > 1,
                 ])>
-                    @if ($workshopAnnouncements->count() > 1)
+                    @if ($sandboxAnnouncements->count() > 1)
                         <button id="prevBtn"
                             class="absolute left-0 top-1/2 -translate-y-1/2 z-10 p-3 bg-yellow-100 text-[#1B211A] rounded-md shadow">
                             &#8592;
@@ -369,7 +369,7 @@
 
                     <div id="slider" class="overflow-hidden relative">
                         <div class="flex transition-transform duration-300" id="slides">
-                            @foreach ($workshopAnnouncements as $announcement)
+                            @foreach ($sandboxAnnouncements as $announcement)
                                 <div
                                     class="min-w-full p-6 rounded-lg bg-yellow-100 border border-l-8 border-yellow-500 shadow">
                                     <h4 class="font-jersey text-lg text-[#1B211A] mb-1">Pengumuman |
@@ -384,7 +384,7 @@
 
 
 
-                    @if ($workshopAnnouncements->count() > 1)
+                    @if ($sandboxAnnouncements->count() > 1)
                         <button id="nextBtn"
                             class="absolute right-0 top-1/2 -translate-y-1/2 z-10 p-3 bg-yellow-100 text-[#1B211A] rounded-md shadow">
                             &#8594;
@@ -394,7 +394,7 @@
 
                 <div class="flex flex-col-reverse lg:flex-row gap-6">
                     <div class="flex-1 flex flex-col gap-4">
-                        <form action="{{ route('workshop.updatePersonal') }}" method="POST" id="informasi_workshop">
+                        <form action="{{ route('sandbox.updatePersonal') }}" method="POST" id="informasi_sandbox">
                             @method('PATCH')
                             @csrf
                             <div class="bg-white shadow rounded-lg p-6">
@@ -414,14 +414,14 @@
                                         <label class="text-lg mb-2">Institusi *</label>
                                         <input type="text" name="institution" required
                                             placeholder="Masukkan institusi pendidikan Anda"
-                                            value="{{ $registeredWorkshop->institution }}"
+                                            value="{{ $registeredSandbox->institution }}"
                                             class="p-3 rounded-2xl border border-[#9195A4] bg-transparent focus:outline-none focus:ring-2 focus:ring-black">
                                     </div>
                                     <div class="flex flex-col font-jersey">
                                         <label class="text-lg mb-2">Nomor Telepon *</label>
                                         <input type="tel" name="phone" required
                                             placeholder="Masukkan nomor telepon Anda"
-                                            value="{{ $registeredWorkshop->phone }}"
+                                            value="{{ $registeredSandbox->phone }}"
                                             class="p-3 rounded-2xl border border-[#9195A4] bg-transparent focus:outline-none focus:ring-2 focus:ring-black">
                                     </div>
                                     <div class="flex flex-col font-jersey">
@@ -430,13 +430,13 @@
                                             <label class="flex items-center gap-2 cursor-pointer">
                                                 <input type="radio" name="gender" value="pria"
                                                     class="accent-black w-5 h-5"
-                                                    {{ isset($registeredWorkshop) && $registeredWorkshop->gender === 'pria' ? 'checked' : '' }}>
+                                                    {{ isset($registeredSandbox) && $registeredSandbox->gender === 'pria' ? 'checked' : '' }}>
                                                 <span>Pria</span>
                                             </label>
                                             <label class="flex items-center gap-2 cursor-pointer">
                                                 <input type="radio" name="gender" value="perempuan"
                                                     class="accent-black w-5 h-5"
-                                                    {{ isset($registeredWorkshop) && $registeredWorkshop->gender === 'perempuan' ? 'checked' : '' }}>
+                                                    {{ isset($registeredSandbox) && $registeredSandbox->gender === 'perempuan' ? 'checked' : '' }}>
                                                 <span>Perempuan</span>
                                             </label>
                                         </div>
@@ -444,12 +444,12 @@
                                     <div class="flex flex-col font-jersey">
                                         <label class="text-lg mb-2">Tanggal Lahir *</label>
                                         <input type="date" name="birth_date"
-                                            value="{{ $registeredWorkshop->birth_date }}" required
+                                            value="{{ $registeredSandbox->birth_date }}" required
                                             class="p-3 rounded-2xl border border-[#9195A4] bg-transparent focus:outline-none focus:ring-2 focus:ring-black">
                                     </div>
 
-                                    <button id="submitWorkshop" type="submit"
-                                        @if (!$isWorkshopOpen) disabled @endif
+                                    <button id="submitSandbox" type="submit"
+                                        @if (!$isSandboxOpen) disabled @endif
                                         class="disabled:opacity-50 disabled:cursor-not-allowed text-white mt-2 font-jersey text-xl p-3 flex items-center justify-center rounded-2xl bg-green-600 hover:opacity-90 transition ">
                                         <span class="btn-text">Simpan</span>
 
@@ -479,19 +479,19 @@
                                 <button x-data="{ open: true }" @mouseenter="open = true" @mouseleave="open = false"
                                     @click="open = !open" @click.outside="open = false" type="button"
                                     class="relative mt-1 font-jersey button border-l-8 border px-4 rounded-lg flex items-center gap-2
-                                        @if ($registeredWorkshop->status === 'pending') border-orange-500 bg-orange-100 text-orange-800
-                                        @elseif($registeredWorkshop->status === 'verified') border-green-500 bg-green-100 text-green-800
-                                        @elseif($registeredWorkshop->status === 'revision') border-red-500 bg-red-100 text-red-800
+                                        @if ($registeredSandbox->status === 'pending') border-orange-500 bg-orange-100 text-orange-800
+                                        @elseif($registeredSandbox->status === 'verified') border-green-500 bg-green-100 text-green-800
+                                        @elseif($registeredSandbox->status === 'revision') border-red-500 bg-red-100 text-red-800
                                         @else border-gray-500 bg-gray-100 text-gray-800 @endif">
 
-                                    <span>{{ ucfirst($registeredWorkshop->status) }}</span>
+                                    <span>{{ ucfirst($registeredSandbox->status) }}</span>
 
                                     <span
                                         class="flex items-center justify-center w-4 h-4 rounded-full border border-current text-current text-xs font-bold">
                                         i
                                     </span>
 
-                                    @if ($registeredWorkshop->status_note)
+                                    @if ($registeredSandbox->status_note)
                                         <span x-show="open" x-transition:enter="transition ease-out duration-200"
                                             x-transition:enter-start="opacity-0 translate-y-1 scale-95"
                                             x-transition:enter-end="opacity-100 translate-y-0 scale-100"
@@ -502,23 +502,23 @@
                                             inline-block w-64 max-w-[calc(100vw-2rem)]
                                             break-words  rounded-lg text-[#1B211A] text-sm border text-balance
                                             p-3 shadow-lg z-20
-                                            @if ($registeredWorkshop->status === 'pending') border-orange-500 bg-orange-100
-                                            @elseif($registeredWorkshop->status === 'verified') border-green-500 bg-green-100
-                                            @elseif($registeredWorkshop->status === 'revision') border-red-500 bg-red-100
+                                            @if ($registeredSandbox->status === 'pending') border-orange-500 bg-orange-100
+                                            @elseif($registeredSandbox->status === 'verified') border-green-500 bg-green-100
+                                            @elseif($registeredSandbox->status === 'revision') border-red-500 bg-red-100
                                             @else border-gray-500 bg-gray-100 @endif">
                                             <span>Catatan Admin</span>
                                             <span>
                                                 <hr
-                                                    class="@if ($registeredWorkshop->status === 'pending') border-orange-500
-                                            @elseif($registeredWorkshop->status === 'verified') border-green-500
-                                            @elseif($registeredWorkshop->status === 'revision') border-red-500
+                                                    class="@if ($registeredSandbox->status === 'pending') border-orange-500
+                                            @elseif($registeredSandbox->status === 'verified') border-green-500
+                                            @elseif($registeredSandbox->status === 'revision') border-red-500
                                             @else border-gray-500 @endif">
                                             </span>
-                                            {{ $registeredWorkshop->status_note }}
+                                            {{ $registeredSandbox->status_note }}
                                             <hr
-                                                class="@if ($registeredWorkshop->status === 'pending') border-orange-500
-                                            @elseif($registeredWorkshop->status === 'verified') border-green-500
-                                            @elseif($registeredWorkshop->status === 'revision') border-red-500
+                                                class="@if ($registeredSandbox->status === 'pending') border-orange-500
+                                            @elseif($registeredSandbox->status === 'verified') border-green-500
+                                            @elseif($registeredSandbox->status === 'revision') border-red-500
                                             @else border-gray-500 @endif">
                                             <span>CP: 085342420678 (Riandy)</span>
                                         </span>
@@ -526,10 +526,10 @@
                                 </button>
                             </div>
                             @if (
-                                !$registeredWorkshop->ktm ||
-                                    !$registeredWorkshop->payment ||
-                                    !$registeredWorkshop->twibbon ||
-                                    !$registeredWorkshop->follow_story)
+                                !$registeredSandbox->ktm ||
+                                    !$registeredSandbox->payment ||
+                                    !$registeredSandbox->twibbon ||
+                                    !$registeredSandbox->follow_story)
                                 <div
                                     class="min-w-full p-4 mb-5 rounded-lg bg-red-100 border border-l-8 border-red-500 shadow">
                                     <h4 class="font-jersey text-lg text-[#1B211A] mb-1">Pemberitahuan</h4>
@@ -549,7 +549,7 @@
                                 </div>
                             @endif
                             <div class="flex flex-col gap-4">
-                                <form action="{{ route('workshop.upload.ktm') }}" method="POST"
+                                <form action="{{ route('sandbox.upload.ktm') }}" method="POST"
                                     enctype="multipart/form-data">
                                     @csrf
                                     <div class="flex flex-col font-jersey justify-center">
@@ -562,8 +562,8 @@
                                                 class="flex-1 border border-[#9195A4]
                                                     rounded-l-2xl border-r-0
                                                     p-3 min-w-0">
-                                            @if ($registeredWorkshop->ktm)
-                                                <a href="{{ url('/files/' . basename($registeredWorkshop->ktm)) }}"
+                                            @if ($registeredSandbox->ktm)
+                                                <a href="{{ url('/files/' . basename($registeredSandbox->ktm)) }}"
                                                     target="_blank"
                                                     class="flex items-center justify-center
                                                         px-5 text-lg text-white bg-blue-600
@@ -573,7 +573,7 @@
                                                     Preview
                                                 </a>
 
-                                                <button type="submit" @if (!$isWorkshopOpen) disabled @endif
+                                                <button type="submit" @if (!$isSandboxOpen) disabled @endif
                                                     class="px-5 text-lg text-white bg-amber-400
                                                         border border-[#9195A4]
                                                         border-l-0 rounded-r-2xl
@@ -582,7 +582,7 @@
                                                     Ubah
                                                 </button>
                                             @else
-                                                <button type="submit" @if (!$isWorkshopOpen) disabled @endif
+                                                <button type="submit" @if (!$isSandboxOpen) disabled @endif
                                                     class="px-5 text-lg text-white bg-green-600
                                                         border border-[#9195A4]
                                                         border-l-0 rounded-r-2xl
@@ -595,7 +595,7 @@
 
                                     </div>
                                 </form>
-                                <form action="{{ route('workshop.upload.payment') }}" method="POST"
+                                <form action="{{ route('sandbox.upload.payment') }}" method="POST"
                                     enctype="multipart/form-data">
                                     @csrf
                                     <div class="flex flex-col font-jersey justify-center">
@@ -608,8 +608,8 @@
                                                 class="flex-1 border border-[#9195A4]
                                                     rounded-l-2xl border-r-0
                                                     p-3 min-w-0">
-                                            @if ($registeredWorkshop->payment)
-                                                <a href="{{ url('/files/' . basename($registeredWorkshop->payment)) }}"
+                                            @if ($registeredSandbox->payment)
+                                                <a href="{{ url('/files/' . basename($registeredSandbox->payment)) }}"
                                                     target="_blank"
                                                     class="flex items-center justify-center
                                                         px-5 text-lg text-white bg-blue-600
@@ -618,7 +618,7 @@
                                                         -ml-px hover:opacity-90">
                                                     Preview
                                                 </a>
-                                                <button type="submit" @if (!$isWorkshopOpen) disabled @endif
+                                                <button type="submit" @if (!$isSandboxOpen) disabled @endif
                                                     class="px-5 text-lg text-white bg-amber-400
                                                         border border-[#9195A4]
                                                         border-l-0 rounded-r-2xl
@@ -627,7 +627,7 @@
                                                     Ubah
                                                 </button>
                                             @else
-                                                <button type="submit" @if (!$isWorkshopOpen) disabled @endif
+                                                <button type="submit" @if (!$isSandboxOpen) disabled @endif
                                                     class="px-5 text-lg text-white bg-green-600
                                                         border border-[#9195A4]
                                                         border-l-0 rounded-r-2xl
@@ -639,7 +639,7 @@
                                         </div>
                                     </div>
                                 </form>
-                                <form action="{{ route('workshop.upload.twibbon') }}" method="POST"
+                                <form action="{{ route('sandbox.upload.twibbon') }}" method="POST"
                                     enctype="multipart/form-data">
                                     @csrf
                                     <div class="flex flex-col font-jersey justify-center">
@@ -652,8 +652,8 @@
                                                 class="flex-1 border border-[#9195A4]
                                                     rounded-l-2xl border-r-0
                                                     p-3 min-w-0">
-                                            @if ($registeredWorkshop->twibbon)
-                                                <a href="{{ url('/files/' . basename($registeredWorkshop->twibbon)) }}"
+                                            @if ($registeredSandbox->twibbon)
+                                                <a href="{{ url('/files/' . basename($registeredSandbox->twibbon)) }}"
                                                     target="_blank"
                                                     class="flex items-center justify-center
                                                         px-5 text-lg text-white bg-blue-600
@@ -662,7 +662,7 @@
                                                         -ml-px hover:opacity-90">
                                                     Preview
                                                 </a>
-                                                <button type="submit" @if (!$isWorkshopOpen) disabled @endif
+                                                <button type="submit" @if (!$isSandboxOpen) disabled @endif
                                                     class="px-5 text-lg text-white bg-amber-400
                                                         border border-[#9195A4]
                                                         border-l-0 rounded-r-2xl
@@ -671,7 +671,7 @@
                                                     Ubah
                                                 </button>
                                             @else
-                                                <button type="submit" @if (!$isWorkshopOpen) disabled @endif
+                                                <button type="submit" @if (!$isSandboxOpen) disabled @endif
                                                     class="px-5 text-lg text-white bg-green-600
                                                         border border-[#9195A4]
                                                         border-l-0 rounded-r-2xl
@@ -683,7 +683,7 @@
                                         </div>
                                     </div>
                                 </form>
-                                <form action="{{ route('workshop.upload.follow_story') }}" method="POST"
+                                <form action="{{ route('sandbox.upload.follow_story') }}" method="POST"
                                     enctype="multipart/form-data">
                                     @csrf
                                     <div class="flex flex-col font-jersey justify-center">
@@ -696,8 +696,8 @@
                                                 class="flex-1 border border-[#9195A4]
                                                     rounded-l-2xl border-r-0
                                                     p-3 min-w-0">
-                                            @if ($registeredWorkshop->follow_story)
-                                                <a href="{{ url('/files/' . basename($registeredWorkshop->follow_story)) }}"
+                                            @if ($registeredSandbox->follow_story)
+                                                <a href="{{ url('/files/' . basename($registeredSandbox->follow_story)) }}"
                                                     target="_blank"
                                                     class="flex items-center justify-center
                                                         px-5 text-lg text-white bg-blue-600
@@ -706,7 +706,7 @@
                                                         -ml-px hover:opacity-90">
                                                     Preview
                                                 </a>
-                                                <button type="submit" @if (!$isWorkshopOpen) disabled @endif
+                                                <button type="submit" @if (!$isSandboxOpen) disabled @endif
                                                     class="px-5 text-lg text-white bg-amber-400
                                                         border border-[#9195A4]
                                                         border-l-0 rounded-r-2xl
@@ -715,7 +715,7 @@
                                                     Ubah
                                                 </button>
                                             @else
-                                                <button type="submit" @if (!$isWorkshopOpen) disabled @endif
+                                                <button type="submit" @if (!$isSandboxOpen) disabled @endif
                                                     class="px-5 text-lg text-white bg-green-600
                                                         border border-[#9195A4]
                                                         border-l-0 rounded-r-2xl
@@ -751,7 +751,7 @@
                     });
                 }
 
-                handleSubmit('informasi_workshop', 'submitWorkshop');
+                handleSubmit('informasi_sandbox', 'submitSandbox');
 
                 document.addEventListener('DOMContentLoaded', () => {
                     const container = document.querySelector('#content > div');
@@ -796,8 +796,8 @@
                 }
 
                 document.addEventListener('DOMContentLoaded', () => {
-                    const activeStep = document.getElementById('activeStepWorkshop');
-                    const container = document.getElementById('timelineContainerWorkshop');
+                    const activeStep = document.getElementById('activeStepSandbox');
+                    const container = document.getElementById('timelineContainerSandbox');
 
                     if (!activeStep || !container) return;
 
@@ -1506,30 +1506,30 @@
                 });
             </script>
         @endif
-        @if ($registeredMuc)
-            <button id="mucToggle"
+        @if ($registeredCtf)
+            <button id="ctfToggle"
                 class="w-full flex items-center justify-between font-jersey text-3xl bg-gray-100 p-3 rounded-lg text-[#1B211A] mt-5">
-                <span>MUC</span>
-                <svg id="mucArrow" class="w-6 h-6 transition-transform duration-300" fill="none"
+                <span>CTF</span>
+                <svg id="ctfArrow" class="w-6 h-6 transition-transform duration-300" fill="none"
                     stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
                 </svg>
             </button>
 
-            <div id="mucContent" class=" transition-all duration-300 mt-6 mb-10 text-[#1B211A]">
-                <div class="overflow-x-auto mt-5 mb-6 relative" id="timelineContainerMuc">
+            <div id="ctfContent" class=" transition-all duration-300 mt-6 mb-10 text-[#1B211A]">
+                <div class="overflow-x-auto mt-5 mb-6 relative" id="timelineContainerCtf">
                     <div class="flex items-start w-max px-4 py-4 relative">
-                        @foreach ($timelineMuc as $index => $step)
+                        @foreach ($timelineCtf as $index => $step)
                             @php
                                 $isCompleted = $now->greaterThan($step['end_date']);
                                 $isActive =
                                     $now->lessThanOrEqualTo($step['end_date']) &&
-                                    ($index == 0 || $now->greaterThan($timelineMuc[$index - 1]['end_date']));
+                                    ($index == 0 || $now->greaterThan($timelineCtf[$index - 1]['end_date']));
                                 $stepNumber = $index + 1;
                             @endphp
 
                             <div class="flex flex-col items-center min-w-[200px] relative z-10"
-                                @if ($isActive) id="activeStepMuc" @endif>
+                                @if ($isActive) id="activeStepCtf" @endif>
                                 <div class="w-8 h-8 flex items-center justify-center rounded-lg
         border-2
         {{ $isCompleted ? 'border-purple-700 bg-purple-700 text-white' : ($isActive ? 'border-purple-700 bg-white text-purple-700' : 'border-gray-300 bg-white text-gray-400') }}"
@@ -1552,18 +1552,18 @@
                 </div>
                 <div @class([
                     'relative w-full mx-auto mb-6',
-                    'px-14 lg:px-20' => $mucAnnouncements->count() > 1,
+                    'px-14 lg:px-20' => $ctfAnnouncements->count() > 1,
                 ])>
-                    @if ($mucAnnouncements->count() > 1)
-                        <button id="mucPrevBtn"
+                    @if ($ctfAnnouncements->count() > 1)
+                        <button id="ctfPrevBtn"
                             class="absolute left-0 top-1/2 -translate-y-1/2 z-10 p-3 bg-yellow-100 text-[#1B211A] rounded-md shadow">
                             &#8592;
                         </button>
                     @endif
 
-                    <div id="mucSlider" class="overflow-hidden relative">
-                        <div class="flex transition-transform duration-300" id="mucSlides">
-                            @foreach ($mucAnnouncements as $announcement)
+                    <div id="ctfSlider" class="overflow-hidden relative">
+                        <div class="flex transition-transform duration-300" id="ctfSlides">
+                            @foreach ($ctfAnnouncements as $announcement)
                                 <div
                                     class="min-w-full p-6 rounded-lg bg-yellow-100 border border-l-8 border-yellow-500 shadow">
                                     <h4 class="font-jersey text-lg text-[#1B211A] mb-1">Pengumuman |
@@ -1576,8 +1576,8 @@
                         </div>
                     </div>
 
-                    @if ($mucAnnouncements->count() > 1)
-                        <button id="mucNextBtn"
+                    @if ($ctfAnnouncements->count() > 1)
+                        <button id="ctfNextBtn"
                             class="absolute right-0 top-1/2 -translate-y-1/2 z-10 p-3 bg-yellow-100 text-[#1B211A] rounded-md shadow">
                             &#8594;
                         </button>
@@ -1586,7 +1586,7 @@
 
                 <div class="flex flex-col-reverse lg:flex-row gap-6">
                     <div class="flex-1 flex flex-col gap-5">
-                        @foreach ($registeredMuc->members as $index => $member)
+                        @foreach ($registeredCtf->members as $index => $member)
                             <div class="bg-white shadow rounded-lg p-6 flex flex-col gap-2">
 
                                 @if ($index == 0)
@@ -1606,12 +1606,12 @@
                                                     class="absolute left-0 bottom-[-5px] h-[3px] w-1/2 rounded-lg bg-[#1B211A]"></span>
                                             </span>
                                         </h3>
-                                        <form action="{{ route('muc.team.destroyMember', $member->id) }}" method="POST">
+                                        <form action="{{ route('ctf.team.destroyMember', $member->id) }}" method="POST">
                                             @method('DELETE')
                                             @csrf
                                             <input type="hidden" name="member_id" value="{{ $member->id }}">
 
-                                            <button @if (!$isMucOpen) disabled @endif
+                                            <button @if (!$isCtfOpen) disabled @endif
                                                 class="disabled:opacity-50 disabled:cursor-not-allowed font-jersey button border-red-500  bg-red-100 text-red-800 border border-l-8 px-4 rounded-lg">
                                                 Hapus dari Tim
                                             </button>
@@ -1620,8 +1620,8 @@
                                     </div>
                                 @endif
 
-                                <form id="updateMemberForm_muc{{ $member->id }}"
-                                    action="{{ route('muc.team.updateMember', $member->id) }}" method="POST">
+                                <form id="updateMemberForm_ctf{{ $member->id }}"
+                                    action="{{ route('ctf.team.updateMember', $member->id) }}" method="POST">
                                     @method('PATCH')
                                     @csrf
                                     <input type="hidden" name="member_id" value="{{ $member->id }}">
@@ -1665,8 +1665,8 @@
                                                 class="p-3 rounded-2xl border border-[#9195A4] bg-transparent focus:outline-none focus:ring-2 focus:ring-black">
                                         </div>
 
-                                        <button id="updateMemberMuc_{{ $member->id }}" type="submit"
-                                            @if (!$isMucOpen) disabled @endif
+                                        <button id="updateMemberCtf_{{ $member->id }}" type="submit"
+                                            @if (!$isCtfOpen) disabled @endif
                                             class="disabled:opacity-50 disabled:cursor-not-allowed
                                         text-white mt-2 font-jersey text-xl p-3
                                         rounded-2xl bg-green-600 hover:opacity-90 transition flex items-center justify-center">
@@ -1684,14 +1684,14 @@
                                 </form>
                             </div>
                         @endforeach
-                        @if ($registeredMuc->members->count() < 2)
+                        @if ($registeredCtf->members->count() < 2)
                             <div x-data="{ openAddMember: false }">
                                 <button type="button" @click="openAddMember = true"
-                                    @if (!$isMucOpen) disabled @endif
+                                    @if (!$isCtfOpen) disabled @endif
                                     class="w-full disabled:opacity-50 disabled:cursor-not-allowed
            text-white mt-2 font-jersey text-xl p-3
            rounded-2xl bg-blue-600 hover:opacity-90 transition">
-                                    Tambah anggota [{{ $registeredMuc->members->count() }}/2]
+                                    Tambah anggota [{{ $registeredCtf->members->count() }}/2]
                                 </button>
 
                                 <div x-show="openAddMember" x-cloak
@@ -1710,10 +1710,10 @@
                                             Tambah Anggota
                                         </h2>
 
-                                        <form id="addMemberForm_muc" method="POST"
-                                            action="{{ route('muc.team.addMember') }}" class="flex flex-col gap-4">
+                                        <form id="addMemberForm_ctf" method="POST"
+                                            action="{{ route('ctf.team.addMember') }}" class="flex flex-col gap-4">
                                             @csrf
-                                            <input type="hidden" name="team_id" value="{{ $registeredMuc->id }}">
+                                            <input type="hidden" name="team_id" value="{{ $registeredCtf->id }}">
 
                                             <div class="flex flex-col font-jersey">
                                                 <label class="text-lg mb-2">Nama Lengkap *</label>
@@ -1753,8 +1753,8 @@
                                                     class="p-3 rounded-2xl border border-[#9195A4] bg-transparent focus:outline-none focus:ring-2 focus:ring-black">
                                             </div>
 
-                                            <button id="submitMemberMuc" type="submit"
-                                                @if (!$isMucOpen) disabled @endif
+                                            <button id="submitMemberCtf" type="submit"
+                                                @if (!$isCtfOpen) disabled @endif
                                                 class="disabled:opacity-50 disabled:cursor-not-allowed mt-4 text-white font-jersey text-xl p-3
                    rounded-2xl bg-blue-600 hover:opacity-90 transition flex items-center justify-center">
                                                 <span class="btn-text">Tambah</span>
@@ -1786,19 +1786,19 @@
                                 <button x-data="{ open: true }" @mouseenter="open = true" @mouseleave="open = false"
                                     @click="open = !open" @click.outside="open = false" type="button"
                                     class="relative mt-1 font-jersey button border-l-8 border px-4 rounded-lg flex items-center gap-2
-                    @if ($registeredMuc->status === 'pending') border-orange-500 bg-orange-100 text-orange-800
-                    @elseif($registeredMuc->status === 'verified') border-green-500 bg-green-100 text-green-800
-                    @elseif($registeredMuc->status === 'revision') border-red-500 bg-red-100 text-red-800
+                    @if ($registeredCtf->status === 'pending') border-orange-500 bg-orange-100 text-orange-800
+                    @elseif($registeredCtf->status === 'verified') border-green-500 bg-green-100 text-green-800
+                    @elseif($registeredCtf->status === 'revision') border-red-500 bg-red-100 text-red-800
                     @else border-gray-500 bg-gray-100 text-gray-800 @endif">
 
-                                    <span>{{ ucfirst($registeredMuc->status) }}</span>
+                                    <span>{{ ucfirst($registeredCtf->status) }}</span>
 
                                     <span
                                         class="flex items-center justify-center w-4 h-4 rounded-full border border-current text-current text-xs font-bold">
                                         i
                                     </span>
 
-                                    @if ($registeredMuc->status_note)
+                                    @if ($registeredCtf->status_note)
                                         <span x-show="open" x-transition:enter="transition ease-out duration-200"
                                             x-transition:enter-start="opacity-0 translate-y-1 scale-95"
                                             x-transition:enter-end="opacity-100 translate-y-0 scale-100"
@@ -1809,23 +1809,23 @@
                         inline-block w-64 max-w-[calc(100vw-2rem)]
                         break-words  rounded-lg text-[#1B211A] text-sm border text-balance
                         p-3 shadow-lg z-20
-                        @if ($registeredMuc->status === 'pending') border-orange-500 bg-orange-100
-                        @elseif($registeredMuc->status === 'verified') border-green-500 bg-green-100
-                        @elseif($registeredMuc->status === 'revision') border-red-500 bg-red-100
+                        @if ($registeredCtf->status === 'pending') border-orange-500 bg-orange-100
+                        @elseif($registeredCtf->status === 'verified') border-green-500 bg-green-100
+                        @elseif($registeredCtf->status === 'revision') border-red-500 bg-red-100
                         @else border-gray-500 bg-gray-100 @endif">
                                             <span>Catatan Admin</span>
                                             <span>
                                                 <hr
-                                                    class="@if ($registeredMuc->status === 'pending') border-orange-500
-                                @elseif($registeredMuc->status === 'verified') border-green-500
-                                @elseif($registeredMuc->status === 'revision') border-red-500
+                                                    class="@if ($registeredCtf->status === 'pending') border-orange-500
+                                @elseif($registeredCtf->status === 'verified') border-green-500
+                                @elseif($registeredCtf->status === 'revision') border-red-500
                                 @else border-gray-500 @endif">
                                             </span>
-                                            {{ $registeredMuc->status_note }}
+                                            {{ $registeredCtf->status_note }}
                                             <hr
-                                                class="@if ($registeredMuc->status === 'pending') border-orange-500
-                                            @elseif($registeredMuc->status === 'verified') border-green-500
-                                            @elseif($registeredMuc->status === 'revision') border-red-500
+                                                class="@if ($registeredCtf->status === 'pending') border-orange-500
+                                            @elseif($registeredCtf->status === 'verified') border-green-500
+                                            @elseif($registeredCtf->status === 'revision') border-red-500
                                             @else border-gray-500 @endif">
                                             <span>CP: 081279776676 (Rhexsen)</span>
                                         </span>
@@ -1833,14 +1833,14 @@
                                 </button>
                             </div>
                             <div class="flex flex-col gap-4 mb-10">
-                                <form action="{{ route('muc.team.updateTeam') }}" method="POST" id="informasi_muc">
+                                <form action="{{ route('ctf.team.updateTeam') }}" method="POST" id="informasi_ctf">
                                     @method('PATCH')
                                     @csrf
                                     <div class="flex flex-col gap-4">
                                         <div class="flex flex-col font-jersey">
                                             <label class="text-lg mb-2">Nama Tim</label>
                                             <div class="p-3 rounded-2xl border border-[#9195A4] bg-gray-100">
-                                                {{ $registeredMuc->name }}
+                                                {{ $registeredCtf->name }}
                                             </div>
                                         </div>
 
@@ -1848,7 +1848,7 @@
                                             <label class="text-lg mb-2">Institusi *</label>
                                             <input type="text" name="institution" required
                                                 placeholder="Masukkan institusi pendidikan Anda"
-                                                value="{{ $registeredMuc->institution }}"
+                                                value="{{ $registeredCtf->institution }}"
                                                 class="p-3 rounded-2xl border border-[#9195A4] bg-transparent focus:outline-none focus:ring-2 focus:ring-black">
                                         </div>
 
@@ -1856,7 +1856,7 @@
                                             <label class="text-lg mb-2">Alamat Institusi *</label>
                                             <input type="text" name="address" required
                                                 placeholder="Masukkan alamat institusi pendidikan Anda"
-                                                value="{{ $registeredMuc->address }}"
+                                                value="{{ $registeredCtf->address }}"
                                                 class="p-3 rounded-2xl border border-[#9195A4] bg-transparent focus:outline-none focus:ring-2 focus:ring-black">
                                         </div>
 
@@ -1872,7 +1872,7 @@
                                             <label class="text-lg mb-2">Nama Lengkap (Opsional)</label>
                                             <input type="text" name="teacher_name"
                                                 placeholder="Masukkan nama guru pendamping"
-                                                value="{{ $registeredMuc->teacher_name }}"
+                                                value="{{ $registeredCtf->teacher_name }}"
                                                 class="p-3 rounded-2xl border border-[#9195A4] bg-transparent focus:outline-none focus:ring-2 focus:ring-black">
                                         </div>
 
@@ -1880,12 +1880,12 @@
                                             <label class="text-lg mb-2">Telepon (Opsional)</label>
                                             <input type="tel" name="teacher_phone"
                                                 placeholder="Masukkan nomor telepon guru pendamping"
-                                                value="{{ $registeredMuc->teacher_phone }}"
+                                                value="{{ $registeredCtf->teacher_phone }}"
                                                 class="p-3 rounded-2xl border border-[#9195A4] bg-transparent focus:outline-none focus:ring-2 focus:ring-black">
                                         </div>
 
-                                        <button id="submitMuc" type="submit"
-                                            @if (!$isMucOpen) disabled @endif
+                                        <button id="submitCtf" type="submit"
+                                            @if (!$isCtfOpen) disabled @endif
                                             class="disabled:opacity-50 disabled:cursor-not-allowed text-white mt-2 font-jersey text-xl p-3 flex items-center justify-center rounded-2xl bg-green-600 hover:opacity-90 transition ">
                                             <span class="btn-text">Simpan</span>
 
@@ -1909,11 +1909,11 @@
                                 </h3>
                             </div>
                             @if (
-                                !$registeredMuc->student_card ||
-                                    !$registeredMuc->payment ||
-                                    !$registeredMuc->approval_letter ||
-                                    !$registeredMuc->follow_story_twibbon ||
-                                    !$registeredMuc->link_proj)
+                                !$registeredCtf->student_card ||
+                                    !$registeredCtf->payment ||
+                                    !$registeredCtf->approval_letter ||
+                                    !$registeredCtf->follow_story_twibbon ||
+                                    !$registeredCtf->link_proj)
                                 <div
                                     class="min-w-full p-4 mb-5 rounded-lg bg-red-100 border border-l-8 border-red-500 shadow">
                                     <h4 class="font-jersey text-lg text-[#1B211A] mb-1">Pemberitahuan</h4>
@@ -1933,7 +1933,7 @@
                                 </div>
                             @endif
                             <div class="flex flex-col gap-4">
-                                <form action="{{ route('muc.upload.project') }}" method="POST"
+                                <form action="{{ route('ctf.upload.project') }}" method="POST"
                                     enctype="multipart/form-data">
                                     @csrf
                                     <div class="flex flex-col font-jersey justify-center">
@@ -1947,8 +1947,8 @@
                                                 class="flex-1 border border-[#9195A4]
                                                     rounded-l-2xl border-r-0
                                                     p-3 min-w-0">
-                                            @if ($registeredMuc->link_proj)
-                                                <a href="{{ url('/files/' . basename($registeredMuc->link_proj)) }}"
+                                            @if ($registeredCtf->link_proj)
+                                                <a href="{{ url('/files/' . basename($registeredCtf->link_proj)) }}"
                                                     target="_blank"
                                                     class="flex items-center justify-center
                                                         px-5 text-lg text-white bg-blue-600
@@ -1957,7 +1957,7 @@
                                                         -ml-px hover:opacity-90">
                                                     Preview
                                                 </a>
-                                                <button type="submit" @if (!$isMucOpen) disabled @endif
+                                                <button type="submit" @if (!$isCtfOpen) disabled @endif
                                                     class="px-5 text-lg text-white bg-amber-400
                                                         border border-[#9195A4]
                                                         border-l-0 rounded-r-2xl
@@ -1966,7 +1966,7 @@
                                                     Ubah
                                                 </button>
                                             @else
-                                                <button type="submit" @if (!$isMucOpen) disabled @endif
+                                                <button type="submit" @if (!$isCtfOpen) disabled @endif
                                                     class="px-5 text-lg text-white bg-green-600
                                                         border border-[#9195A4]
                                                         border-l-0 rounded-r-2xl
@@ -1979,7 +1979,7 @@
                                     </div>
                                 </form>
 
-                                <form action="{{ route('muc.upload.student_card') }}" method="POST"
+                                <form action="{{ route('ctf.upload.student_card') }}" method="POST"
                                     enctype="multipart/form-data">
                                     @csrf
                                     <div class="flex flex-col font-jersey justify-center">
@@ -1992,8 +1992,8 @@
                                                 class="flex-1 border border-[#9195A4]
                                                     rounded-l-2xl border-r-0
                                                     p-3 min-w-0">
-                                            @if ($registeredMuc->student_card)
-                                                <a href="{{ url('/files/' . basename($registeredMuc->student_card)) }}"
+                                            @if ($registeredCtf->student_card)
+                                                <a href="{{ url('/files/' . basename($registeredCtf->student_card)) }}"
                                                     target="_blank"
                                                     class="flex items-center justify-center
                                                         px-5 text-lg text-white bg-blue-600
@@ -2002,7 +2002,7 @@
                                                         -ml-px hover:opacity-90">
                                                     Preview
                                                 </a>
-                                                <button type="submit" @if (!$isMucOpen) disabled @endif
+                                                <button type="submit" @if (!$isCtfOpen) disabled @endif
                                                     class="px-5 text-lg text-white bg-amber-400
                                                         border border-[#9195A4]
                                                         border-l-0 rounded-r-2xl
@@ -2011,7 +2011,7 @@
                                                     Ubah
                                                 </button>
                                             @else
-                                                <button type="submit" @if (!$isMucOpen) disabled @endif
+                                                <button type="submit" @if (!$isCtfOpen) disabled @endif
                                                     class="px-5 text-lg text-white bg-green-600
                                                         border border-[#9195A4]
                                                         border-l-0 rounded-r-2xl
@@ -2024,7 +2024,7 @@
                                     </div>
                                 </form>
 
-                                <form action="{{ route('muc.upload.payment') }}" method="POST"
+                                <form action="{{ route('ctf.upload.payment') }}" method="POST"
                                     enctype="multipart/form-data">
                                     @csrf
                                     <div class="flex flex-col font-jersey justify-center">
@@ -2036,8 +2036,8 @@
                                                 class="flex-1 border border-[#9195A4]
                                                     rounded-l-2xl border-r-0
                                                     p-3 min-w-0">
-                                            @if ($registeredMuc->payment)
-                                                <a href="{{ url('/files/' . basename($registeredMuc->payment)) }}"
+                                            @if ($registeredCtf->payment)
+                                                <a href="{{ url('/files/' . basename($registeredCtf->payment)) }}"
                                                     target="_blank"
                                                     class="flex items-center justify-center
                                                         px-5 text-lg text-white bg-blue-600
@@ -2046,7 +2046,7 @@
                                                         -ml-px hover:opacity-90">
                                                     Preview
                                                 </a>
-                                                <button type="submit" @if (!$isMucOpen) disabled @endif
+                                                <button type="submit" @if (!$isCtfOpen) disabled @endif
                                                     class="px-5 text-lg text-white bg-amber-400
                                                         border border-[#9195A4]
                                                         border-l-0 rounded-r-2xl
@@ -2055,7 +2055,7 @@
                                                     Ubah
                                                 </button>
                                             @else
-                                                <button type="submit" @if (!$isMucOpen) disabled @endif
+                                                <button type="submit" @if (!$isCtfOpen) disabled @endif
                                                     class="px-5 text-lg text-white bg-green-600
                                                         border border-[#9195A4]
                                                         border-l-0 rounded-r-2xl
@@ -2068,7 +2068,7 @@
                                     </div>
                                 </form>
 
-                                <form action="{{ route('muc.upload.approval_letter') }}" method="POST"
+                                <form action="{{ route('ctf.upload.approval_letter') }}" method="POST"
                                     enctype="multipart/form-data">
                                     @csrf
                                     <div class="flex flex-col font-jersey justify-center">
@@ -2081,8 +2081,8 @@
                                                 class="flex-1 border border-[#9195A4]
                                                     rounded-l-2xl border-r-0
                                                     p-3 min-w-0">
-                                            @if ($registeredMuc->approval_letter)
-                                                <a href="{{ url('/files/' . basename($registeredMuc->approval_letter)) }}"
+                                            @if ($registeredCtf->approval_letter)
+                                                <a href="{{ url('/files/' . basename($registeredCtf->approval_letter)) }}"
                                                     target="_blank"
                                                     class="flex items-center justify-center
                                                         px-5 text-lg text-white bg-blue-600
@@ -2091,7 +2091,7 @@
                                                         -ml-px hover:opacity-90">
                                                     Preview
                                                 </a>
-                                                <button type="submit" @if (!$isMucOpen) disabled @endif
+                                                <button type="submit" @if (!$isCtfOpen) disabled @endif
                                                     class="px-5 text-lg text-white bg-amber-400
                                                         border border-[#9195A4]
                                                         border-l-0 rounded-r-2xl
@@ -2100,7 +2100,7 @@
                                                     Ubah
                                                 </button>
                                             @else
-                                                <button type="submit" @if (!$isMucOpen) disabled @endif
+                                                <button type="submit" @if (!$isCtfOpen) disabled @endif
                                                     class="px-5 text-lg text-white bg-green-600
                                                         border border-[#9195A4]
                                                         border-l-0 rounded-r-2xl
@@ -2113,7 +2113,7 @@
                                     </div>
                                 </form>
 
-                                <form action="{{ route('muc.upload.follow_story_twibbon') }}" method="POST"
+                                <form action="{{ route('ctf.upload.follow_story_twibbon') }}" method="POST"
                                     enctype="multipart/form-data">
                                     @csrf
                                     <div class="flex flex-col font-jersey justify-center">
@@ -2125,8 +2125,8 @@
                                                 class="flex-1 border border-[#9195A4]
                                                     rounded-l-2xl border-r-0
                                                     p-3 min-w-0">
-                                            @if ($registeredMuc->follow_story_twibbon)
-                                                <a href="{{ url('/files/' . basename($registeredMuc->follow_story_twibbon)) }}"
+                                            @if ($registeredCtf->follow_story_twibbon)
+                                                <a href="{{ url('/files/' . basename($registeredCtf->follow_story_twibbon)) }}"
                                                     target="_blank"
                                                     class="flex items-center justify-center
                                                         px-5 text-lg text-white bg-blue-600
@@ -2136,7 +2136,7 @@
                                                     Preview
                                                 </a>
                                                 <button type="submit"
-                                                    @if (!$isMucOpen) disabled @endif
+                                                    @if (!$isCtfOpen) disabled @endif
                                                     class="px-5 text-lg text-white bg-amber-400
                                                         border border-[#9195A4]
                                                         border-l-0 rounded-r-2xl
@@ -2146,7 +2146,7 @@
                                                 </button>
                                             @else
                                                 <button type="submit"
-                                                    @if (!$isMucOpen) disabled @endif
+                                                    @if (!$isCtfOpen) disabled @endif
                                                     class="px-5 text-lg text-white bg-green-600
                                                         border border-[#9195A4]
                                                         border-l-0 rounded-r-2xl
@@ -2182,12 +2182,12 @@
                     });
                 }
 
-                handleSubmit('informasi_muc', 'submitMuc');
-                handleSubmit('addMemberForm_muc', 'submitMemberMuc');
+                handleSubmit('informasi_ctf', 'submitCtf');
+                handleSubmit('addMemberForm_ctf', 'submitMemberCtf');
 
-                document.querySelectorAll('form[id^="updateMemberForm_muc"]').forEach(form => {
-                    const memberId = form.id.replace('updateMemberForm_muc', '');
-                    handleSubmit(form.id, 'updateMemberMuc_' + memberId);
+                document.querySelectorAll('form[id^="updateMemberForm_ctf"]').forEach(form => {
+                    const memberId = form.id.replace('updateMemberForm_ctf', '');
+                    handleSubmit(form.id, 'updateMemberCtf_' + memberId);
                 });
 
                 document.addEventListener('DOMContentLoaded', () => {
@@ -2197,45 +2197,45 @@
                     }
                 });
 
-                const mucToggle = document.getElementById('mucToggle');
-                const mucContent = document.getElementById('mucContent');
-                const mucArrow = document.getElementById('mucArrow');
+                const ctfToggle = document.getElementById('ctfToggle');
+                const ctfContent = document.getElementById('ctfContent');
+                const ctfArrow = document.getElementById('ctfArrow');
 
-                mucToggle.addEventListener('click', () => {
-                    mucContent.classList.toggle('hidden');
-                    mucArrow.classList.toggle('rotate-180');
+                ctfToggle.addEventListener('click', () => {
+                    ctfContent.classList.toggle('hidden');
+                    ctfArrow.classList.toggle('rotate-180');
                 });
 
-                const mucSlides = document.getElementById('mucSlides');
-                const mucPrevBtn = document.getElementById('mucPrevBtn');
-                const mucNextBtn = document.getElementById('mucNextBtn');
-                const mucTotalSlides = mucSlides.children.length;
+                const ctfSlides = document.getElementById('ctfSlides');
+                const ctfPrevBtn = document.getElementById('ctfPrevBtn');
+                const ctfNextBtn = document.getElementById('ctfNextBtn');
+                const ctfTotalSlides = ctfSlides.children.length;
 
-                let mucCurrentIndex = mucTotalSlides - 1;
+                let ctfCurrentIndex = ctfTotalSlides - 1;
 
-                function mucUpdateSlide() {
-                    mucSlides.style.transform = `translateX(-${mucCurrentIndex * 100}%)`;
+                function ctfUpdateSlide() {
+                    ctfSlides.style.transform = `translateX(-${ctfCurrentIndex * 100}%)`;
                 }
 
-                mucUpdateSlide();
+                ctfUpdateSlide();
 
-                if (mucPrevBtn) {
-                    mucPrevBtn.addEventListener('click', () => {
-                        mucCurrentIndex = (mucCurrentIndex - 1 + mucTotalSlides) % mucTotalSlides;
-                        mucUpdateSlide();
+                if (ctfPrevBtn) {
+                    ctfPrevBtn.addEventListener('click', () => {
+                        ctfCurrentIndex = (ctfCurrentIndex - 1 + ctfTotalSlides) % ctfTotalSlides;
+                        ctfUpdateSlide();
                     });
                 }
 
-                if (mucNextBtn) {
-                    mucNextBtn.addEventListener('click', () => {
-                        mucCurrentIndex = (mucCurrentIndex + 1) % mucTotalSlides;
-                        mucUpdateSlide();
+                if (ctfNextBtn) {
+                    ctfNextBtn.addEventListener('click', () => {
+                        ctfCurrentIndex = (ctfCurrentIndex + 1) % ctfTotalSlides;
+                        ctfUpdateSlide();
                     });
                 }
 
                 document.addEventListener('DOMContentLoaded', () => {
-                    const activeStep = document.getElementById('activeStepMuc');
-                    const container = document.getElementById('timelineContainerMuc');
+                    const activeStep = document.getElementById('activeStepCtf');
+                    const container = document.getElementById('timelineContainerCtf');
 
                     if (!activeStep || !container) return;
 

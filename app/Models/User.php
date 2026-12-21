@@ -57,9 +57,9 @@ class User extends Authenticatable implements MustVerifyEmail
         return (int) $this->role === self::ROLE_ADMIN;
     }
 
-    public function workshop()
+    public function sandbox()
     {
-        return $this->hasOne(Workshop::class);
+        return $this->hasOne(Sandbox::class);
     }
 
     public function teams()

@@ -6,7 +6,7 @@ use App\Models\Announcement;
 use App\Models\Merch;
 use App\Models\Team;
 use App\Models\User;
-use App\Models\Workshop;
+use App\Models\Sandbox;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Storage;
@@ -35,7 +35,7 @@ class PreviewSeeder extends Seeder
             ]
         );
 
-        Workshop::firstOrCreate(
+        Sandbox::firstOrCreate(
             ['user_id' => $participant->id],
             [
                 'institution' => 'Universitas Atma Jaya Yogyakarta',
@@ -65,10 +65,10 @@ class PreviewSeeder extends Seeder
             ]);
         }
 
-        $mucTeam = Team::firstOrCreate(
-            ['user_id' => $participant->id, 'competition' => 'muc'],
+        $ctfTeam = Team::firstOrCreate(
+            ['user_id' => $participant->id, 'competition' => 'ctf'],
             [
-                'name' => 'Tim MUC Demo',
+                'name' => 'Tim CTF Demo',
                 'institution' => 'SMA Kolese De Britto',
                 'address' => 'Jl. Laksda Adisucipto, Yogyakarta',
                 'teacher_name' => 'Budi Santoso',
@@ -76,8 +76,8 @@ class PreviewSeeder extends Seeder
                 'status' => 'verified',
             ]
         );
-        if ($mucTeam->members()->count() === 0) {
-            $mucTeam->members()->create([
+        if ($ctfTeam->members()->count() === 0) {
+            $ctfTeam->members()->create([
                 'name' => 'Peserta Demo',
                 'phone' => '081234567890',
                 'gender' => 'pria',
@@ -88,8 +88,8 @@ class PreviewSeeder extends Seeder
         if (Announcement::count() === 0) {
             Announcement::insert([
                 ['type' => 'wdc', 'content' => '<p>Selamat datang peserta WDC! Technical meeting akan dilaksanakan sesuai jadwal.</p>', 'created_at' => now(), 'updated_at' => now()],
-                ['type' => 'muc', 'content' => '<p>Pengumuman MUC: pastikan seluruh berkas PDF diunggah sebelum penutupan.</p>', 'created_at' => now(), 'updated_at' => now()],
-                ['type' => 'workshop', 'content' => '<p>Workshop dibuka! Silakan cek link grup pada dashboard.</p>', 'created_at' => now(), 'updated_at' => now()],
+                ['type' => 'ctf', 'content' => '<p>Pengumuman CTF: pastikan seluruh berkas PDF diunggah sebelum penutupan.</p>', 'created_at' => now(), 'updated_at' => now()],
+                ['type' => 'sandbox', 'content' => '<p>Sandbox dibuka! Silakan cek link grup pada dashboard.</p>', 'created_at' => now(), 'updated_at' => now()],
             ]);
         }
 

@@ -2,17 +2,17 @@
 
 namespace App\Http\Controllers;
 
-use App\Exports\MucExport;
+use App\Exports\CtfExport;
 use App\Exports\WdcExport;
-use App\Exports\WorkshopsExport;
+use App\Exports\SandboxesExport;
 use App\Http\Controllers\Concerns\HandlesUploads;
 use App\Http\Controllers\Concerns\ManagesTeamOperations;
 use App\Models\Announcement;
 use App\Models\Member;
 use App\Models\Team;
-use App\Models\Workshop;
+use App\Models\Sandbox;
 use App\Notifications\TeamStatusUpdated;
-use App\Notifications\WorkshopStatusUpdated;
+use App\Notifications\SandboxStatusUpdated;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Collection;
@@ -26,150 +26,150 @@ class AdminController extends Controller
     {
         $today = Carbon::today();
 
-        $workshops = Workshop::all();
+        $sandboxes = Sandbox::all();
         $teams = Team::with('members')->get()->groupBy('competition');
         $wdcTeams = $teams->get('wdc', collect());
-        $mucTeams = $teams->get('muc', collect());
+        $ctfTeams = $teams->get('ctf', collect());
 
         $overview = [
-            'workshop' => [
-                'total' => $workshops->count(),
-                'today' => $workshops->where('created_at', '>=', $today)->count(),
-                'status' => $this->statusBreakdown($workshops),
+            'sandbox' => [
+                'total' => $sandboxes->count(),
+                'today' => $sandboxes->where('created_at', '>=', $today)->count(),
+                'status' => $this->statusBreakdown($sandboxes),
             ],
             'wdc' => $this->teamSummary($wdcTeams, $today),
-            'muc' => $this->teamSummary($mucTeams, $today),
-            'chart' => $this->buildSevenDayChart($workshops, $wdcTeams, $mucTeams),
+            'ctf' => $this->teamSummary($ctfTeams, $today),
+            'chart' => $this->buildSevenDayChart($sandboxes, $wdcTeams, $ctfTeams),
         ];
 
         return view('pages.admin.overview', compact('overview'));
     }
 
-    // Workshop
-    public function workshop(Request $request)
+    // Sandbox
+    public function sandbox(Request $request)
     {
-        $workshops = Workshop::with('user')->get();
-        $announcements = Announcement::where('type', 'workshop')->get();
+        $sandboxes = Sandbox::with('user')->get();
+        $announcements = Announcement::where('type', 'sandbox')->get();
 
-        return view('pages.admin.workshop', compact('workshops', 'announcements'));
+        return view('pages.admin.sandbox', compact('sandboxes', 'announcements'));
     }
 
-    public function workshop_update_statusnote(Request $request, int $workshop_id)
+    public function sandbox_update_statusnote(Request $request, int $sandbox_id)
     {
         $data = $request->validate(['status_note' => 'required|string']);
-        $workshop = Workshop::find($workshop_id);
+        $sandbox = Sandbox::find($sandbox_id);
 
-        if (!$workshop) {
-            return back()->with('error', 'Workshop tidak ditemukan');
+        if (!$sandbox) {
+            return back()->with('error', 'Sandbox tidak ditemukan');
         }
 
-        $workshop->status_note = $data['status_note'];
-        $workshop->save();
+        $sandbox->status_note = $data['status_note'];
+        $sandbox->save();
 
-        if ($workshop->user) {
-            $workshop->user->notify(new WorkshopStatusUpdated($workshop));
+        if ($sandbox->user) {
+            $sandbox->user->notify(new SandboxStatusUpdated($sandbox));
         }
 
-        return back()->with('success', 'Catatan admin berhasil diperbarui')->with('scrollTo', $workshop_id);
+        return back()->with('success', 'Catatan admin berhasil diperbarui')->with('scrollTo', $sandbox_id);
     }
 
-    public function workshop_update_status(Request $request, int $workshop_id)
+    public function sandbox_update_status(Request $request, int $sandbox_id)
     {
         $data = $request->validate(['status' => 'required|string|in:pending,verified,revision']);
-        $workshop = Workshop::find($workshop_id);
+        $sandbox = Sandbox::find($sandbox_id);
 
-        if (!$workshop) {
-            return back()->with('error', 'Workshop tidak ditemukan');
+        if (!$sandbox) {
+            return back()->with('error', 'Sandbox tidak ditemukan');
         }
 
-        $workshop->status = $data['status'];
-        $workshop->save();
+        $sandbox->status = $data['status'];
+        $sandbox->save();
 
-        return back()->with('success', 'Status berhasil diperbarui')->with('scrollTo', $workshop_id);
+        return back()->with('success', 'Status berhasil diperbarui')->with('scrollTo', $sandbox_id);
     }
 
-    public function workshop_update_presence(Request $request, int $workshop_id)
+    public function sandbox_update_presence(Request $request, int $sandbox_id)
     {
         $data = $request->validate(['presence' => 'required|string|in:present,absent']);
-        $workshop = Workshop::find($workshop_id);
+        $sandbox = Sandbox::find($sandbox_id);
 
-        if (!$workshop) {
-            return back()->with('error', 'Workshop tidak ditemukan');
+        if (!$sandbox) {
+            return back()->with('error', 'Sandbox tidak ditemukan');
         }
 
-        $workshop->presence = $data['presence'];
-        $workshop->save();
+        $sandbox->presence = $data['presence'];
+        $sandbox->save();
 
-        return back()->with('success', 'Presensi berhasil diperbarui')->with('scrollTo', $workshop_id);
+        return back()->with('success', 'Presensi berhasil diperbarui')->with('scrollTo', $sandbox_id);
     }
 
-    public function workshop_destroy(Request $request, int $workshop_id)
+    public function sandbox_destroy(Request $request, int $sandbox_id)
     {
-        $workshop = Workshop::find($workshop_id);
+        $sandbox = Sandbox::find($sandbox_id);
 
-        if (!$workshop) {
-            return back()->with('error', 'Workshop tidak ditemukan');
+        if (!$sandbox) {
+            return back()->with('error', 'Sandbox tidak ditemukan');
         }
 
         $this->deleteStoredFiles([
-            $workshop->ktm,
-            $workshop->payment,
-            $workshop->twibbon,
-            $workshop->follow_story,
+            $sandbox->ktm,
+            $sandbox->payment,
+            $sandbox->twibbon,
+            $sandbox->follow_story,
         ]);
 
-        $workshop->delete();
+        $sandbox->delete();
 
-        return back()->with('success', 'Workshop berhasil dihapus');
+        return back()->with('success', 'Sandbox berhasil dihapus');
     }
 
-    public function workshop_edit_index(Request $request, int $workshop_id)
+    public function sandbox_edit_index(Request $request, int $sandbox_id)
     {
-        $workshop = Workshop::findOrFail($workshop_id);
+        $sandbox = Sandbox::findOrFail($sandbox_id);
 
-        return view('pages.admin.workshop-edit', compact('workshop'));
+        return view('pages.admin.sandbox-edit', compact('sandbox'));
     }
 
-    protected function upload(Request $request, string $category, string $msg, int $workshop_id)
+    protected function upload(Request $request, string $category, string $msg, int $sandbox_id)
     {
-        $workshop = Workshop::findOrFail($workshop_id);
+        $sandbox = Sandbox::findOrFail($sandbox_id);
 
         $path = $this->storeValidatedFile(
             $request,
-            "docs/workshop/{$category}",
+            "docs/sandbox/{$category}",
             disk: 'local',
             maxKb: 2048,
             mimes: 'pdf',
-            oldPath: $workshop->$category
+            oldPath: $sandbox->$category
         );
 
-        $workshop->$category = $path;
-        $workshop->save();
+        $sandbox->$category = $path;
+        $sandbox->save();
 
         return back()->with('success', "$msg berhasil diupload.");
     }
 
-    public function uploadKtm(Request $request, int $workshop_id)
+    public function uploadKtm(Request $request, int $sandbox_id)
     {
-        return $this->upload($request, 'ktm', 'Kartu Tanda Mahasiswa', $workshop_id);
+        return $this->upload($request, 'ktm', 'Kartu Tanda Mahasiswa', $sandbox_id);
     }
 
-    public function uploadPayment(Request $request, int $workshop_id)
+    public function uploadPayment(Request $request, int $sandbox_id)
     {
-        return $this->upload($request, 'payment', 'Bukti Pembayaran', $workshop_id);
+        return $this->upload($request, 'payment', 'Bukti Pembayaran', $sandbox_id);
     }
 
-    public function uploadTwibbon(Request $request, int $workshop_id)
+    public function uploadTwibbon(Request $request, int $sandbox_id)
     {
-        return $this->upload($request, 'twibbon', 'Bukti Upload Twibbon', $workshop_id);
+        return $this->upload($request, 'twibbon', 'Bukti Upload Twibbon', $sandbox_id);
     }
 
-    public function uploadFollowStory(Request $request, int $workshop_id)
+    public function uploadFollowStory(Request $request, int $sandbox_id)
     {
-        return $this->upload($request, 'follow_story', 'Bukti Follow dan Upload Story', $workshop_id);
+        return $this->upload($request, 'follow_story', 'Bukti Follow dan Upload Story', $sandbox_id);
     }
 
-    public function updatePersonal(Request $request, int $workshop_id)
+    public function updatePersonal(Request $request, int $sandbox_id)
     {
         $data = $request->validate([
             'institution' => 'required|string|max:255',
@@ -178,18 +178,18 @@ class AdminController extends Controller
             'birth_date' => 'required|date|before:today',
         ]);
 
-        $registeredWorkshop = Workshop::find($workshop_id);
+        $registeredSandbox = Sandbox::find($sandbox_id);
 
-        if (!$registeredWorkshop) {
-            return back()->withErrors(['error' => 'Data workshop tidak ditemukan.']);
+        if (!$registeredSandbox) {
+            return back()->withErrors(['error' => 'Data sandbox tidak ditemukan.']);
         }
 
-        $registeredWorkshop->update($data);
+        $registeredSandbox->update($data);
 
         return back()->with('success', 'Informasi pribadi berhasil diperbarui.');
     }
 
-    // Teams (WDC & MUC)
+    // Teams (WDC & CTF)
     protected function team(Request $request, string $competition)
     {
         $teams = Team::with(['user', 'members'])
@@ -206,9 +206,9 @@ class AdminController extends Controller
         return $this->team($request, 'wdc');
     }
 
-    public function muc(Request $request)
+    public function ctf(Request $request)
     {
-        return $this->team($request, 'muc');
+        return $this->team($request, 'ctf');
     }
 
     public function team_update_statusnote(Request $request, int $team_id)
@@ -276,7 +276,7 @@ class AdminController extends Controller
             $team->follow_story_twibbon,
         ];
 
-        if ($team->competition === 'muc' && $team->link_proj) {
+        if ($team->competition === 'ctf' && $team->link_proj) {
             $files[] = $team->link_proj;
         }
 
@@ -309,9 +309,9 @@ class AdminController extends Controller
         return $this->team_upload($request, 'wdc', 'ktm', 'Kartu Tanda Mahasiswa', $team_id);
     }
 
-    public function uploadStudentCardMuc(Request $request, int $team_id)
+    public function uploadStudentCardCtf(Request $request, int $team_id)
     {
-        return $this->team_upload($request, 'muc', 'student_card', 'Kartu Tanda Mahasiswa', $team_id);
+        return $this->team_upload($request, 'ctf', 'student_card', 'Kartu Tanda Mahasiswa', $team_id);
     }
 
     public function uploadPaymentWdc(Request $request, int $team_id)
@@ -319,9 +319,9 @@ class AdminController extends Controller
         return $this->team_upload($request, 'wdc', 'payment', 'Bukti Pembayaran', $team_id);
     }
 
-    public function uploadPaymentMuc(Request $request, int $team_id)
+    public function uploadPaymentCtf(Request $request, int $team_id)
     {
-        return $this->team_upload($request, 'muc', 'payment', 'Bukti Pembayaran', $team_id);
+        return $this->team_upload($request, 'ctf', 'payment', 'Bukti Pembayaran', $team_id);
     }
 
     public function uploadApprovalLetterWdc(Request $request, int $team_id)
@@ -329,9 +329,9 @@ class AdminController extends Controller
         return $this->team_upload($request, 'wdc', 'approval_letter', 'Surat Persetujuan Institusi', $team_id);
     }
 
-    public function uploadApprovalLetterMuc(Request $request, int $team_id)
+    public function uploadApprovalLetterCtf(Request $request, int $team_id)
     {
-        return $this->team_upload($request, 'muc', 'approval_letter', 'Surat Persetujuan Institusi', $team_id);
+        return $this->team_upload($request, 'ctf', 'approval_letter', 'Surat Persetujuan Institusi', $team_id);
     }
 
     public function uploadFollowStoryTwibbonWdc(Request $request, int $team_id)
@@ -339,14 +339,14 @@ class AdminController extends Controller
         return $this->team_upload($request, 'wdc', 'follow_story_twibbon', 'Bukti Follow, Upload Story, dan Twibbon', $team_id);
     }
 
-    public function uploadFollowStoryTwibbonMuc(Request $request, int $team_id)
+    public function uploadFollowStoryTwibbonCtf(Request $request, int $team_id)
     {
-        return $this->team_upload($request, 'muc', 'follow_story_twibbon', 'Bukti Follow, Upload Story, dan Twibbon', $team_id);
+        return $this->team_upload($request, 'ctf', 'follow_story_twibbon', 'Bukti Follow, Upload Story, dan Twibbon', $team_id);
     }
 
-    public function uploadProjectMuc(Request $request, int $team_id)
+    public function uploadProjectCtf(Request $request, int $team_id)
     {
-        return $this->team_upload($request, 'muc', 'link_proj', 'Proyek', $team_id);
+        return $this->team_upload($request, 'ctf', 'link_proj', 'Proyek', $team_id);
     }
 
     public function updateTeam(Request $request, int $team_id)
@@ -430,9 +430,9 @@ class AdminController extends Controller
         return back()->with('success', 'Anggota berhasil ditambahkan!');
     }
 
-    public function exportWorkshopExcel()
+    public function exportSandboxExcel()
     {
-        return Excel::download(new WorkshopsExport, 'workshop-' . now()->format('Y-m-d_H-i-s') . '.xlsx');
+        return Excel::download(new SandboxesExport, 'sandbox-' . now()->format('Y-m-d_H-i-s') . '.xlsx');
     }
 
     public function exportWdcExcel()
@@ -440,9 +440,9 @@ class AdminController extends Controller
         return Excel::download(new WdcExport, 'wdc-' . now()->format('Y-m-d_H-i-s') . '.xlsx');
     }
 
-    public function exportMucExcel()
+    public function exportCtfExcel()
     {
-        return Excel::download(new MucExport, 'muc-' . now()->format('Y-m-d_H-i-s') . '.xlsx');
+        return Excel::download(new CtfExport, 'ctf-' . now()->format('Y-m-d_H-i-s') . '.xlsx');
     }
 
     /** @return array{verified:int, pending:int, revision:int} */
@@ -468,20 +468,20 @@ class AdminController extends Controller
     }
 
     /** @return array<string, array<int, mixed>> */
-    private function buildSevenDayChart(Collection $workshops, Collection $wdcTeams, Collection $mucTeams): array
+    private function buildSevenDayChart(Collection $sandboxes, Collection $wdcTeams, Collection $ctfTeams): array
     {
         $days = collect(range(6, 0, -1))->map(fn($i) => Carbon::today()->subDays($i));
         $groupByDay = fn(Collection $items) => $items->groupBy(fn($row) => $row->created_at?->format('Y-m-d'));
 
-        $wByDay = $groupByDay($workshops);
+        $wByDay = $groupByDay($sandboxes);
         $wdcByDay = $groupByDay($wdcTeams);
-        $mucByDay = $groupByDay($mucTeams);
+        $ctfByDay = $groupByDay($ctfTeams);
 
         return [
             'labels' => $days->map(fn($d) => $d->format('d M'))->toArray(),
-            'workshop' => $days->map(fn($d) => ($wByDay->get($d->format('Y-m-d')) ?? collect())->count())->toArray(),
+            'sandbox' => $days->map(fn($d) => ($wByDay->get($d->format('Y-m-d')) ?? collect())->count())->toArray(),
             'wdc' => $days->map(fn($d) => ($wdcByDay->get($d->format('Y-m-d')) ?? collect())->count())->toArray(),
-            'muc' => $days->map(fn($d) => ($mucByDay->get($d->format('Y-m-d')) ?? collect())->count())->toArray(),
+            'ctf' => $days->map(fn($d) => ($ctfByDay->get($d->format('Y-m-d')) ?? collect())->count())->toArray(),
         ];
     }
 }

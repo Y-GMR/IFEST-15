@@ -5,16 +5,16 @@ namespace App\Exports;
 use App\Models\Team;
 use Carbon\Carbon;
 
-class MucExport extends BaseTeamExport
+class CtfExport extends BaseTeamExport
 {
     protected function competition(): string
     {
-        return 'muc';
+        return 'ctf';
     }
 
     protected function sheetTitle(): string
     {
-        return 'IFEST #14 - MUC Team & Member Data';
+        return 'IFEST #15 - CTF Team & Member Data';
     }
 
     protected function lastColumn(): string

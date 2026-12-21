@@ -24,7 +24,7 @@ class TeamController extends Controller
                 }),
             ],
             'institution' => 'required|string',
-            'competition' => 'required|in:wdc,muc',
+            'competition' => 'required|in:wdc,ctf',
             'teacher_name' => 'nullable|string|max:255',
             'teacher_phone' => 'nullable|string|max:20',
         ]);
@@ -112,9 +112,9 @@ class TeamController extends Controller
         return $this->addMember($request, 'wdc');
     }
 
-    public function addMemberMuc(Request $request)
+    public function addMemberCtf(Request $request)
     {
-        return $this->addMember($request, 'muc');
+        return $this->addMember($request, 'ctf');
     }
 
     protected function destroyMember(Request $request, string $competition)
@@ -148,9 +148,9 @@ class TeamController extends Controller
         return $this->destroyMember($request, 'wdc');
     }
 
-    public function destroyMemberMuc(Request $request)
+    public function destroyMemberCtf(Request $request)
     {
-        return $this->destroyMember($request, 'muc');
+        return $this->destroyMember($request, 'ctf');
     }
 
     protected function updateMember(Request $request, string $competition)
@@ -185,9 +185,9 @@ class TeamController extends Controller
         return $this->updateMember($request, 'wdc');
     }
 
-    public function updateMemberMuc(Request $request)
+    public function updateMemberCtf(Request $request)
     {
-        return $this->updateMember($request, 'muc');
+        return $this->updateMember($request, 'ctf');
     }
 
     protected function updateTeam(Request $request, string $competition)
@@ -216,9 +216,9 @@ class TeamController extends Controller
         return $this->updateTeam($request, 'wdc');
     }
 
-    public function updateTeamMuc(Request $request)
+    public function updateTeamCtf(Request $request)
     {
-        return $this->updateTeam($request, 'muc');
+        return $this->updateTeam($request, 'ctf');
     }
 
     protected function upload(Request $request, string $competition, string $category, string $msg)
@@ -241,9 +241,9 @@ class TeamController extends Controller
         return $this->upload($request, 'wdc', 'ktm', 'Kartu Tanda Mahasiswa');
     }
 
-    public function uploadStudentCardMuc(Request $request)
+    public function uploadStudentCardCtf(Request $request)
     {
-        return $this->upload($request, 'muc', 'student_card', 'Kartu Tanda Mahasiswa');
+        return $this->upload($request, 'ctf', 'student_card', 'Kartu Tanda Mahasiswa');
     }
 
     public function uploadPaymentWdc(Request $request)
@@ -251,9 +251,9 @@ class TeamController extends Controller
         return $this->upload($request, 'wdc', 'payment', 'Bukti Pembayaran');
     }
 
-    public function uploadPaymentMuc(Request $request)
+    public function uploadPaymentCtf(Request $request)
     {
-        return $this->upload($request, 'muc', 'payment', 'Bukti Pembayaran');
+        return $this->upload($request, 'ctf', 'payment', 'Bukti Pembayaran');
     }
 
     public function uploadApprovalLetterWdc(Request $request)
@@ -261,9 +261,9 @@ class TeamController extends Controller
         return $this->upload($request, 'wdc', 'approval_letter', 'Surat Persetujuan Institusi');
     }
 
-    public function uploadApprovalLetterMuc(Request $request)
+    public function uploadApprovalLetterCtf(Request $request)
     {
-        return $this->upload($request, 'muc', 'approval_letter', 'Surat Persetujuan Institusi');
+        return $this->upload($request, 'ctf', 'approval_letter', 'Surat Persetujuan Institusi');
     }
 
     public function uploadFollowStoryTwibbonWdc(Request $request)
@@ -271,14 +271,14 @@ class TeamController extends Controller
         return $this->upload($request, 'wdc', 'follow_story_twibbon', 'Bukti Follow, Upload Story, dan Twibbon');
     }
 
-    public function uploadFollowStoryTwibbonMuc(Request $request)
+    public function uploadFollowStoryTwibbonCtf(Request $request)
     {
-        return $this->upload($request, 'muc', 'follow_story_twibbon', 'Bukti Follow, Upload Story, dan Twibbon');
+        return $this->upload($request, 'ctf', 'follow_story_twibbon', 'Bukti Follow, Upload Story, dan Twibbon');
     }
 
-    public function uploadProjectMuc(Request $request)
+    public function uploadProjectCtf(Request $request)
     {
-        return $this->upload($request, 'muc', 'link_proj', 'Proyek');
+        return $this->upload($request, 'ctf', 'link_proj', 'Proyek');
     }
 
     private function guardRegistrationOpen(string $competition)

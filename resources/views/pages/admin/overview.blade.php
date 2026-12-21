@@ -9,20 +9,20 @@
     <section class="bg-white pt-20 max-w-7xl mx-auto px-6 py-6 pb-16">
         <h1 class="font-jersey text-[#1B211A] text-5xl mb-5">Overview</h1>
         <div class="flex flex-col lg:flex-row w-full gap-6">
-            <!-- Workshop (lebih kecil) -->
+            <!-- Sandbox (lebih kecil) -->
             <div class="bg-white border border-amber-500 border-l-8 shadow-sm rounded-xl p-6 flex-[1]">
-                <h1 class="font-jersey text-3xl text-[#1B211A] mb-4">Workshop</h1>
+                <h1 class="font-jersey text-3xl text-[#1B211A] mb-4">Sandbox</h1>
 
                 <!-- Peserta -->
                 <h2 class="text-sm font-semibold text-gray-600 mb-3">Peserta</h2>
                 <div class="grid grid-cols-2 gap-4 mb-6">
                     <div class="bg-amber-50 rounded-lg p-4 text-center">
                         <p class="text-sm text-gray-500">Total</p>
-                        <p class="text-3xl font-bold text-amber-600">{{ $overview['workshop']['total'] }}</p>
+                        <p class="text-3xl font-bold text-amber-600">{{ $overview['sandbox']['total'] }}</p>
                     </div>
                     <div class="bg-amber-50 rounded-lg p-4 text-center">
                         <p class="text-sm text-gray-500">Baru</p>
-                        <p class="text-3xl font-bold text-amber-600">{{ $overview['workshop']['today'] }}</p>
+                        <p class="text-3xl font-bold text-amber-600">{{ $overview['sandbox']['today'] }}</p>
                     </div>
                 </div>
 
@@ -31,15 +31,15 @@
                 <div class="grid grid-cols-3 gap-3">
                     <div class="bg-green-50 rounded-lg p-3 text-center">
                         <p class="text-xs text-green-600">Verified</p>
-                        <p class="text-xl font-bold text-green-600">{{ $overview['workshop']['status']['verified'] }}</p>
+                        <p class="text-xl font-bold text-green-600">{{ $overview['sandbox']['status']['verified'] }}</p>
                     </div>
                     <div class="bg-orange-50 rounded-lg p-3 text-center">
                         <p class="text-xs text-orange-600">Pending</p>
-                        <p class="text-xl font-bold text-orange-600">{{ $overview['workshop']['status']['pending'] }}</p>
+                        <p class="text-xl font-bold text-orange-600">{{ $overview['sandbox']['status']['pending'] }}</p>
                     </div>
                     <div class="bg-red-50 rounded-lg p-3 text-center">
                         <p class="text-xs text-red-600">Revision</p>
-                        <p class="text-xl font-bold text-red-600">{{ $overview['workshop']['status']['revision'] }}</p>
+                        <p class="text-xl font-bold text-red-600">{{ $overview['sandbox']['status']['revision'] }}</p>
                     </div>
                 </div>
             </div>
@@ -98,9 +98,9 @@
                 </div>
             </div>
 
-            <!-- MUC (lebih lebar) -->
+            <!-- CTF (lebih lebar) -->
             <div class="bg-white border border-blue-500 border-l-8 shadow-sm rounded-xl p-6 flex-[1.5]">
-                <h1 class="font-jersey text-3xl text-[#1B211A] mb-4">MUC</h1>
+                <h1 class="font-jersey text-3xl text-[#1B211A] mb-4">CTF</h1>
 
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mb-6">
                     <!-- TIM -->
@@ -109,11 +109,11 @@
                         <div class="grid grid-cols-2 gap-3">
                             <div class="bg-blue-50 rounded-lg p-4 text-center">
                                 <p class="text-sm text-gray-500">Total</p>
-                                <p class="text-3xl font-bold text-blue-600">{{ $overview['muc']['total_team'] }}</p>
+                                <p class="text-3xl font-bold text-blue-600">{{ $overview['ctf']['total_team'] }}</p>
                             </div>
                             <div class="bg-blue-50 rounded-lg p-4 text-center">
                                 <p class="text-sm text-gray-500">Baru</p>
-                                <p class="text-3xl font-bold text-blue-600">{{ $overview['muc']['today_team'] }}</p>
+                                <p class="text-3xl font-bold text-blue-600">{{ $overview['ctf']['today_team'] }}</p>
                             </div>
                         </div>
                     </div>
@@ -124,11 +124,11 @@
                         <div class="grid grid-cols-2 gap-3">
                             <div class="bg-blue-50 rounded-lg p-4 text-center">
                                 <p class="text-sm text-gray-500">Total</p>
-                                <p class="text-3xl font-bold text-blue-600">{{ $overview['muc']['total_member'] }}</p>
+                                <p class="text-3xl font-bold text-blue-600">{{ $overview['ctf']['total_member'] }}</p>
                             </div>
                             <div class="bg-blue-50 rounded-lg p-4 text-center">
                                 <p class="text-sm text-gray-500">Baru</p>
-                                <p class="text-3xl font-bold text-blue-600">{{ $overview['muc']['today_member'] }}</p>
+                                <p class="text-3xl font-bold text-blue-600">{{ $overview['ctf']['today_member'] }}</p>
                             </div>
                         </div>
                     </div>
@@ -139,15 +139,15 @@
                 <div class="grid grid-cols-3 gap-3">
                     <div class="bg-green-50 rounded-lg p-3 text-center">
                         <p class="text-xs text-green-600">Verified</p>
-                        <p class="text-xl font-bold text-green-600">{{ $overview['muc']['status']['verified'] }}</p>
+                        <p class="text-xl font-bold text-green-600">{{ $overview['ctf']['status']['verified'] }}</p>
                     </div>
                     <div class="bg-orange-50 rounded-lg p-3 text-center">
                         <p class="text-xs text-orange-600">Pending</p>
-                        <p class="text-xl font-bold text-orange-600">{{ $overview['muc']['status']['pending'] }}</p>
+                        <p class="text-xl font-bold text-orange-600">{{ $overview['ctf']['status']['pending'] }}</p>
                     </div>
                     <div class="bg-red-50 rounded-lg p-3 text-center">
                         <p class="text-xs text-red-600">Revision</p>
-                        <p class="text-xl font-bold text-red-600">{{ $overview['muc']['status']['revision'] }}</p>
+                        <p class="text-xl font-bold text-red-600">{{ $overview['ctf']['status']['revision'] }}</p>
                     </div>
                 </div>
             </div>
@@ -157,13 +157,13 @@
             <h1 class="font-jersey text-[#1B211A] text-5xl mb-5">Tren Pendaftar Harian</h1>
 
             <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-                <!-- Workshop -->
+                <!-- Sandbox -->
                 <div class="bg-white border border-amber-500 border-l-8 rounded-xl p-6 shadow-sm">
                     <h3 class="font-jersey text-3xl text-gray-700 mb-4">
-                        Workshop
+                        Sandbox
                     </h3>
                     <h2 class="text-sm font-semibold text-gray-600 mb-3">Rentang 7 Hari Terakhir</h2>
-                    <canvas id="chartWorkshop" height="120"></canvas>
+                    <canvas id="chartSandbox" height="120"></canvas>
                 </div>
 
                 <!-- WDC -->
@@ -175,13 +175,13 @@
                     <canvas id="chartWDC" height="120"></canvas>
                 </div>
 
-                <!-- MUC -->
+                <!-- CTF -->
                 <div class="bg-white border border-blue-500 border-l-8 rounded-xl p-6 shadow-sm">
                     <h3 class="font-jersey text-3xl text-gray-700 mb-4">
-                        MUC
+                        CTF
                     </h3>
                     <h2 class="text-sm font-semibold text-gray-600 mb-3">Rentang 7 Hari Terakhir</h2>
-                    <canvas id="chartMUC" height="120"></canvas>
+                    <canvas id="chartCTF" height="120"></canvas>
                 </div>
             </div>
         </section>
@@ -227,13 +227,13 @@
         }
 
         const labels = @json($overview['chart']['labels']);
-        const workshopData = @json($overview['chart']['workshop']);
+        const sandboxData = @json($overview['chart']['sandbox']);
         const wdcData = @json($overview['chart']['wdc']);
-        const mucData = @json($overview['chart']['muc']);
+        const ctfData = @json($overview['chart']['ctf']);
 
-        createChart('chartWorkshop', '#f59e0b', labels, workshopData);
+        createChart('chartSandbox', '#f59e0b', labels, sandboxData);
         createChart('chartWDC', '#8b5cf6', labels, wdcData);
-        createChart('chartMUC', '#3b82f6', labels, mucData);
+        createChart('chartCTF', '#3b82f6', labels, ctfData);
     </script>
 
 

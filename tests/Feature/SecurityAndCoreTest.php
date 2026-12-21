@@ -3,7 +3,7 @@
 use App\Exports\WdcExport;
 use App\Models\Team;
 use App\Models\User;
-use App\Models\Workshop;
+use App\Models\Sandbox;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
 
@@ -11,9 +11,9 @@ test('all public pages render cleanly without errors', function (string $uri) {
     $this->get($uri)->assertOk();
 })->with([
     '/',
-    '/muc',
+    '/ctf',
     '/wdc',
-    '/workshop',
+    '/sandbox',
     '/sponsorship',
     '/gallery',
     '/about-us',
@@ -93,7 +93,7 @@ test('admin null-id routes return 404 or error instead of 500', function () {
     $admin->save();
 
     $this->actingAs($admin)->get(route('admin.team.edit.index', 999999))->assertNotFound();
-    $this->actingAs($admin)->get(route('admin.workshop.edit.index', 999999))->assertNotFound();
+    $this->actingAs($admin)->get(route('admin.sandbox.edit.index', 999999))->assertNotFound();
     $this->actingAs($admin)->patch(route('admin.team.edit.updateTeam', 999999), [
         'institution' => 'UAJY',
         'address' => 'Yogyakarta',
@@ -124,13 +124,13 @@ test('excel export neutralizes formula injection and links via protected files r
     expect($firstRow[16])->toStartWith('=HYPERLINK("https://example.com"');
 });
 
-test('admin overview, team management, workshop, and account routes render cleanly', function () {
+test('admin overview, team management, sandbox, and account routes render cleanly', function () {
     $admin = User::factory()->create();
     $admin->role = User::ROLE_ADMIN;
     $admin->save();
 
     $user = User::factory()->create();
-    Workshop::create([
+    Sandbox::create([
         'user_id' => $user->id,
         'institution' => 'UAJY',
         'phone' => '08123456789',
@@ -155,9 +155,9 @@ test('admin overview, team management, workshop, and account routes render clean
     $this->actingAs($user)->get(route('akun.edit'))->assertOk();
 
     $this->actingAs($admin)->get(route('admin.overview'))->assertOk();
-    $this->actingAs($admin)->get(route('admin.workshop'))->assertOk();
+    $this->actingAs($admin)->get(route('admin.sandbox'))->assertOk();
     $this->actingAs($admin)->get(route('admin.wdc'))->assertOk();
-    $this->actingAs($admin)->get(route('admin.muc'))->assertOk();
+    $this->actingAs($admin)->get(route('admin.ctf'))->assertOk();
     $this->actingAs($admin)->get(route('admin.merch'))->assertOk();
     $this->actingAs($admin)->get(route('admin.team.edit.index', $team->id))->assertOk();
 });

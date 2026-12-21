@@ -3,11 +3,11 @@
 namespace App\Http\Controllers;
 
 use App\Http\Controllers\Concerns\HandlesUploads;
-use App\Models\Workshop;
+use App\Models\Sandbox;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
-class WorkshopController extends Controller
+class SandboxController extends Controller
 {
     use HandlesUploads;
 
@@ -21,24 +21,24 @@ class WorkshopController extends Controller
     public function store(Request $request)
     {
         $now = now();
-        $workshopStart = config('events.workshop.start');
-        $workshopEnd = config('events.workshop.end');
+        $sandboxStart = config('events.sandbox.start');
+        $sandboxEnd = config('events.sandbox.end');
 
-        if ($now->lt($workshopStart)) {
-            return back()->withErrors(['error' => 'Pendaftaran workshop belum dibuka.']);
+        if ($now->lt($sandboxStart)) {
+            return back()->withErrors(['error' => 'Pendaftaran sandbox belum dibuka.']);
         }
 
-        if ($now->gt($workshopEnd)) {
-            return back()->withErrors(['error' => 'Pendaftaran workshop sudah ditutup.']);
+        if ($now->gt($sandboxEnd)) {
+            return back()->withErrors(['error' => 'Pendaftaran sandbox sudah ditutup.']);
         }
 
-        if (Workshop::where('user_id', Auth::id())->exists()) {
-            return back()->withErrors(['error' => 'Anda sudah terdaftar pada workshop.']);
+        if (Sandbox::where('user_id', Auth::id())->exists()) {
+            return back()->withErrors(['error' => 'Anda sudah terdaftar pada sandbox.']);
         }
 
         $data = $request->validate(self::PERSONAL_RULES);
 
-        Workshop::create([
+        Sandbox::create([
             'user_id' => Auth::id(),
             'institution' => $data['institution'],
             'phone' => $data['phone'],
@@ -46,47 +46,47 @@ class WorkshopController extends Controller
             'birth_date' => $data['birth_date'],
         ]);
 
-        return back()->with('success', 'Pendaftaran workshop berhasil!');
+        return back()->with('success', 'Pendaftaran sandbox berhasil!');
     }
 
     public function updatePersonal(Request $request)
     {
         $data = $request->validate(self::PERSONAL_RULES);
 
-        if (now()->gt(config('events.workshop.end'))) {
-            return back()->withErrors(['error' => 'Pendaftaran workshop sudah ditutup.']);
+        if (now()->gt(config('events.sandbox.end'))) {
+            return back()->withErrors(['error' => 'Pendaftaran sandbox sudah ditutup.']);
         }
 
-        $registeredWorkshop = Workshop::where('user_id', Auth::id())->first();
+        $registeredSandbox = Sandbox::where('user_id', Auth::id())->first();
 
-        if (!$registeredWorkshop) {
-            return back()->withErrors(['error' => 'Data workshop tidak ditemukan.']);
+        if (!$registeredSandbox) {
+            return back()->withErrors(['error' => 'Data sandbox tidak ditemukan.']);
         }
 
-        $registeredWorkshop->update($data);
+        $registeredSandbox->update($data);
 
         return back()->with('success', 'Informasi pribadi berhasil diperbarui.');
     }
 
     protected function upload(Request $request, string $category, string $msg)
     {
-        if (now()->gt(config('events.workshop.end'))) {
-            return back()->withErrors(['error' => 'Pendaftaran workshop sudah ditutup.']);
+        if (now()->gt(config('events.sandbox.end'))) {
+            return back()->withErrors(['error' => 'Pendaftaran sandbox sudah ditutup.']);
         }
 
-        $workshop = Workshop::where('user_id', Auth::id())->firstOrFail();
+        $sandbox = Sandbox::where('user_id', Auth::id())->firstOrFail();
 
         $path = $this->storeValidatedFile(
             $request,
-            "docs/workshop/{$category}",
+            "docs/sandbox/{$category}",
             disk: 'local',
             maxKb: 2048,
             mimes: 'pdf',
-            oldPath: $workshop->$category
+            oldPath: $sandbox->$category
         );
 
-        $workshop->$category = $path;
-        $workshop->save();
+        $sandbox->$category = $path;
+        $sandbox->save();
 
         return back()->with('success', "$msg berhasil diupload.");
     }

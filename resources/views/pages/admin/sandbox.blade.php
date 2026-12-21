@@ -1,6 +1,6 @@
 @extends('layouts.main')
 
-@section('title', 'Workshop')
+@section('title', 'Sandbox')
 
 @section('content')
     @include('partials.nav-admin')
@@ -9,7 +9,7 @@
     <script src="https://cdn.quilljs.com/1.3.7/quill.min.js"></script>
 
     <section class="bg-white pt-20 max-w-7xl mx-auto px-6 py-6 pb-16">
-        <h1 class="font-jersey text-[#1B211A] text-5xl mb-5">Workshop</h1>
+        <h1 class="font-jersey text-[#1B211A] text-5xl mb-5">Sandbox</h1>
         <div class="flex gap-2 mb-5">
             <div x-data="{ openCreate: false, openHistory: false }" class="w-full">
                 <div class="md:flex w-full items-center">
@@ -29,7 +29,7 @@
                     </div>
 
                     <div class="ml-auto mt-2 md:mt-0">
-                        <a href="{{ route('admin.workshop.export') }}"
+                        <a href="{{ route('admin.sandbox.export') }}"
                             class="font-jersey inline-flex items-center gap-2 px-3 py-1 rounded-lg border border-l-4
             transition bg-green-100 text-green-800 border-green-500 hover:bg-green-200">
                             Generate .xlsx
@@ -51,7 +51,7 @@
 
                         <form method="POST" action="{{ route('admin.announcement.create') }}" id="announcement_form">
                             @csrf
-                            <input type="hidden" name="type" value="workshop">
+                            <input type="hidden" name="type" value="sandbox">
 
                             <div class="flex flex-col font-jersey text-[#1B211A]">
                                 <label class="text-lg mb-2">Isi Pengumuman *</label>
@@ -96,7 +96,7 @@
                     </div>
                 </div>
 
-                <!-- MODAL: Riwayat Pengumuman Workshop -->
+                <!-- MODAL: Riwayat Pengumuman Sandbox -->
                 <div x-show="openHistory" x-cloak
                     class="fixed inset-0 z-50 flex items-center justify-center p-5 bg-black bg-opacity-50">
 
@@ -189,15 +189,15 @@
                     </tr>
                 </thead>
                 <tbody class="divide-y divide-gray-200">
-                    @forelse ($workshops as $index => $workshop)
-                        <tr @contextmenu.prevent="openMenu($event, {{ $workshop->id }})"
+                    @forelse ($sandboxes as $index => $sandbox)
+                        <tr @contextmenu.prevent="openMenu($event, {{ $sandbox->id }})"
                             class="hover:bg-gray-100 {{ $loop->even ? 'bg-gray-50' : '' }}">
                             <td class="p-3">[{{ $index + 1 }}]</td>
                             <td class="p-3 break-words whitespace-normal max-w-48">
-                                {{ $workshop->user->name ?? '-' }}
+                                {{ $sandbox->user->name ?? '-' }}
                             </td>
                             <td class="p-3 break-words whitespace-normal max-w-80">
-                                {{ $workshop->institution ?? '-' }}
+                                {{ $sandbox->institution ?? '-' }}
                             </td>
 
                             @php
@@ -207,8 +207,8 @@
 
                             {{-- KTM --}}
                             <td class="p-3">
-                                @if ($workshop->ktm)
-                                    <a href="{{ url('/files/' . basename($workshop->ktm)) }}" target="_blank"
+                                @if ($sandbox->ktm)
+                                    <a href="{{ url('/files/' . basename($sandbox->ktm)) }}" target="_blank"
                                         class="{{ $fileClass }} bg-blue-100 text-blue-800 border-blue-500 hover:bg-blue-200">
                                         Preview
                                     </a>
@@ -221,8 +221,8 @@
 
                             {{-- Payment --}}
                             <td class="p-3">
-                                @if ($workshop->payment)
-                                    <a href="{{ url('/files/' . basename($workshop->payment)) }}" target="_blank"
+                                @if ($sandbox->payment)
+                                    <a href="{{ url('/files/' . basename($sandbox->payment)) }}" target="_blank"
                                         class="{{ $fileClass }} bg-blue-100 text-blue-800 border-blue-500 hover:bg-blue-200">
                                         Preview
                                     </a>
@@ -235,8 +235,8 @@
 
                             {{-- Twibbon --}}
                             <td class="p-3">
-                                @if ($workshop->twibbon)
-                                    <a href="{{ url('/files/' . basename($workshop->twibbon)) }}" target="_blank"
+                                @if ($sandbox->twibbon)
+                                    <a href="{{ url('/files/' . basename($sandbox->twibbon)) }}" target="_blank"
                                         class="{{ $fileClass }} bg-blue-100 text-blue-800 border-blue-500 hover:bg-blue-200">
                                         Preview
                                     </a>
@@ -249,8 +249,8 @@
 
                             {{-- Follow Story --}}
                             <td class="p-3">
-                                @if ($workshop->follow_story)
-                                    <a href="{{ url('/files/' . basename($workshop->follow_story)) }}" target="_blank"
+                                @if ($sandbox->follow_story)
+                                    <a href="{{ url('/files/' . basename($sandbox->follow_story)) }}" target="_blank"
                                         class="{{ $fileClass }} bg-blue-100 text-blue-800 border-blue-500 hover:bg-blue-200">
                                         Preview
                                     </a>
@@ -262,10 +262,10 @@
                             </td>
 
                             {{-- Status --}}
-                            <td id="workshop-{{ $workshop->id }}" class="p-3">
+                            <td id="sandbox-{{ $sandbox->id }}" class="p-3">
                                 <div class="flex items-center gap-2">
                                     {{-- Dropdown Status --}}
-                                    <form action="{{ route('admin.workshop.updateStatus', $workshop->id) }}"
+                                    <form action="{{ route('admin.sandbox.updateStatus', $sandbox->id) }}"
                                         method="POST">
                                         @csrf
                                         @method('PATCH')
@@ -273,25 +273,25 @@
                                             <select name="status"
                                                 class="font-jersey block px-3 py-1 pr-8 rounded-lg text-md
                            border border-l-4 cursor-pointer appearance-none focus:outline-none focus:ring-0
-                           {{ $workshop->status === 'verified' ? 'border-green-500 bg-green-100 text-green-800 hover:bg-green-200' : '' }}
-                           {{ $workshop->status === 'pending' ? 'border-orange-500 bg-orange-100 text-orange-800 hover:bg-orange-200' : '' }}
-                           {{ $workshop->status === 'revision' ? 'border-red-500 bg-red-100 text-red-800 hover:bg-red-200' : '' }}"
+                           {{ $sandbox->status === 'verified' ? 'border-green-500 bg-green-100 text-green-800 hover:bg-green-200' : '' }}
+                           {{ $sandbox->status === 'pending' ? 'border-orange-500 bg-orange-100 text-orange-800 hover:bg-orange-200' : '' }}
+                           {{ $sandbox->status === 'revision' ? 'border-red-500 bg-red-100 text-red-800 hover:bg-red-200' : '' }}"
                                                 onchange="this.form.submit()">
                                                 <option value="verified"
-                                                    {{ $workshop->status === 'verified' ? 'selected' : '' }}>Verified
+                                                    {{ $sandbox->status === 'verified' ? 'selected' : '' }}>Verified
                                                 </option>
                                                 <option value="pending"
-                                                    {{ $workshop->status === 'pending' ? 'selected' : '' }}>Pending
+                                                    {{ $sandbox->status === 'pending' ? 'selected' : '' }}>Pending
                                                 </option>
                                                 <option value="revision"
-                                                    {{ $workshop->status === 'revision' ? 'selected' : '' }}>Revision
+                                                    {{ $sandbox->status === 'revision' ? 'selected' : '' }}>Revision
                                                 </option>
                                             </select>
 
                                             {{-- Icon panah --}}
                                             <div
                                                 class="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-2">
-                                                <svg class="w-4 h-4 {{ $workshop->status === 'verified' ? 'text-green-800' : '' }} {{ $workshop->status === 'pending' ? 'text-orange-800' : '' }} {{ $workshop->status === 'revision' ? 'text-red-800' : '' }}"
+                                                <svg class="w-4 h-4 {{ $sandbox->status === 'verified' ? 'text-green-800' : '' }} {{ $sandbox->status === 'pending' ? 'text-orange-800' : '' }} {{ $sandbox->status === 'revision' ? 'text-red-800' : '' }}"
                                                     fill="none" stroke="currentColor" stroke-width="2"
                                                     viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
                                                     <path stroke-linecap="round" stroke-linejoin="round"
@@ -316,9 +316,9 @@
                                         <span x-ref="icon"
                                             @click="open = !open; if(open) $nextTick(() => positionTooltip())"
                                             class="flex items-center justify-center w-4 h-4 rounded-full border font-jersey text-xs font-bold cursor-pointer
-                       {{ $workshop->status === 'verified' ? 'border-green-500 bg-green-100 text-green-800 hover:bg-green-200' : '' }}
-                       {{ $workshop->status === 'pending' ? 'border-orange-500 bg-orange-100 text-orange-800 hover:bg-orange-200' : '' }}
-                       {{ $workshop->status === 'revision' ? 'border-red-500 bg-red-100 text-red-800 hover:bg-red-200' : '' }}">
+                       {{ $sandbox->status === 'verified' ? 'border-green-500 bg-green-100 text-green-800 hover:bg-green-200' : '' }}
+                       {{ $sandbox->status === 'pending' ? 'border-orange-500 bg-orange-100 text-orange-800 hover:bg-orange-200' : '' }}
+                       {{ $sandbox->status === 'revision' ? 'border-red-500 bg-red-100 text-red-800 hover:bg-red-200' : '' }}">
                                             i
                                         </span>
 
@@ -326,27 +326,27 @@
                                         <div x-ref="tooltip" x-show="open" x-cloak x-transition
                                             @click.outside="open = false"
                                             class="fixed w-64 bg-white border text-[#1B211A] text-sm rounded-lg p-3 shadow-xl
-                       @if ($workshop->status === 'pending') border-orange-500 bg-orange-100
-                       @elseif($workshop->status === 'verified') border-green-500 bg-green-100
-                       @elseif($workshop->status === 'revision') border-red-500 bg-red-100
+                       @if ($sandbox->status === 'pending') border-orange-500 bg-orange-100
+                       @elseif($sandbox->status === 'verified') border-green-500 bg-green-100
+                       @elseif($sandbox->status === 'revision') border-red-500 bg-red-100
                        @else border-gray-500 bg-gray-100 @endif"
                                             style="z-index: 9999;">
 
                                             <span class="font-semibold">Catatan Admin</span>
                                             <hr
                                                 class="my-1 mb-3
-                       @if ($workshop->status === 'pending') border-orange-500
-                       @elseif($workshop->status === 'verified') border-green-500
-                       @elseif($workshop->status === 'revision') border-red-500
+                       @if ($sandbox->status === 'pending') border-orange-500
+                       @elseif($sandbox->status === 'verified') border-green-500
+                       @elseif($sandbox->status === 'revision') border-red-500
                        @else border-gray-500 @endif">
 
-                                            <form action="{{ route('admin.workshop.updateStatusNote', $workshop->id) }}"
+                                            <form action="{{ route('admin.sandbox.updateStatusNote', $sandbox->id) }}"
                                                 method="POST">
                                                 @csrf
                                                 @method('PATCH')
                                                 <textarea name="status_note" rows="5" required
                                                     class="w-full p-2 text-sm border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 mb-2"
-                                                    placeholder="Tulis catatan...">{{ $workshop->status_note }}</textarea>
+                                                    placeholder="Tulis catatan...">{{ $sandbox->status_note }}</textarea>
 
                                                 <div class="flex gap-2">
                                                     <button type="submit"
@@ -366,7 +366,7 @@
 
                             {{-- Presence --}}
                             <td class="p-3">
-                                <form action="{{ route('admin.workshop.updatePresence', $workshop->id) }}"
+                                <form action="{{ route('admin.sandbox.updatePresence', $sandbox->id) }}"
                                     method="POST">
                                     @csrf
                                     @method('PATCH')
@@ -375,19 +375,19 @@
                                             class="font-jersey block px-3 py-1 pr-8 rounded-lg text-md
                        border border-l-4 cursor-pointer appearance-none
                        focus:outline-none focus:ring-0
-                       {{ $workshop->presence === 'present' ? 'border-green-500 bg-green-100 text-green-800 hover:bg-green-200' : '' }}
-                       {{ $workshop->presence === 'absent' ? 'border-gray-500 bg-gray-100 text-gray-800 hover:bg-gray-200' : '' }}"
+                       {{ $sandbox->presence === 'present' ? 'border-green-500 bg-green-100 text-green-800 hover:bg-green-200' : '' }}
+                       {{ $sandbox->presence === 'absent' ? 'border-gray-500 bg-gray-100 text-gray-800 hover:bg-gray-200' : '' }}"
                                             onchange="this.form.submit()">
                                             <option value="present"
-                                                {{ $workshop->presence === 'present' ? 'selected' : '' }}>Present
+                                                {{ $sandbox->presence === 'present' ? 'selected' : '' }}>Present
                                             </option>
                                             <option value="absent"
-                                                {{ $workshop->presence === 'absent' ? 'selected' : '' }}>Absent
+                                                {{ $sandbox->presence === 'absent' ? 'selected' : '' }}>Absent
                                             </option>
                                         </select>
                                         <!-- Icon panah di dalam select -->
                                         <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-2">
-                                            <svg class="w-4 h-4 {{ $workshop->presence === 'present' ? 'text-green-800' : 'text-gray-800' }}"
+                                            <svg class="w-4 h-4 {{ $sandbox->presence === 'present' ? 'text-green-800' : 'text-gray-800' }}"
                                                 fill="none" stroke="currentColor" stroke-width="2"
                                                 viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
                                                 <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7">
@@ -400,7 +400,7 @@
                         </tr>
 
                         {{-- Hidden Delete Form --}}
-                        <form id="delete-form-{{ $workshop->id }}" action="/admin/workshop/{{ $workshop->id }}"
+                        <form id="delete-form-{{ $sandbox->id }}" action="/admin/sandbox/{{ $sandbox->id }}"
                             method="POST" class="hidden">
                             @csrf
                             @method('DELETE')
@@ -419,7 +419,7 @@
             <div x-show="menuOpen" x-cloak :style="`position: fixed; top: ${menuY}px; left: ${menuX}px;`"
                 class="bg-white border border-gray-300 shadow-xl rounded-lg w-44 z-[9999] overflow-hidden">
 
-                <a :href="`/admin/workshop/edit/${currentId}`"
+                <a :href="`/admin/sandbox/edit/${currentId}`"
                     class="flex items-center gap-2 px-4 py-2.5 hover:bg-blue-50 transition text-[#1B211A] font-jersey">
                     <svg class="w-4 h-4 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -484,7 +484,7 @@
     @if (session('scrollTo'))
         <script>
             document.addEventListener('DOMContentLoaded', function() {
-                const element = document.getElementById('workshop-{{ session('scrollTo') }}');
+                const element = document.getElementById('sandbox-{{ session('scrollTo') }}');
                 if (element) {
                     element.scrollIntoView({
                         behavior: 'smooth',

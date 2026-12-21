@@ -20,11 +20,11 @@
                     Overview
                 </a>
 
-                <a href="{{ route('admin.workshop') }}"
+                <a href="{{ route('admin.sandbox') }}"
                     class="relative pb-1 transition-colors hover:text-white
                    after:absolute after:left-0 after:bottom-0 after:h-[2px] after:bg-white after:transition-all
-                   {{ request()->routeIs('admin.workshop') ? 'text-white after:w-full' : 'after:w-0 hover:after:w-full' }}">
-                    Workshop
+                   {{ request()->routeIs('admin.sandbox') ? 'text-white after:w-full' : 'after:w-0 hover:after:w-full' }}">
+                    Sandbox
                 </a>
 
                 <a href="{{ route('admin.wdc') }}"
@@ -34,11 +34,11 @@
                     WDC
                 </a>
 
-                <a href="{{ route('admin.muc') }}"
+                <a href="{{ route('admin.ctf') }}"
                     class="relative pb-1 transition-colors hover:text-white
                 after:absolute after:left-0 after:bottom-0 after:h-[2px] after:bg-white after:transition-all
-                {{ request()->routeIs('admin.muc') ? 'text-white after:w-full' : 'after:w-0 hover:after:w-full' }}">
-                    MUC
+                {{ request()->routeIs('admin.ctf') ? 'text-white after:w-full' : 'after:w-0 hover:after:w-full' }}">
+                    CTF
                 </a>
 
                 <a href="{{ route('admin.merch') }}"

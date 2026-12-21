@@ -122,7 +122,7 @@
                                 class="w-8 h-8 rounded-full bg-[#EA7078] flex items-center justify-center text-[#030841] text-xl font-bold mx-auto mb-2">
                                 1</div>
                             <h2 class="text-4xl text-[#EA7078]">09 Feb 26</h2>
-                            <h3 class="text-xl text-[#1EC6C4]">📌 Web IFEST #14</h3>
+                            <h3 class="text-xl text-[#1EC6C4]">📌 Web IFEST #15</h3>
                             <div class="flex gap-2">
                                 <img src="/assets/coin.svg" alt="" class="w-8 mb-10 lg:w-auto">
                                 <img src="/assets/coin.svg" alt="" class="w-8 lg:w-auto">
@@ -130,14 +130,14 @@
                                 <img src="/assets/coin.svg" alt="" class="w-8 lg:w-auto">
                                 <img src="/assets/coin.svg" alt="" class="w-8 mb-10 lg:w-auto">
                             </div>
-                            <h3 class="text-2xl text-white">Pendaftaran <br>Mobile UI/UX Competition</h3>
+                            <h3 class="text-2xl text-white">Pendaftaran <br>Capture The Flag</h3>
                         </div>
                         <div class="flex flex-col items-center text-center font-jersey">
                             <div
                                 class="w-8 h-8 rounded-full bg-[#E9C481] flex items-center justify-center text-[#030841] text-xl font-bold mx-auto mb-2">
                                 2</div>
                             <h2 class="text-4xl text-[#E9C481]">22 Feb 26</h2>
-                            <h3 class="text-xl text-[#1EC6C4]">📌 Web IFEST #14</h3>
+                            <h3 class="text-xl text-[#1EC6C4]">📌 Web IFEST #15</h3>
                             <div class="flex gap-2">
                                 <img src="/assets/coin.svg" alt="" class="w-8 mb-10 lg:w-auto">
                                 <img src="/assets/coin.svg" alt="" class="w-8 lg:w-auto">
@@ -153,7 +153,7 @@
                                 class="w-8 h-8 rounded-full bg-[#CE7DD1] flex items-center justify-center text-[#030841] text-xl font-bold mx-auto mb-2">
                                 3</div>
                             <h2 class="text-4xl text-[#CE7DD1]">01 Apr 26</h2>
-                            <h3 class="text-xl text-[#1EC6C4]">📌 Web IFEST #14</h3>
+                            <h3 class="text-xl text-[#1EC6C4]">📌 Web IFEST #15</h3>
                             <div class="flex gap-2">
                                 <img src="/assets/coin.svg" alt="" class="w-8 mb-10 lg:w-auto">
                                 <img src="/assets/coin.svg" alt="" class="w-8 lg:w-auto">
@@ -161,7 +161,7 @@
                                 <img src="/assets/coin.svg" alt="" class="w-8 lg:w-auto">
                                 <img src="/assets/coin.svg" alt="" class="w-8 mb-10 lg:w-auto">
                             </div>
-                            <h3 class="text-2xl text-white">Pendaftaran <br>Workshop</h3>
+                            <h3 class="text-2xl text-white">Pendaftaran <br>Sandbox</h3>
                         </div>
                     </div>
 
@@ -177,9 +177,8 @@
                                     class="w-8 h-8 rounded-full bg-[#EA7078] flex items-center justify-center text-[#030841] text-xl font-bold mx-auto mb-2">
                                     1</div>
                                 <h2 class="text-3xl lg:text-5xl text-[#EA7078]">09 Feb 26</h2>
-                                <h3 class="text-sm lg:text-xl text-[#1EC6C4]">📌 Web IFEST #14</h3>
-                                <h3 class="text-sm lg:text-xl text-white mt-8 lg:mt-16">Pendaftaran <br> Mobile UI/UX
-                                    Competition</h3>
+                                <h3 class="text-sm lg:text-xl text-[#1EC6C4]">📌 Web IFEST #15</h3>
+                                <h3 class="text-sm lg:text-xl text-white mt-8 lg:mt-16">Pendaftaran <br> Capture The Flag</h3>
                             </div>
                             <img src="/assets/diamond.svg" alt="" class="w-8 lg:w-auto">
                         </div>
@@ -193,7 +192,7 @@
                                     class="w-8 h-8 rounded-full bg-[#E9C481] flex items-center justify-center text-[#030841] text-xl font-bold mx-auto mb-2">
                                     2</div>
                                 <h2 class="text-3xl lg:text-5xl text-[#E9C481]">22 Feb 26</h2>
-                                <h3 class="text-sm lg:text-xl text-[#1EC6C4]">📌 Web IFEST #14</h3>
+                                <h3 class="text-sm lg:text-xl text-[#1EC6C4]">📌 Web IFEST #15</h3>
                                 <h3 class="text-sm lg:text-xl text-white mt-8 lg:mt-16">Pendaftaran <br> Web Development
                                     Competition</h3>
                             </div>
@@ -209,9 +208,8 @@
                                     class="w-8 h-8 rounded-full bg-[#CE7DD1] flex items-center justify-center text-[#030841] text-xl font-bold mx-auto mb-2">
                                     3</div>
                                 <h2 class="text-3xl lg:text-5xl text-[#CE7DD1]">01 Apr 26</h2>
-                                <h3 class="text-sm lg:text-xl text-[#1EC6C4]">📌 Web IFEST #14</h3>
-                                <h3 class="text-sm lg:text-xl text-white mt-8 lg:mt-16">Pendaftaran <br> Workshop
-                                </h3>
+                                <h3 class="text-sm lg:text-xl text-[#1EC6C4]">📌 Web IFEST #15</h3>
+                                <h3 class="text-sm lg:text-xl text-white mt-8 lg:mt-16">Pendaftaran <br> Sandbox</h3>
                             </div>
                             <img src="/assets/diamond.svg" alt="" class="w-8 lg:w-auto">
                         </div>
@@ -239,13 +237,13 @@
                 <div class="flex flex-col lg:flex-row justify-between gap-3 lg:gap-10">
                     <div
                         class="flex flex-col lg:flex-row gap-4 lg:gap-6 items-center lg:items-start justify-center lg:justify-start">
-                        <img src="/assets/muc_frame.svg" alt="" class="w-full max-w-md lg:max-w-lg h-auto">
+                        <img src="/assets/ctf_frame.svg" alt="" class="w-full max-w-md lg:max-w-lg h-auto">
                     </div>
                     <div class="w-full lg:w-3/5 font-jersey">
-                        <h1 class="text-white text-4xl md:text-5xl [filter:drop-shadow(0_0_10px_#06FCFE)]">MUC</h1>
+                        <h1 class="text-white text-4xl md:text-5xl [filter:drop-shadow(0_0_10px_#06FCFE)]">CTF</h1>
                         <h2
                             class="text-3xl md:text-5xl text-[#06FCFE] [filter:drop-shadow(0_0_12px_rgba(255,255,255,0.4))]">
-                            Mobile UI/UX Competition
+                            Capture The Flag
                         </h2>
                         <div class="flex flex-wrap lg:flex-nowrap gap-3 my-4">
                             <div
@@ -262,9 +260,9 @@
                             </div>
                         </div>
                         <p class="text-white text-lg md:text-xl text-justify">
-                            <span class="text-[#06FCFE]">Mobile UI/UX Competition </span> kompetisi yang berfokus pada
+                            <span class="text-[#06FCFE]">Capture The Flag </span> kompetisi yang berfokus pada
                             perancangan tampilan serta pengalaman
-                            pengguna aplikasi digital berbasis mobile. MUC IFEST #14 mengangkat tema <span
+                            pengguna aplikasi digital berbasis mobile. CTF IFEST #15 mengangkat tema <span
                                 class="text-[#06FCFE]">“Beyond
                                 Restriction Towards Greater
                                 Innovation”</span>, kompetisi ini mengajak siswa/i untuk menciptakan desain aplikasi yang
@@ -273,7 +271,7 @@
                             komunikasi serta pembelajaran sehari-hari.
                         </p>
                         <div class="flex my-5 gap-5">
-                            <a href="/muc"
+                            <a href="/ctf"
                                 class="transition-transform duration-300 hover:scale-105 hover:drop-shadow-lg">
                                 <img src="/assets/btn_selengkapnya.svg" class="w-44 md:w-56" alt="Button">
                             </a>
@@ -320,7 +318,7 @@
                         <p class="text-white text-lg md:text-xl text-justify">
                             <span class="text-[#E144BD]">Web Development Competition</span> adalah kompetisi yang berfokus
                             pada perancangan sistem dan desain informasi digital
-                            berbasis website. WDC IFEST #14 mengangkat tema <span class="text-[#E144BD]">“Empowering
+                            berbasis website. WDC IFEST #15 mengangkat tema <span class="text-[#E144BD]">“Empowering
                                 Students Through
                                 Innovative Productivity Tools”</span>,
                             kompetisi ini mengajak mahasiswa untuk menciptakan solusi web yang inovatif, sederhana, dan
@@ -349,10 +347,10 @@
                 <div class="flex flex-col lg:flex-row justify-between gap-3 lg:gap-10">
                     <div
                         class="flex flex-col lg:flex-row gap-4 lg:gap-6 items-center lg:items-start justify-center lg:justify-start">
-                        <img src="/assets/workshop_frame.svg" alt="" class="w-full max-w-md lg:max-w-lg h-auto">
+                        <img src="/assets/sandbox_frame.svg" alt="" class="w-full max-w-md lg:max-w-lg h-auto">
                     </div>
                     <div class="w-full lg:w-3/5 font-jersey">
-                        <h1 class="text-white text-4xl md:text-5xl [filter:drop-shadow(0_0_10px_#FF8800)]">Workshop</h1>
+                        <h1 class="text-white text-4xl md:text-5xl [filter:drop-shadow(0_0_10px_#FF8800)]">Sandbox</h1>
                         <h2
                             class="text-3xl md:text-5xl text-[#FF8800] [filter:drop-shadow(0_0_12px_rgba(255,255,255,0.4))]">
                             Lokal 2026
@@ -372,16 +370,16 @@
                             </div>
                         </div>
                         <p class="text-white text-lg md:text-xl text-justify">
-                            <span class="text-[#FF8800]">Workshop Lokal 2026 </span> adalah kegiatan yang berfokus pada
+                            <span class="text-[#FF8800]">Sandbox Lokal 2026 </span> adalah kegiatan yang berfokus pada
                             pengembangan perangkat lunak dengan
-                            bantuan Artificial Intelligence. Workshop ini berkolaborasi dengan Devcode yang mengangkat
+                            bantuan Artificial Intelligence. Sandbox ini berkolaborasi dengan Devcode yang mengangkat
                             tema
                             <span class="text-[#FF8800]">“Vibe Coding: Unleashing Creativity Beyond Syntax”</span>,
-                            workshop ini mengajak peserta sebagai programmer yang mampu fokus kepada ide kreatif mereka
+                            sandbox ini mengajak peserta sebagai programmer yang mampu fokus kepada ide kreatif mereka
                             dibandingkan fokus memikirkan coding.
                         </p>
                         <div class="flex my-5 gap-5">
-                            <a href="/workshop"
+                            <a href="/sandbox"
                                 class="transition-transform duration-300 hover:scale-105 hover:drop-shadow-lg">
                                 <img src="/assets/btn_selengkapnya.svg" class="w-44 md:w-56" alt="Button">
                             </a>
@@ -663,12 +661,12 @@
             [
                 'q' => 'IFEST ada acara apa saja? ',
                 'a' =>
-                    'IFEST memiliki rangkaian acara yang seru tentunya, yaitu Mobile UI/UX Competition (MUC), Web Development Competition (WDC), dan Workshop.',
+                    'IFEST memiliki rangkaian acara yang seru tentunya, yaitu Capture The Flag (CTF), Web Development Competition (WDC), dan Sandbox.',
             ],
             [
                 'q' => 'Siapa saja yang boleh ikut IFEST?',
                 'a' =>
-                    'IFEST membuka peluang bagi baik bagi pelajar dan mahasiswa sesuai dengan ketentuan masing-masing lomba. Serta masyarakat umum dalam kegiatan Workshop. ',
+                    'IFEST membuka peluang bagi baik bagi pelajar dan mahasiswa sesuai dengan ketentuan masing-masing lomba. Serta masyarakat umum dalam kegiatan Sandbox. ',
             ],
             [
                 'q' => 'IFEST diadakan setiap tahun atau hanya tahun ini saja?',
@@ -677,7 +675,7 @@
             [
                 'q' => 'Apakah IFEST dilaksanakan secara offline?',
                 'a' =>
-                    'Lomba dalam IFEST dilaksanakan secara hybrid, dimana babak final dilaksanakan secara offline. Sedangkan acara workshop diadakan secara offline.',
+                    'Lomba dalam IFEST dilaksanakan secara hybrid, dimana babak final dilaksanakan secara offline. Sedangkan acara sandbox diadakan secara offline.',
             ],
             [
                 'q' => 'Dimana saya bisa mendapatkan informasi terbaru terkait IFEST?',

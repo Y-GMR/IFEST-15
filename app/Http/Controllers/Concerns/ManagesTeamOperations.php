@@ -21,7 +21,7 @@ trait ManagesTeamOperations
 
     protected function maxMembersFor(string $competition): int
     {
-        return $competition === 'muc' ? 2 : 3;
+        return $competition === 'ctf' ? 2 : 3;
     }
 
     protected function isTeamLeader(Member $member): bool
@@ -51,7 +51,7 @@ trait ManagesTeamOperations
             'teacher_phone' => $data['teacher_phone'] ?? null,
         ];
 
-        if ($competition !== 'muc') {
+        if ($competition !== 'ctf') {
             $updateData['link_proj'] = $data['link_proj'] ?? null;
         }
 

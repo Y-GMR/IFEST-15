@@ -19,9 +19,9 @@ ifest15/
 │   ├── Exports/
 │   │   ├── Concerns/FormatsSafeExcel.php   # Sanitasi formula Excel & tautan berkas terlindungi
 │   │   ├── BaseTeamExport.php              # Struktur ekspor tim bersama & pemformatan lembar
-│   │   ├── MucExport.php
+│   │   ├── CtfExport.php
 │   │   ├── WdcExport.php
-│   │   └── WorkshopsExport.php
+│   │   └── SandboxesExport.php
 │   ├── Http/
 │   │   ├── Controllers/
 │   │   │   ├── Concerns/
@@ -33,17 +33,17 @@ ifest15/
 │   │   │   ├── AnnouncementController.php      # Pengumuman admin per acara
 │   │   │   ├── MerchController.php             # CRUD merchandise pada disk publik
 │   │   │   ├── TeamController.php              # Pendaftaran tim, kelola anggota, dan unggah berkas
-│   │   │   └── WorkshopController.php          # Pendaftaran workshop dan unggah berkas
+│   │   │   └── SandboxController.php           # Pendaftaran sandbox dan unggah berkas
 │   │   ├── Middleware/AdminMiddleware.php      # Validasi akses admin via User::isAdmin()
 │   │   └── Requests/                           # LoginRequest
-│   ├── Models/                                 # Announcement, Member, Merch, Team, User, Workshop
+│   ├── Models/                                 # Announcement, Member, Merch, Team, User, Sandbox
 │   ├── Notifications/                          # CustomVerifyEmail, CustomResetPassword, StatusUpdated
 │   └── Providers/AppServiceProvider.php        # Rate limiter verifikasi email (5 kali/hari/email)
 ├── bootstrap/                                  # Bootstrap aplikasi, routing & handler exception (app.php)
 ├── config/
 │   └── events.php                              # Jadwal buka/tutup pendaftaran & linimasa acara
 ├── database/
-│   ├── migrations/                             # Tabel users, sessions, cache, jobs, teams, members, workshops, announcements, merchs
+│   ├── migrations/                             # Tabel users, sessions, cache, jobs, teams, members, sandboxes, announcements, merchs
 │   └── seeders/
 │       ├── DatabaseSeeder.php
 │       └── PreviewSeeder.php                   # Data demo lokal (admin, peserta, tim, pengumuman, merch)

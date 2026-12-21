@@ -35,13 +35,13 @@
                     <div class="absolute inset-0 bg-gradient-to-r from-black/70 via-black/40 to-transparent">
                         <div class="h-full flex flex-col justify-center px-8 md:px-16 max-w-2xl">
                             <h2 class="font-jersey text-5xl md:text-7xl text-white leading-tight mb-2">
-                                IFEST #14
+                                IFEST #15
                             </h2>
                             <h3 class="font-jersey text-4xl md:text-6xl text-yellow-400 mb-4">
                                 OFFICIAL MERCH
                             </h3>
                             <p class="text-white text-xl md:text-2xl font-light mb-6 font-jersey">
-                                Dapatkan merchandise resmi IFEST #14 edisi terbatas!
+                                Dapatkan merchandise resmi IFEST #15 edisi terbatas!
                             </p>
                             <div class="font-jersey ">
                                 <a href="#see-all" id="btnShine"

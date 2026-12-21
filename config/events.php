@@ -1,18 +1,18 @@
 <?php
 
 return [
-    'workshop' => [
+    'sandbox' => [
         'start' => \Carbon\Carbon::create(2026, 1, 1, 0, 0, 0, 'Asia/Jakarta'),
         'end'   => \Carbon\Carbon::create(2026, 4, 30, 23, 59, 59, 'Asia/Jakarta'),
         'timeline' => [
             [
                 'title' => 'Pendaftaran Dibuka',
-                'desc' => 'Peserta mendaftar workshop.',
+                'desc' => 'Peserta mendaftar sandbox.',
                 'end_date' => \Carbon\Carbon::create(2026, 4, 30, 23, 59, 59, 'Asia/Jakarta'),
             ],
             [
-                'title' => 'Pelaksanaan Workshop',
-                'desc' => 'Peserta melaksanakan kegiatan workshop.',
+                'title' => 'Pelaksanaan Sandbox',
+                'desc' => 'Peserta melaksanakan kegiatan sandbox.',
                 'end_date' => \Carbon\Carbon::create(2026, 5, 9, 17, 0, 0, 'Asia/Jakarta'),
             ],
             [
@@ -53,7 +53,7 @@ return [
             ],
         ],
     ],
-    'muc' => [
+    'ctf' => [
         'start' => \Carbon\Carbon::create(2026, 1, 9, 0, 0, 0, 'Asia/Jakarta'),
         'end'   => \Carbon\Carbon::create(2026, 10, 4, 23, 59, 59, 'Asia/Jakarta'),
         'timeline' => [

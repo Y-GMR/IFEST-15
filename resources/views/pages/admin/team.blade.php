@@ -3,8 +3,8 @@
 @if (request()->routeIs('admin.wdc'))
     @section('title', 'WDC')
 @endif
-@if (request()->routeIs('admin.muc'))
-    @section('title', 'MUC')
+@if (request()->routeIs('admin.ctf'))
+    @section('title', 'CTF')
 @endif
 
 @section('content')
@@ -519,9 +519,9 @@
         </section>
     @endif
 
-    @if (request()->routeIs('admin.muc'))
+    @if (request()->routeIs('admin.ctf'))
         <section class="bg-white pt-20 max-w-7xl mx-auto px-6 py-6 pb-16">
-            <h1 class="font-jersey text-[#1B211A] text-5xl mb-5">MUC</h1>
+            <h1 class="font-jersey text-[#1B211A] text-5xl mb-5">CTF</h1>
             <div class="flex gap-2 mb-5">
                 <div x-data="{ openCreate: false, openHistory: false }" class="w-full">
                     <div class="md:flex w-full items-center">
@@ -540,7 +540,7 @@
                         </div>
 
                         <div class="ml-auto mt-2 md:mt-0">
-                            <a href="{{ route('admin.muc.export') }}"
+                            <a href="{{ route('admin.ctf.export') }}"
                                 class="font-jersey inline-flex items-center gap-2 px-3 py-1 rounded-lg border border-l-4
             transition bg-green-100 text-green-800 border-green-500 hover:bg-green-200">
                                 Generate .xlsx
@@ -563,7 +563,7 @@
                             <form method="POST" action="{{ route('admin.announcement.create') }}"
                                 id="announcement_form">
                                 @csrf
-                                <input type="hidden" name="type" value="muc">
+                                <input type="hidden" name="type" value="ctf">
 
                                 <div class="flex flex-col font-jersey text-[#1B211A]">
                                     <label class="text-lg mb-2">Isi Pengumuman *</label>
