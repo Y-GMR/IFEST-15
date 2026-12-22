@@ -5,6 +5,7 @@
 @endsection
 
 @section('content')
+    {{-- TODO-JADWAL: atur placeholder di config/ifest.php. --}}
     @php
         use Carbon\Carbon;
 
@@ -77,7 +78,9 @@
             <div class="text-center font-jersey">
                 <h2 class="text-[#955FB8] text-2xl md:text-3xl">Jangan sampai ketinggalan!</h2>
                 <h2 id="countdown-title" class="text-[#DB282F] text-4xl md:text-6xl mt-3">
-                    @if ($eventName)
+                    @if (config('ifest.placeholder'))
+                        Jadwal akan diumumkan
+                    @elseif ($eventName)
                         Menghitung waktu...
                     @else
                         Semua event telah selesai 🎉
@@ -86,7 +89,7 @@
                 <div class="flex justify-center gap-4 md:gap-8 mt-10">
                     <div class="flex flex-col items-center">
                         <div id="hours" class="text-7xl lg:text-8xl text-white font-bold tracking-wider"
-                            style="text-shadow: 0 0 20px rgba(255,255,255,0.5)">00</div>
+                            style="text-shadow: 0 0 20px rgba(255,255,255,0.5)">{{ config('ifest.placeholder') ? 'XX' : '00' }}</div>
                         <div class="text-white text-xl md:text-2xl mt-1">JAM</div>
                     </div>
 
@@ -94,7 +97,7 @@
 
                     <div class="flex flex-col items-center">
                         <div id="minutes" class="text-7xl lg:text-8xl text-white font-bold tracking-wider"
-                            style="text-shadow: 0 0 20px rgba(255,255,255,0.5)">00</div>
+                            style="text-shadow: 0 0 20px rgba(255,255,255,0.5)">{{ config('ifest.placeholder') ? 'XX' : '00' }}</div>
                         <div class="text-white text-xl md:text-2xl mt-1">MENIT</div>
                     </div>
 
@@ -102,7 +105,7 @@
 
                     <div class="flex flex-col items-center">
                         <div id="seconds" class="text-7xl lg:text-8xl text-white font-bold tracking-wider"
-                            style="text-shadow: 0 0 20px rgba(255,255,255,0.5)">00</div>
+                            style="text-shadow: 0 0 20px rgba(255,255,255,0.5)">{{ config('ifest.placeholder') ? 'XX' : '00' }}</div>
                         <div class="text-white text-xl md:text-2xl mt-1">DETIK</div>
                     </div>
                 </div>
@@ -121,7 +124,7 @@
                             <div
                                 class="w-8 h-8 rounded-full bg-[#EA7078] flex items-center justify-center text-[#030841] text-xl font-bold mx-auto mb-2">
                                 1</div>
-                            <h2 class="text-4xl text-[#EA7078]">09 Feb 26</h2>
+                            <h2 class="text-4xl text-[#EA7078]">{{ config('ifest.placeholder') ?? config('events.ctf.start')->locale('id')->translatedFormat('d M y') }}</h2>
                             <h3 class="text-xl text-[#1EC6C4]">📌 Web IFEST #15</h3>
                             <div class="flex gap-2">
                                 <img src="/assets/coin.svg" alt="" class="w-8 mb-10 lg:w-auto">
@@ -136,7 +139,7 @@
                             <div
                                 class="w-8 h-8 rounded-full bg-[#E9C481] flex items-center justify-center text-[#030841] text-xl font-bold mx-auto mb-2">
                                 2</div>
-                            <h2 class="text-4xl text-[#E9C481]">22 Feb 26</h2>
+                            <h2 class="text-4xl text-[#E9C481]">{{ config('ifest.placeholder') ?? config('events.wdc.start')->locale('id')->translatedFormat('d M y') }}</h2>
                             <h3 class="text-xl text-[#1EC6C4]">📌 Web IFEST #15</h3>
                             <div class="flex gap-2">
                                 <img src="/assets/coin.svg" alt="" class="w-8 mb-10 lg:w-auto">
@@ -152,7 +155,7 @@
                             <div
                                 class="w-8 h-8 rounded-full bg-[#CE7DD1] flex items-center justify-center text-[#030841] text-xl font-bold mx-auto mb-2">
                                 3</div>
-                            <h2 class="text-4xl text-[#CE7DD1]">01 Apr 26</h2>
+                            <h2 class="text-4xl text-[#CE7DD1]">{{ config('ifest.placeholder') ?? config('events.sandbox.start')->locale('id')->translatedFormat('d M y') }}</h2>
                             <h3 class="text-xl text-[#1EC6C4]">📌 Web IFEST #15</h3>
                             <div class="flex gap-2">
                                 <img src="/assets/coin.svg" alt="" class="w-8 mb-10 lg:w-auto">
@@ -176,7 +179,7 @@
                                 <div
                                     class="w-8 h-8 rounded-full bg-[#EA7078] flex items-center justify-center text-[#030841] text-xl font-bold mx-auto mb-2">
                                     1</div>
-                                <h2 class="text-3xl lg:text-5xl text-[#EA7078]">09 Feb 26</h2>
+                                <h2 class="text-3xl lg:text-5xl text-[#EA7078]">{{ config('ifest.placeholder') ?? config('events.ctf.start')->locale('id')->translatedFormat('d M y') }}</h2>
                                 <h3 class="text-sm lg:text-xl text-[#1EC6C4]">📌 Web IFEST #15</h3>
                                 <h3 class="text-sm lg:text-xl text-white mt-8 lg:mt-16">Pendaftaran <br> Capture The Flag</h3>
                             </div>
@@ -191,7 +194,7 @@
                                 <div
                                     class="w-8 h-8 rounded-full bg-[#E9C481] flex items-center justify-center text-[#030841] text-xl font-bold mx-auto mb-2">
                                     2</div>
-                                <h2 class="text-3xl lg:text-5xl text-[#E9C481]">22 Feb 26</h2>
+                                <h2 class="text-3xl lg:text-5xl text-[#E9C481]">{{ config('ifest.placeholder') ?? config('events.wdc.start')->locale('id')->translatedFormat('d M y') }}</h2>
                                 <h3 class="text-sm lg:text-xl text-[#1EC6C4]">📌 Web IFEST #15</h3>
                                 <h3 class="text-sm lg:text-xl text-white mt-8 lg:mt-16">Pendaftaran <br> Web Development
                                     Competition</h3>
@@ -207,7 +210,7 @@
                                 <div
                                     class="w-8 h-8 rounded-full bg-[#CE7DD1] flex items-center justify-center text-[#030841] text-xl font-bold mx-auto mb-2">
                                     3</div>
-                                <h2 class="text-3xl lg:text-5xl text-[#CE7DD1]">01 Apr 26</h2>
+                                <h2 class="text-3xl lg:text-5xl text-[#CE7DD1]">{{ config('ifest.placeholder') ?? config('events.sandbox.start')->locale('id')->translatedFormat('d M y') }}</h2>
                                 <h3 class="text-sm lg:text-xl text-[#1EC6C4]">📌 Web IFEST #15</h3>
                                 <h3 class="text-sm lg:text-xl text-white mt-8 lg:mt-16">Pendaftaran <br> Sandbox</h3>
                             </div>
@@ -252,7 +255,7 @@
                             </div>
                             <div
                                 class="bg-[#FFB700] rounded-full px-3 md:px-5 py-1 md:py-2 text-lg md:text-xl w-fit whitespace-nowrap">
-                                Maks. 2 Orang
+                                Maks. 3 Orang
                             </div>
                             <div
                                 class="bg-[#FFB700] rounded-full px-3 md:px-5 py-1 md:py-2 text-lg md:text-xl w-fit whitespace-nowrap">
@@ -260,15 +263,7 @@
                             </div>
                         </div>
                         <p class="text-white text-lg md:text-xl text-justify">
-                            <span class="text-[#06FCFE]">Capture The Flag </span> kompetisi yang berfokus pada
-                            perancangan tampilan serta pengalaman
-                            pengguna aplikasi digital berbasis mobile. CTF IFEST #15 mengangkat tema <span
-                                class="text-[#06FCFE]">“Beyond
-                                Restriction Towards Greater
-                                Innovation”</span>, kompetisi ini mengajak siswa/i untuk menciptakan desain aplikasi yang
-                            inovatif,
-                            inklusif, dan fungsional guna membantu anak-anak tunawicara dan tunarungu dalam mendukung proses
-                            komunikasi serta pembelajaran sehari-hari.
+                            @include('partials.ctf-description')
                         </p>
                         <div class="flex my-5 gap-5">
                             <a href="/ctf"
@@ -358,7 +353,7 @@
                         <div class="flex flex-wrap lg:flex-nowrap gap-3 my-4">
                             <div
                                 class="bg-[#FFB700] rounded-full px-3 md:px-5 py-1 md:py-2 text-lg md:text-xl w-fit whitespace-nowrap">
-                                Mahasiswa/i S1/D4/D3
+                                SMA Kelas 10–12
                             </div>
                             <div
                                 class="bg-[#FFB700] rounded-full px-3 md:px-5 py-1 md:py-2 text-lg md:text-xl w-fit whitespace-nowrap">
@@ -666,7 +661,7 @@
             [
                 'q' => 'Siapa saja yang boleh ikut IFEST?',
                 'a' =>
-                    'IFEST membuka peluang bagi baik bagi pelajar dan mahasiswa sesuai dengan ketentuan masing-masing lomba. Serta masyarakat umum dalam kegiatan Sandbox. ',
+                    'Pelajar dan mahasiswa dapat mengikuti lomba sesuai syarat masing-masing. Sandbox khusus untuk siswa SMA kelas 10, 11, dan 12.',
             ],
             [
                 'q' => 'IFEST diadakan setiap tahun atau hanya tahun ini saja?',
@@ -760,6 +755,7 @@
         const btnShine = document.getElementById('btnShine');
         if (btnShine) observer.observe(btnShine);
 
+        @unless (config('ifest.placeholder'))
         const eventName = @json($eventName);
         const startTime = @json($start?->toIso8601String());
         const endTime = @json($end?->toIso8601String());
@@ -821,6 +817,7 @@
             updateCountdown();
             setInterval(updateCountdown, 1000);
         }
+        @endunless
     </script>
 
     <style>

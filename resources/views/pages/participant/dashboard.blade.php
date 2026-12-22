@@ -175,47 +175,7 @@
                         <template x-if="competition === 'Sandbox'">
                             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
 
-                                <div class="flex flex-col font-jersey order-1">
-                                    <label class="text-lg mb-2">Nama Lengkap</label>
-                                    <div class="p-3 rounded-2xl border border-[#9195A4] bg-gray-100">
-                                        {{ Auth::user()->name }}
-                                    </div>
-                                </div>
-
-                                <div class="flex flex-col font-jersey order-4 md:order-2">
-                                    <label class="text-lg mb-2">Gender *</label>
-                                    <div class="flex gap-6 items-center h-full">
-                                        <label class="flex items-center gap-2 cursor-pointer">
-                                            <input type="radio" name="gender" value="pria" required
-                                                class="accent-black w-5 h-5">
-                                            <span>Pria</span>
-                                        </label>
-                                        <label class="flex items-center gap-2 cursor-pointer">
-                                            <input type="radio" name="gender" value="perempuan" required
-                                                class="accent-black w-5 h-5">
-                                            <span>Perempuan</span>
-                                        </label>
-                                    </div>
-                                </div>
-
-                                <div class="flex flex-col font-jersey order-2 md:order-3">
-                                    <label class="text-lg mb-2">Institusi *</label>
-                                    <input type="text" name="institution" required
-                                        placeholder="Masukkan institusi pendidikan Anda"
-                                        class="p-3 rounded-2xl border border-[#9195A4] bg-transparent focus:outline-none focus:ring-2 focus:ring-black">
-                                </div>
-
-                                <div class="flex flex-col font-jersey order-5 md:order-4">
-                                    <label class="text-lg mb-2">Tanggal Lahir *</label>
-                                    <input type="date" name="birth_date" required
-                                        class="p-3 rounded-2xl border border-[#9195A4] bg-transparent focus:outline-none focus:ring-2 focus:ring-black">
-                                </div>
-
-                                <div class="flex flex-col font-jersey md:col-span-2 order-3 md:order-5">
-                                    <label class="text-lg mb-2">Telepon *</label>
-                                    <input type="tel" name="phone" required placeholder="Masukkan nomor telepon Anda"
-                                        class="p-3 rounded-2xl border border-[#9195A4] bg-transparent focus:outline-none focus:ring-2 focus:ring-black">
-                                </div>
+                                @include('partials.sandbox-fields', ['entry' => null, 'participant' => Auth::user()])
 
                             </div>
                         </template>
@@ -240,6 +200,7 @@
 
                         <template x-if="competition === 'CTF'">
                             <div class="flex flex-col gap-4">
+                                <p class="font-jersey text-lg">Anda otomatis menjadi ketua. Anda bisa ikut sendiri atau menambahkan hingga 2 anggota setelah mendaftar.</p>
                                 <div class="flex flex-col font-jersey">
                                     <label class="text-lg mb-2">Nama Tim *</label>
                                     <input type="text" name="name" required placeholder="Masukkan nama tim Anda"
@@ -404,49 +365,7 @@
                                         class="absolute left-0 bottom-[-5px] rounded-lg h-[3px] w-1/2 bg-[#1B211A]"></span>
                                 </h3>
                                 <div class="flex flex-col gap-4">
-                                    <div class="flex flex-col font-jersey">
-                                        <label class="text-lg mb-2">Nama Lengkap</label>
-                                        <div class="p-3 rounded-2xl border border-[#9195A4] bg-gray-100">
-                                            {{ Auth::user()->name }}
-                                        </div>
-                                    </div>
-                                    <div class="flex flex-col font-jersey">
-                                        <label class="text-lg mb-2">Institusi *</label>
-                                        <input type="text" name="institution" required
-                                            placeholder="Masukkan institusi pendidikan Anda"
-                                            value="{{ $registeredSandbox->institution }}"
-                                            class="p-3 rounded-2xl border border-[#9195A4] bg-transparent focus:outline-none focus:ring-2 focus:ring-black">
-                                    </div>
-                                    <div class="flex flex-col font-jersey">
-                                        <label class="text-lg mb-2">Nomor Telepon *</label>
-                                        <input type="tel" name="phone" required
-                                            placeholder="Masukkan nomor telepon Anda"
-                                            value="{{ $registeredSandbox->phone }}"
-                                            class="p-3 rounded-2xl border border-[#9195A4] bg-transparent focus:outline-none focus:ring-2 focus:ring-black">
-                                    </div>
-                                    <div class="flex flex-col font-jersey">
-                                        <label class="text-lg mb-2">Gender *</label>
-                                        <div class="flex gap-6 items-center h-8">
-                                            <label class="flex items-center gap-2 cursor-pointer">
-                                                <input type="radio" name="gender" value="pria"
-                                                    class="accent-black w-5 h-5"
-                                                    {{ isset($registeredSandbox) && $registeredSandbox->gender === 'pria' ? 'checked' : '' }}>
-                                                <span>Pria</span>
-                                            </label>
-                                            <label class="flex items-center gap-2 cursor-pointer">
-                                                <input type="radio" name="gender" value="perempuan"
-                                                    class="accent-black w-5 h-5"
-                                                    {{ isset($registeredSandbox) && $registeredSandbox->gender === 'perempuan' ? 'checked' : '' }}>
-                                                <span>Perempuan</span>
-                                            </label>
-                                        </div>
-                                    </div>
-                                    <div class="flex flex-col font-jersey">
-                                        <label class="text-lg mb-2">Tanggal Lahir *</label>
-                                        <input type="date" name="birth_date"
-                                            value="{{ $registeredSandbox->birth_date }}" required
-                                            class="p-3 rounded-2xl border border-[#9195A4] bg-transparent focus:outline-none focus:ring-2 focus:ring-black">
-                                    </div>
+                                    @include('partials.sandbox-fields', ['entry' => $registeredSandbox, 'participant' => Auth::user()])
 
                                     <button id="submitSandbox" type="submit"
                                         @if (!$isSandboxOpen) disabled @endif
@@ -554,7 +473,7 @@
                                     @csrf
                                     <div class="flex flex-col font-jersey justify-center">
                                         <div class="mb-2 flex items-center justify-between gap-2">
-                                            <label class="text-lg">Kartu Tanda Mahasiswa *</label>
+                                            <label class="text-lg">Kartu Pelajar *</label>
                                         </div>
 
                                         <div class="flex w-full">
@@ -1584,6 +1503,13 @@
                     @endif
                 </div>
 
+                <div class="bg-white shadow rounded-lg p-6 mb-6 font-jersey">
+                    <h3 class="text-2xl">CTF bersama JCS</h3>
+                    <p class="text-lg mb-2">Tim: {{ $registeredCtf->members->count() }}/3 orang termasuk ketua.
+                        Soal dan pengiriman jawaban tersedia di platform JCS.</p>
+                    @include('partials.jcs')
+                </div>
+
                 <div class="flex flex-col-reverse lg:flex-row gap-6">
                     <div class="flex-1 flex flex-col gap-5">
                         @foreach ($registeredCtf->members as $index => $member)
@@ -1684,14 +1610,14 @@
                                 </form>
                             </div>
                         @endforeach
-                        @if ($registeredCtf->members->count() < 2)
+                        @if ($registeredCtf->members->count() < 3)
                             <div x-data="{ openAddMember: false }">
                                 <button type="button" @click="openAddMember = true"
                                     @if (!$isCtfOpen) disabled @endif
                                     class="w-full disabled:opacity-50 disabled:cursor-not-allowed
            text-white mt-2 font-jersey text-xl p-3
            rounded-2xl bg-blue-600 hover:opacity-90 transition">
-                                    Tambah anggota [{{ $registeredCtf->members->count() }}/2]
+                                    Tambah anggota [{{ $registeredCtf->members->count() }}/3]
                                 </button>
 
                                 <div x-show="openAddMember" x-cloak
@@ -1912,8 +1838,7 @@
                                 !$registeredCtf->student_card ||
                                     !$registeredCtf->payment ||
                                     !$registeredCtf->approval_letter ||
-                                    !$registeredCtf->follow_story_twibbon ||
-                                    !$registeredCtf->link_proj)
+                                    !$registeredCtf->follow_story_twibbon)
                                 <div
                                     class="min-w-full p-4 mb-5 rounded-lg bg-red-100 border border-l-8 border-red-500 shadow">
                                     <h4 class="font-jersey text-lg text-[#1B211A] mb-1">Pemberitahuan</h4>
@@ -1933,52 +1858,6 @@
                                 </div>
                             @endif
                             <div class="flex flex-col gap-4">
-                                <form action="{{ route('ctf.upload.project') }}" method="POST"
-                                    enctype="multipart/form-data">
-                                    @csrf
-                                    <div class="flex flex-col font-jersey justify-center">
-                                        <div class="mb-2 flex items-center justify-between gap-2">
-                                            <label class="text-lg text-red-500">Proyek [Karya]
-                                                *</label>
-                                        </div>
-
-                                        <div class="flex w-full">
-                                            <input type="file" name="file" accept=".pdf" required
-                                                class="flex-1 border border-[#9195A4]
-                                                    rounded-l-2xl border-r-0
-                                                    p-3 min-w-0">
-                                            @if ($registeredCtf->link_proj)
-                                                <a href="{{ url('/files/' . basename($registeredCtf->link_proj)) }}"
-                                                    target="_blank"
-                                                    class="flex items-center justify-center
-                                                        px-5 text-lg text-white bg-blue-600
-                                                        border border-[#9195A4]
-                                                        border-l-0 rounded-none
-                                                        -ml-px hover:opacity-90">
-                                                    Preview
-                                                </a>
-                                                <button type="submit" @if (!$isCtfOpen) disabled @endif
-                                                    class="px-5 text-lg text-white bg-amber-400
-                                                        border border-[#9195A4]
-                                                        border-l-0 rounded-r-2xl
-                                                        -ml-px hover:opacity-90
-                                                        disabled:opacity-50 disabled:cursor-not-allowed">
-                                                    Ubah
-                                                </button>
-                                            @else
-                                                <button type="submit" @if (!$isCtfOpen) disabled @endif
-                                                    class="px-5 text-lg text-white bg-green-600
-                                                        border border-[#9195A4]
-                                                        border-l-0 rounded-r-2xl
-                                                        -ml-px hover:opacity-90
-                                                        disabled:opacity-50 disabled:cursor-not-allowed">
-                                                    Simpan
-                                                </button>
-                                            @endif
-                                        </div>
-                                    </div>
-                                </form>
-
                                 <form action="{{ route('ctf.upload.student_card') }}" method="POST"
                                     enctype="multipart/form-data">
                                     @csrf

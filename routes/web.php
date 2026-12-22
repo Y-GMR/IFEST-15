@@ -84,7 +84,6 @@ Route::middleware(['auth', 'admin'])->group(function () {
     Route::post('/admin/upload/ctf/payment/{team_id}', [AdminController::class, 'uploadPaymentCtf'])->name('admin.ctf.upload.payment');
     Route::post('/admin/upload/ctf/approval-letter/{team_id}', [AdminController::class, 'uploadApprovalLetterCtf'])->name('admin.ctf.upload.approval_letter');
     Route::post('/admin/upload/ctf/follow-story-twibbon/{team_id}', [AdminController::class, 'uploadFollowStoryTwibbonCtf'])->name('admin.ctf.upload.follow_story_twibbon');
-    Route::post('/admin/upload/ctf/project/{team_id}', [AdminController::class, 'uploadProjectCtf'])->name('admin.ctf.upload.project');
     Route::get('/admin/ctf/export', [AdminController::class, 'exportCtfExcel'])->name('admin.ctf.export');
 
     Route::post('/admin/announcement', [AnnouncementController::class, 'create'])->name('admin.announcement.create');
@@ -134,7 +133,6 @@ Route::middleware('auth')->group(function () {
     Route::post('/upload/ctf/payment', [TeamController::class, 'uploadPaymentCtf'])->name('ctf.upload.payment');
     Route::post('/upload/ctf/approval-letter', [TeamController::class, 'uploadApprovalLetterCtf'])->name('ctf.upload.approval_letter');
     Route::post('/upload/ctf/follow-story-twibbon', [TeamController::class, 'uploadFollowStoryTwibbonCtf'])->name('ctf.upload.follow_story_twibbon');
-    Route::post('/upload/ctf/project', [TeamController::class, 'uploadProjectCtf'])->name('ctf.upload.project');
 });
 
 

@@ -38,10 +38,11 @@ class PreviewSeeder extends Seeder
         Sandbox::firstOrCreate(
             ['user_id' => $participant->id],
             [
-                'institution' => 'Universitas Atma Jaya Yogyakarta',
+                'institution' => 'SMA Contoh Yogyakarta',
+                'grade' => 11,
                 'phone' => '081234567890',
                 'gender' => 'pria',
-                'birth_date' => '2005-03-14',
+                'birth_date' => '2009-03-14',
                 'status' => 'verified',
                 'presence' => 'present',
             ]
@@ -82,6 +83,10 @@ class PreviewSeeder extends Seeder
                 'phone' => '081234567890',
                 'gender' => 'pria',
                 'birth_date' => '2008-02-10',
+            ]);
+            $ctfTeam->members()->createMany([
+                ['name' => 'Anggota Demo 1', 'phone' => '081234567891', 'gender' => 'pria', 'birth_date' => '2009-03-10'],
+                ['name' => 'Anggota Demo 2', 'phone' => '081234567892', 'gender' => 'perempuan', 'birth_date' => '2009-04-10'],
             ]);
         }
 

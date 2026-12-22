@@ -93,18 +93,7 @@ class TeamController extends Controller
             return back()->withErrors(['error' => 'Tim tidak valid.']);
         }
 
-        if ($team->members()->count() >= $this->maxMembersFor($competition)) {
-            return back()->withErrors(['error' => 'Jumlah anggota tim sudah penuh']);
-        }
-
-        $team->members()->create([
-            'name' => $data['name'],
-            'phone' => $data['phone'],
-            'gender' => $data['gender'],
-            'birth_date' => $data['birth_date'],
-        ]);
-
-        return back()->with('success', 'Anggota berhasil ditambahkan!');
+        return $this->appendTeamMember($team, $data);
     }
 
     public function addMemberWdc(Request $request)
@@ -136,6 +125,10 @@ class TeamController extends Controller
 
         if ($this->isTeamLeader($member)) {
             return back()->withErrors(['error' => 'Ketua tim tidak dapat dihapus.']);
+        }
+
+        if ($member->team->competition === 'ctf' && $member->team->status === 'verified') {
+            return back()->withErrors(['error' => 'Hubungi admin untuk membuka revisi tim CTF terlebih dahulu.']);
         }
 
         $member->delete();
@@ -274,11 +267,6 @@ class TeamController extends Controller
     public function uploadFollowStoryTwibbonCtf(Request $request)
     {
         return $this->upload($request, 'ctf', 'follow_story_twibbon', 'Bukti Follow, Upload Story, dan Twibbon');
-    }
-
-    public function uploadProjectCtf(Request $request)
-    {
-        return $this->upload($request, 'ctf', 'link_proj', 'Proyek');
     }
 
     private function guardRegistrationOpen(string $competition)
