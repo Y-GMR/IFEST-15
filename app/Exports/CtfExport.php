@@ -19,12 +19,12 @@ class CtfExport extends BaseTeamExport
 
     protected function lastColumn(): string
     {
-        return 'R';
+        return 'Q';
     }
 
     protected function linkColumns(): array
     {
-        return ['K', 'L', 'M', 'N', 'R'];
+        return ['K', 'L', 'M', 'N'];
     }
 
     protected function textPhoneColumns(): array
@@ -34,7 +34,7 @@ class CtfExport extends BaseTeamExport
 
     protected function wrapColumns(): array
     {
-        return ['R'];
+        return [];
     }
 
     protected function buildPrimaryRow(int $no, Team $team, ?array $firstMember): array
@@ -59,7 +59,6 @@ class CtfExport extends BaseTeamExport
             ucfirst($team->status),
             $team->created_at->format('d-m-Y H:i'),
             $team->updated_at->format('d-m-Y H:i'),
-            $this->safeFileHyperlink($team->link_proj),
         ];
     }
 
@@ -83,7 +82,6 @@ class CtfExport extends BaseTeamExport
             'Status',
             'Registered At',
             'Updated At',
-            'Proyek',
         ];
     }
 }

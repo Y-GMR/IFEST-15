@@ -755,13 +755,7 @@
                                         @endif
                                     </span>
 
-                                    @if (!empty($team->link_proj))
-                                        |
-                                        <a href="{{ url('/files/' . basename($team->link_proj)) }}" target="_blank"
-                                            class="hover:underline text-sm text-blue-500">
-                                            Link Proyek
-                                        </a>
-                                    @endif
+                                    Anggota: {{ $team->members->count() }}/3
                                 </td>
                             </tr>
                             @php

@@ -179,8 +179,9 @@
                     <tr class="font-jersey text-lg">
                         <th class="p-3 font-medium text-left">#</th>
                         <th class="p-3 font-medium text-left">Nama</th>
-                        <th class="p-3 font-medium text-left">Institusi</th>
-                        <th class="p-3 font-medium text-left">KTM</th>
+                        <th class="p-3 font-medium text-left">Asal Sekolah</th>
+                        <th class="p-3 font-medium text-left">Kelas</th>
+                        <th class="p-3 font-medium text-left">Kartu Pelajar</th>
                         <th class="p-3 font-medium text-left">Payment</th>
                         <th class="p-3 font-medium text-left">Twibbon</th>
                         <th class="p-3 font-medium text-left">Follow & Story</th>
@@ -205,7 +206,7 @@
                                     'font-jersey inline-block px-3 py-1 rounded-lg border border-l-4 transition';
                             @endphp
 
-                            {{-- KTM --}}
+                            <td class="p-3">{{ $sandbox->grade ?? '-' }}</td>
                             <td class="p-3">
                                 @if ($sandbox->ktm)
                                     <a href="{{ url('/files/' . basename($sandbox->ktm)) }}" target="_blank"
@@ -407,7 +408,7 @@
                         </form>
                     @empty
                         <tr>
-                            <td colspan="9" class="p-3 text-lg text-center text-gray-500 font-jersey">
+                            <td colspan="10" class="p-3 text-lg text-center text-gray-500 font-jersey">
                                 Belum ada yang mendaftar
                             </td>
                         </tr>

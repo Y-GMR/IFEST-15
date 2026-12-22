@@ -5,6 +5,7 @@
 @endsection
 
 @section('content')
+    {{-- TODO-JADWAL: atur placeholder di config/ifest.php. --}}
     @php
         use Carbon\Carbon;
 
@@ -37,7 +38,7 @@
                     <div class="flex gap-4 md:gap-8 mt-5 lg:mt-10 justify-center">
                         <div class="flex flex-col items-center">
                             <div id="cd-hours" class="text-6xl lg:text-7xl text-white font-bold tracking-wider"
-                                style="text-shadow: 0 0 20px rgba(255,255,255,0.5)">00</div>
+                                style="text-shadow: 0 0 20px rgba(255,255,255,0.5)">{{ config('ifest.placeholder') ? 'XX' : '00' }}</div>
                             <div class="text-white text-xl md:text-2xl mt-1">JAM</div>
                         </div>
 
@@ -45,7 +46,7 @@
 
                         <div class="flex flex-col items-center">
                             <div id="cd-minutes" class="text-6xl lg:text-7xl text-white font-bold tracking-wider"
-                                style="text-shadow: 0 0 20px rgba(255,255,255,0.5)">00</div>
+                                style="text-shadow: 0 0 20px rgba(255,255,255,0.5)">{{ config('ifest.placeholder') ? 'XX' : '00' }}</div>
                             <div class="text-white text-xl md:text-2xl mt-1">MENIT</div>
                         </div>
 
@@ -53,7 +54,7 @@
 
                         <div class="flex flex-col items-center">
                             <div id="cd-seconds" class="text-6xl lg:text-7xl text-white font-bold tracking-wider"
-                                style="text-shadow: 0 0 20px rgba(255,255,255,0.5)">00</div>
+                                style="text-shadow: 0 0 20px rgba(255,255,255,0.5)">{{ config('ifest.placeholder') ? 'XX' : '00' }}</div>
                             <div class="text-white text-xl md:text-2xl mt-1">DETIK</div>
                         </div>
                     </div>
@@ -61,7 +62,7 @@
                     <div class="flex mt-3 gap-3 items-center justify-center">
                         <div class="flex mt-3 gap-3 items-center justify-center">
                             <img id="cd-icon" src="/assets/deadtime.svg" alt="" class="w-5 lg:w-6">
-                            <h3 id="cd-label" class="font-jersey text-xl lg:text-2xl text-[#DB282F]"></h3>
+                            <h3 id="cd-label" class="font-jersey text-xl lg:text-2xl text-[#DB282F]">{{ config('ifest.placeholder') ? 'Jadwal akan diumumkan' : '' }}</h3>
                         </div>
                     </div>
 
@@ -70,7 +71,7 @@
                             target="_blank" class="transition-transform duration-300 hover:scale-105 hover:drop-shadow-lg">
                             <img src="/assets/btn_download_rb.svg" class="w-64" alt="Button">
                         </a>
-                        <a href="/register" class="transition-transform duration-300 hover:scale-105 hover:drop-shadow-lg">
+                        <a href="{{ auth()->check() ? '/dashboard' : '/register' }}" class="transition-transform duration-300 hover:scale-105 hover:drop-shadow-lg">
                             <img src="/assets/btn_daftar_detail.svg" class="w-[9rem]" alt="Button">
                         </a>
                     </div>
@@ -88,14 +89,7 @@
                     </div>
 
                     <p class="text-xl text-center my-5 mx-10">
-                        <span class="text-[#06FCFE]">Capture The Flag </span> kompetisi yang berfokus pada
-                        perancangan tampilan serta pengalaman
-                        pengguna aplikasi digital berbasis mobile. Mengangkat tema <span class="text-[#06FCFE]">“Beyond
-                            Restriction Towards Greater
-                            Innovation”</span>, kompetisi ini mengajak siswa/i untuk menciptakan desain aplikasi yang
-                        inovatif,
-                        inklusif, dan fungsional guna membantu anak-anak tunawicara dan tunarungu dalam mendukung proses
-                        komunikasi serta pembelajaran sehari-hari.
+                        @include('partials.ctf-description')
                     </p>
                 </div>
 
@@ -107,16 +101,12 @@
                 </h2>
                 <div class="bg-[#000328] max-w-2xl border border-[#A1A4C5] font-jersey text-white rounded-2xl mt-8">
                     <p class="text-lg text-center py-8 px-5">
-                        <span class="text-[#06FCFE]">Capture The Flag </span> kompetisi yang berfokus pada
-                        perancangan tampilan serta pengalaman
-                        pengguna aplikasi digital berbasis mobile. Mengangkat tema <span class="text-[#06FCFE]">“Beyond
-                            Restriction Towards Greater
-                            Innovation”</span>, kompetisi ini mengajak siswa/i untuk menciptakan desain aplikasi yang
-                        inovatif,
-                        inklusif, dan fungsional guna membantu anak-anak tunawicara dan tunarungu dalam mendukung proses
-                        komunikasi serta pembelajaran sehari-hari.
+                        @include('partials.ctf-description')
                     </p>
                 </div>
+            </div>
+            <div class="text-center text-white font-jersey mt-5">
+                @include('partials.jcs')
             </div>
             <img src="/assets/arrow_d.svg" class="mx-auto flex mt-16 w-20" alt="Arrow">
         </div>
@@ -223,7 +213,7 @@
                                 <div
                                     class="w-8 h-8 rounded-full bg-[#EA7078] flex items-center justify-center text-[#030841] text-xl font-bold mx-auto mb-2">
                                     1</div>
-                                <h2 class="text-3xl text-[#EA7078] whitespace-nowrap">09 Feb - 13 Mar 26</h2>
+                                <h2 class="text-3xl text-[#EA7078] whitespace-nowrap">{{ config('ifest.placeholder') ?? config('events.ctf.timeline.0.end_date')->locale('id')->translatedFormat('d M y') }}</h2>
                                 <h3 class="text-xl text-[#1EC6C4] whitespace-nowrap">📌 Website <br> IFEST #15</h3>
                                 <div class="flex gap-2">
                                     <img src="/assets/coin.svg" alt="" class="w-6 mb-10 lg:w-auto">
@@ -232,15 +222,14 @@
                                     <img src="/assets/coin.svg" alt="" class="w-6 lg:w-auto">
                                     <img src="/assets/coin.svg" alt="" class="w-6 mb-10 lg:w-auto">
                                 </div>
-                                <h3 class="text-xl text-white whitespace-nowrap">Pendaftaran & <br> Pengumpulan
-                                    Karya</h3>
+                                <h3 class="text-xl text-white whitespace-nowrap">Pendaftaran Tim</h3>
                             </div>
 
                             <div class="flex flex-col items-center text-center font-jersey flex-shrink-0">
                                 <div
                                     class="w-8 h-8 rounded-full bg-[#E9C481] flex items-center justify-center text-[#030841] text-xl font-bold mx-auto mb-2">
                                     2</div>
-                                <h2 class="text-3xl text-[#E9C481] whitespace-nowrap">14 - 16 Mar 26</h2>
+                                <h2 class="text-3xl text-[#E9C481] whitespace-nowrap">{{ config('ifest.placeholder') ?? config('events.ctf.timeline.1.end_date')->locale('id')->translatedFormat('d M y') }}</h2>
                                 <h3 class="text-xl text-[#1EC6C4] whitespace-nowrap">📌 Dilaksanakan <br>Online</h3>
                                 <div class="flex gap-2">
                                     <img src="/assets/coin.svg" alt="" class="w-6 mb-10 lg:w-auto">
@@ -249,14 +238,14 @@
                                     <img src="/assets/coin.svg" alt="" class="w-6 lg:w-auto">
                                     <img src="/assets/coin.svg" alt="" class="w-6 mb-10 lg:w-auto">
                                 </div>
-                                <h3 class="text-xl text-white whitespace-nowrap">Seleksi & <br>Penilaian</h3>
+                                <h3 class="text-xl text-white whitespace-nowrap">Verifikasi Tim</h3>
                             </div>
 
                             <div class="flex flex-col items-center text-center font-jersey flex-shrink-0">
                                 <div
                                     class="w-8 h-8 rounded-full bg-[#CE7DD1] flex items-center justify-center text-[#030841] text-xl font-bold mx-auto mb-2">
                                     3</div>
-                                <h2 class="text-3xl text-[#CE7DD1] whitespace-nowrap">17 Mar 26</h2>
+                                <h2 class="text-3xl text-[#CE7DD1] whitespace-nowrap">{{ config('ifest.placeholder') ?? config('events.ctf.timeline.2.end_date')->locale('id')->translatedFormat('d M y') }}</h2>
                                 <h3 class="text-xl text-[#1EC6C4] whitespace-nowrap">📌 Instagram & Web <br>IFEST #15</h3>
                                 <div class="flex gap-2">
                                     <img src="/assets/coin.svg" alt="" class="w-6 mb-10 lg:w-auto">
@@ -265,14 +254,14 @@
                                     <img src="/assets/coin.svg" alt="" class="w-6 lg:w-auto">
                                     <img src="/assets/coin.svg" alt="" class="w-6 mb-10 lg:w-auto">
                                 </div>
-                                <h3 class="text-xl text-white whitespace-nowrap">Pengumuman <br>Finalis</h3>
+                                <h3 class="text-xl text-white whitespace-nowrap">Informasi Akses</h3>
                             </div>
 
                             <div class="flex flex-col items-center text-center font-jersey flex-shrink-0">
                                 <div
                                     class="w-8 h-8 rounded-full bg-[#EA7078] flex items-center justify-center text-[#030841] text-xl font-bold mx-auto mb-2">
                                     4</div>
-                                <h2 class="text-3xl text-[#EA7078] whitespace-nowrap">17 Mar 26</h2>
+                                <h2 class="text-3xl text-[#EA7078] whitespace-nowrap">{{ config('ifest.placeholder') ?? config('events.ctf.timeline.3.end_date')->locale('id')->translatedFormat('d M y') }}</h2>
                                 <h3 class="text-xl text-[#1EC6C4] whitespace-nowrap">📌 Online <br>Teams Meeting</h3>
                                 <div class="flex gap-2">
                                     <img src="/assets/coin.svg" alt="" class="w-6 mb-10 lg:w-auto">
@@ -288,10 +277,8 @@
                                 <div
                                     class="w-8 h-8 rounded-full bg-[#E9C481] flex items-center justify-center text-[#030841] text-xl font-bold mx-auto mb-2">
                                     5</div>
-                                <h2 class="text-3xl text-[#E9C481] whitespace-nowrap">27 Mar 26</h2>
-                                <h3 class="text-lg text-[#1EC6C4] whitespace-nowrap">📌 Lobby FBE Gedung
-                                    <br>
-                                    St. Bonaventura UAJY
+                                <h2 class="text-3xl text-[#E9C481] whitespace-nowrap">{{ config('ifest.placeholder') ?? config('events.ctf.timeline.4.end_date')->locale('id')->translatedFormat('d M y') }}</h2>
+                                <h3 class="text-lg text-[#1EC6C4] whitespace-nowrap">Platform JCS
                                 </h3>
                                 <div class="flex gap-2">
                                     <img src="/assets/coin.svg" alt="" class="w-6 mb-10 lg:w-auto">
@@ -300,7 +287,7 @@
                                     <img src="/assets/coin.svg" alt="" class="w-6 lg:w-auto">
                                     <img src="/assets/coin.svg" alt="" class="w-6 mb-10 lg:w-auto">
                                 </div>
-                                <h3 class="text-xl text-white whitespace-nowrap">Pameran <br>Produk</h3>
+                                <h3 class="text-xl text-white whitespace-nowrap">Kompetisi CTF</h3>
                             </div>
                         </div>
 
@@ -317,10 +304,9 @@
                                         <div
                                             class="w-8 h-8 rounded-full bg-[#EA7078] flex items-center justify-center text-[#030841] text-xl font-bold mx-auto mb-2">
                                             1</div>
-                                        <h2 class="text-2xl lg:text-3xl text-[#EA7078]">09 Feb - 13 Mar 26</h2>
+                                        <h2 class="text-2xl lg:text-3xl text-[#EA7078]">{{ config('ifest.placeholder') ?? config('events.ctf.timeline.0.end_date')->locale('id')->translatedFormat('d M y') }}</h2>
                                         <h3 class="text-sm lg:text-xl text-[#1EC6C4]">📌 Web IFEST #15</h3>
-                                        <h3 class="text-sm lg:text-2xl text-white mt-8 lg:mt-16">Pendaftaran & <br>
-                                            Pengumpulan Karya</h3>
+                                        <h3 class="text-sm lg:text-2xl text-white mt-8 lg:mt-16">Pendaftaran Tim</h3>
                                     </div>
                                     <img src="/assets/diamond.svg" alt="" class="w-8 lg:w-auto">
                                 </div>
@@ -333,9 +319,9 @@
                                         <div
                                             class="w-8 h-8 rounded-full bg-[#E9C481] flex items-center justify-center text-[#030841] text-xl font-bold mx-auto mb-2">
                                             2</div>
-                                        <h2 class="text-3xl lg:text-4xl text-[#E9C481]">14 - 16 Mar 26</h2>
+                                        <h2 class="text-3xl lg:text-4xl text-[#E9C481]">{{ config('ifest.placeholder') ?? config('events.ctf.timeline.1.end_date')->locale('id')->translatedFormat('d M y') }}</h2>
                                         <h3 class="text-sm lg:text-xl text-[#1EC6C4]">📌 Dilaksanakan Online</h3>
-                                        <h3 class="text-sm lg:text-2xl text-white mt-8 lg:mt-16">Seleksi &<br>Penilaian
+                                        <h3 class="text-sm lg:text-2xl text-white mt-8 lg:mt-16">Verifikasi Tim
                                         </h3>
                                     </div>
                                     <img src="/assets/diamond.svg" alt="" class="w-8 lg:w-auto">
@@ -349,10 +335,10 @@
                                         <div
                                             class="w-8 h-8 rounded-full bg-[#CE7DD1] flex items-center justify-center text-[#030841] text-xl font-bold mx-auto mb-2">
                                             3</div>
-                                        <h2 class="text-3xl lg:text-4xl text-[#CE7DD1]">17 Mar 26</h2>
+                                        <h2 class="text-3xl lg:text-4xl text-[#CE7DD1]">{{ config('ifest.placeholder') ?? config('events.ctf.timeline.2.end_date')->locale('id')->translatedFormat('d M y') }}</h2>
                                         <h3 class="text-sm lg:text-xl text-[#1EC6C4]">📌 Instagram & Web IFEST #15
                                         </h3>
-                                        <h3 class="text-sm lg:text-2xl text-white mt-8 lg:mt-16">Pengumuman <br>Finalis
+                                        <h3 class="text-sm lg:text-2xl text-white mt-8 lg:mt-16">Informasi Akses
                                         </h3>
                                     </div>
                                     <img src="/assets/diamond.svg" alt="" class="w-8 lg:w-auto">
@@ -373,7 +359,7 @@
                                         <div
                                             class="w-8 h-8 rounded-full bg-[#CE7DD1] flex items-center justify-center text-[#030841] text-xl font-bold mx-auto mb-2">
                                             4</div>
-                                        <h2 class="text-3xl lg:text-4xl text-[#CE7DD1]">17 Mar 26</h2>
+                                        <h2 class="text-3xl lg:text-4xl text-[#CE7DD1]">{{ config('ifest.placeholder') ?? config('events.ctf.timeline.3.end_date')->locale('id')->translatedFormat('d M y') }}</h2>
                                         <h3 class="text-sm lg:text-xl text-[#1EC6C4]">📌 Online <br>Teams Meeting
                                         </h3>
                                         <h3 class="text-sm lg:text-2xl text-white mt-8 lg:mt-16">Technical <br> Meeting
@@ -390,10 +376,9 @@
                                         <div
                                             class="w-8 h-8 rounded-full bg-[#EA7078] flex items-center justify-center text-[#030841] text-xl font-bold mx-auto mb-2">
                                             5</div>
-                                        <h2 class="text-3xl lg:text-4xl text-[#EA7078]">27 Mar 26</h2>
-                                        <h3 class="text-sm lg:text-xl text-[#1EC6C4]">📌 Lobby FBE Gedung<br> St.
-                                            Bonaventura UAJY</h3>
-                                        <h3 class="text-sm lg:text-2xl text-white mt-8 lg:mt-16">Pameran <br>Produk
+                                        <h2 class="text-3xl lg:text-4xl text-[#EA7078]">{{ config('ifest.placeholder') ?? config('events.ctf.timeline.4.end_date')->locale('id')->translatedFormat('d M y') }}</h2>
+                                        <h3 class="text-sm lg:text-xl text-[#1EC6C4]">Platform JCS</h3>
+                                        <h3 class="text-sm lg:text-2xl text-white mt-8 lg:mt-16">Kompetisi CTF
                                         </h3>
                                     </div>
                                     <img src="/assets/diamond.svg" alt="" class="w-8 lg:w-auto mt-8">
@@ -472,7 +457,7 @@
                         target="_blank" class="transition-transform duration-300 hover:scale-105 hover:drop-shadow-lg">
                         <img src="/assets/btn_download_rb.svg" class="w-64" alt="Button">
                     </a>
-                    <a href="/register" class="transition-transform duration-300 hover:scale-105 hover:drop-shadow-lg">
+                    <a href="{{ auth()->check() ? '/dashboard' : '/register' }}" class="transition-transform duration-300 hover:scale-105 hover:drop-shadow-lg">
                         <img src="/assets/btn_daftar_detail.svg" class="w-[9rem]" alt="Button">
                     </a>
                 </div>
@@ -508,28 +493,11 @@
 
             @php
                 $faqs = [
-                    [
-                        'q' => 'Apakah wadah yang digunakan untuk men-design bebas?',
-                        'a' => 'Iya, bebas apa aja kok.',
-                    ],
-                    [
-                        'q' => 'Apakah guru pendamping bakal ikut menemani kita saat pameran nanti kak?',
-                        'a' => 'Iya, guru pendamping juga diundang untuk menemani kalian!',
-                    ],
-                    [
-                        'q' => 'Satu tim isinya berapa?',
-                        'a' => 'Satu tim isinya minimal 1 orang dan maksimal 2 yaa.',
-                    ],
-                    [
-                        'q' => 'Referensi untuk desain apakah dibebaskan?',
-                        'a' => 'Diperbolehkan darimana saja asal sesuai dengan tema dan orisinil!',
-                    ],
-                    [
-                        'q' => 'Apa saja yang akan menjadi poin penilaian?',
-                        'a' =>
-                            'Layout yang unik, Kesesuaian dengan tema, dan fungsionalitas aplikasi sangat diperhatikan!',
-                    ],
-                ];
+                ['q' => 'Bagaimana cara mendaftar?', 'a' => 'Masuk ke akun IFEST, pilih CTF di dasbor, lalu daftarkan tim dan lengkapi berkas.'],
+                ['q' => 'Berapa orang dalam satu tim?', 'a' => 'Satu tim boleh berisi 1–3 orang, termasuk ketua. Kamu bisa ikut sendiri atau menambahkan hingga 2 anggota.'],
+                ['q' => 'Di mana kami mengerjakan soal?', 'a' => 'Buka platform JCS dari halaman ini atau dasbor peserta. Seluruh soal dan jawaban dikelola oleh JCS.'],
+                ['q' => 'Apakah perlu mengunggah karya?', 'a' => 'Tidak. IFEST hanya menerima berkas pendaftaran. Kirim jawaban langsung di platform JCS.'],
+            ];
             @endphp
 
             <div class="mt-10 mb-12 mx-5 gap-8 flex flex-col">
@@ -576,6 +544,7 @@
             }
         }
 
+        @unless (config('ifest.placeholder'))
         const start = new Date(@json($start->toIso8601String())).getTime();
         const end = new Date(@json($end->toIso8601String())).getTime();
 
@@ -647,6 +616,7 @@
 
         updateCountdown();
         setInterval(updateCountdown, 1000);
+        @endunless
     </script>
 
     <style>

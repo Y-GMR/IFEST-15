@@ -5,6 +5,7 @@
 @endsection
 
 @section('content')
+    {{-- TODO-JADWAL: atur placeholder di config/ifest.php. --}}
     @php
         use Carbon\Carbon;
 
@@ -37,7 +38,7 @@
                     <div class="flex gap-4 md:gap-8 mt-5 lg:mt-10 justify-center">
                         <div class="flex flex-col items-center">
                             <div id="cd-hours" class="text-6xl lg:text-7xl text-white font-bold tracking-wider"
-                                style="text-shadow: 0 0 20px rgba(255,255,255,0.5)">00</div>
+                                style="text-shadow: 0 0 20px rgba(255,255,255,0.5)">{{ config('ifest.placeholder') ? 'XX' : '00' }}</div>
                             <div class="text-white text-xl md:text-2xl mt-1">JAM</div>
                         </div>
 
@@ -45,7 +46,7 @@
 
                         <div class="flex flex-col items-center">
                             <div id="cd-minutes" class="text-6xl lg:text-7xl text-white font-bold tracking-wider"
-                                style="text-shadow: 0 0 20px rgba(255,255,255,0.5)">00</div>
+                                style="text-shadow: 0 0 20px rgba(255,255,255,0.5)">{{ config('ifest.placeholder') ? 'XX' : '00' }}</div>
                             <div class="text-white text-xl md:text-2xl mt-1">MENIT</div>
                         </div>
 
@@ -53,7 +54,7 @@
 
                         <div class="flex flex-col items-center">
                             <div id="cd-seconds" class="text-6xl lg:text-7xl text-white font-bold tracking-wider"
-                                style="text-shadow: 0 0 20px rgba(255,255,255,0.5)">00</div>
+                                style="text-shadow: 0 0 20px rgba(255,255,255,0.5)">{{ config('ifest.placeholder') ? 'XX' : '00' }}</div>
                             <div class="text-white text-xl md:text-2xl mt-1">DETIK</div>
                         </div>
                     </div>
@@ -61,7 +62,7 @@
                     <div class="flex mt-3 gap-3 items-center justify-center">
                         <div class="flex mt-3 gap-3 items-center justify-center">
                             <img id="cd-icon" src="/assets/deadtime.svg" alt="" class="w-5 lg:w-6">
-                            <h3 id="cd-label" class="font-jersey text-xl lg:text-2xl text-[#DB282F]"></h3>
+                            <h3 id="cd-label" class="font-jersey text-xl lg:text-2xl text-[#DB282F]">{{ config('ifest.placeholder') ? 'Jadwal akan diumumkan' : '' }}</h3>
                         </div>
                     </div>
 
@@ -219,7 +220,7 @@
                                 <div
                                     class="w-8 h-8 rounded-full bg-[#EA7078] flex items-center justify-center text-[#030841] text-xl font-bold mx-auto mb-2">
                                     1</div>
-                                <h2 class="text-3xl text-[#EA7078] whitespace-nowrap">22 Feb - 17 Mar 26</h2>
+                                <h2 class="text-3xl text-[#EA7078] whitespace-nowrap">{{ config('ifest.placeholder') ?? config('events.wdc.timeline.0.end_date')->locale('id')->translatedFormat('d M y') }}</h2>
                                 <h3 class="text-xl text-[#1EC6C4] whitespace-nowrap">📌 Website <br> IFEST #15</h3>
                                 <div class="flex gap-2">
                                     <img src="/assets/coin.svg" alt="" class="w-6 mb-10 lg:w-auto">
@@ -236,7 +237,7 @@
                                 <div
                                     class="w-8 h-8 rounded-full bg-[#E9C481] flex items-center justify-center text-[#030841] text-xl font-bold mx-auto mb-2">
                                     2</div>
-                                <h2 class="text-3xl text-[#E9C481] whitespace-nowrap">25 - 30 Mar 26</h2>
+                                <h2 class="text-3xl text-[#E9C481] whitespace-nowrap">{{ config('ifest.placeholder') ?? config('events.wdc.timeline.1.end_date')->locale('id')->translatedFormat('d M y') }}</h2>
                                 <h3 class="text-xl text-[#1EC6C4] whitespace-nowrap">📌 Dilaksanakan <br>Online</h3>
                                 <div class="flex gap-2">
                                     <img src="/assets/coin.svg" alt="" class="w-6 mb-10 lg:w-auto">
@@ -252,7 +253,7 @@
                                 <div
                                     class="w-8 h-8 rounded-full bg-[#CE7DD1] flex items-center justify-center text-[#030841] text-xl font-bold mx-auto mb-2">
                                     3</div>
-                                <h2 class="text-3xl text-[#CE7DD1] whitespace-nowrap">31 Mar 26</h2>
+                                <h2 class="text-3xl text-[#CE7DD1] whitespace-nowrap">{{ config('ifest.placeholder') ?? config('events.wdc.timeline.2.end_date')->locale('id')->translatedFormat('d M y') }}</h2>
                                 <h3 class="text-xl text-[#1EC6C4] whitespace-nowrap">📌 Instagram & Web <br>IFEST #15</h3>
                                 <div class="flex gap-2">
                                     <img src="/assets/coin.svg" alt="" class="w-6 mb-10 lg:w-auto">
@@ -268,7 +269,7 @@
                                 <div
                                     class="w-8 h-8 rounded-full bg-[#EA7078] flex items-center justify-center text-[#030841] text-xl font-bold mx-auto mb-2">
                                     4</div>
-                                <h2 class="text-3xl text-[#EA7078] whitespace-nowrap">02 Apr 26</h2>
+                                <h2 class="text-3xl text-[#EA7078] whitespace-nowrap">{{ config('ifest.placeholder') ?? config('events.wdc.timeline.3.end_date')->locale('id')->translatedFormat('d M y') }}</h2>
                                 <h3 class="text-xl text-[#1EC6C4] whitespace-nowrap">📌 Online <br>Zoom Meeting</h3>
                                 <div class="flex gap-2">
                                     <img src="/assets/coin.svg" alt="" class="w-6 mb-10 lg:w-auto">
@@ -284,7 +285,7 @@
                                 <div
                                     class="w-8 h-8 rounded-full bg-[#E9C481] flex items-center justify-center text-[#030841] text-xl font-bold mx-auto mb-2">
                                     5</div>
-                                <h2 class="text-3xl text-[#E9C481] whitespace-nowrap">11 Apr 26</h2>
+                                <h2 class="text-3xl text-[#E9C481] whitespace-nowrap">{{ config('ifest.placeholder') ?? config('events.wdc.timeline.4.end_date')->locale('id')->translatedFormat('d M y') }}</h2>
                                 <h3 class="text-lg text-[#1EC6C4] whitespace-nowrap">📌 Ruang Seminar Gedung<br>
                                     St. Bonaventura Lt. 2 UAJY</h3>
                                 <div class="flex gap-2">
@@ -311,7 +312,7 @@
                                         <div
                                             class="w-8 h-8 rounded-full bg-[#EA7078] flex items-center justify-center text-[#030841] text-xl font-bold mx-auto mb-2">
                                             1</div>
-                                        <h2 class="text-3xl lg:text-3xl text-[#EA7078]">22 Feb - 17 Mar 26</h2>
+                                        <h2 class="text-3xl lg:text-3xl text-[#EA7078]">{{ config('ifest.placeholder') ?? config('events.wdc.timeline.0.end_date')->locale('id')->translatedFormat('d M y') }}</h2>
                                         <h3 class="text-sm lg:text-xl text-[#1EC6C4]">📌 Web IFEST #15</h3>
                                         <h3 class="text-sm lg:text-2xl text-white mt-8 lg:mt-16">Pendaftaran & <br>
                                             Pengumpulan Karya</h3>
@@ -327,7 +328,7 @@
                                         <div
                                             class="w-8 h-8 rounded-full bg-[#E9C481] flex items-center justify-center text-[#030841] text-xl font-bold mx-auto mb-2">
                                             2</div>
-                                        <h2 class="text-3xl lg:text-4xl text-[#E9C481]">25 - 30 Mar 26</h2>
+                                        <h2 class="text-3xl lg:text-4xl text-[#E9C481]">{{ config('ifest.placeholder') ?? config('events.wdc.timeline.1.end_date')->locale('id')->translatedFormat('d M y') }}</h2>
                                         <h3 class="text-sm lg:text-xl text-[#1EC6C4]">📌 Dilaksanakan Online</h3>
                                         <h3 class="text-sm lg:text-2xl text-white mt-8 lg:mt-16">Seleksi &<br>Penilaian
                                         </h3>
@@ -343,7 +344,7 @@
                                         <div
                                             class="w-8 h-8 rounded-full bg-[#CE7DD1] flex items-center justify-center text-[#030841] text-xl font-bold mx-auto mb-2">
                                             3</div>
-                                        <h2 class="text-3xl lg:text-4xl text-[#CE7DD1]">31 Mar 26</h2>
+                                        <h2 class="text-3xl lg:text-4xl text-[#CE7DD1]">{{ config('ifest.placeholder') ?? config('events.wdc.timeline.2.end_date')->locale('id')->translatedFormat('d M y') }}</h2>
                                         <h3 class="text-sm lg:text-xl text-[#1EC6C4]">📌 Instagram & Web IFEST #15
                                         </h3>
                                         <h3 class="text-sm lg:text-2xl text-white mt-8 lg:mt-16">Pengumuman <br>Finalis
@@ -367,7 +368,7 @@
                                         <div
                                             class="w-8 h-8 rounded-full bg-[#CE7DD1] flex items-center justify-center text-[#030841] text-xl font-bold mx-auto mb-2">
                                             4</div>
-                                        <h2 class="text-3xl lg:text-4xl text-[#CE7DD1]">02 Apr 26</h2>
+                                        <h2 class="text-3xl lg:text-4xl text-[#CE7DD1]">{{ config('ifest.placeholder') ?? config('events.wdc.timeline.3.end_date')->locale('id')->translatedFormat('d M y') }}</h2>
                                         <h3 class="text-sm lg:text-xl text-[#1EC6C4]">📌 Online <br>Zoom Meeting
                                         </h3>
                                         <h3 class="text-sm lg:text-2xl text-white mt-8 lg:mt-16">Technical <br> Meeting
@@ -384,7 +385,7 @@
                                         <div
                                             class="w-8 h-8 rounded-full bg-[#EA7078] flex items-center justify-center text-[#030841] text-xl font-bold mx-auto mb-2">
                                             5</div>
-                                        <h2 class="text-3xl lg:text-4xl text-[#EA7078]">11 Apr 26</h2>
+                                        <h2 class="text-3xl lg:text-4xl text-[#EA7078]">{{ config('ifest.placeholder') ?? config('events.wdc.timeline.4.end_date')->locale('id')->translatedFormat('d M y') }}</h2>
                                         <h3 class="text-sm lg:text-xl text-[#1EC6C4]">📌 Ruang Seminar Gedung<br> St.
                                             Bonaventura Lt. 2 UAJY</h3>
                                         <h3 class="text-sm lg:text-2xl text-white mt-8 lg:mt-16">Presentasi <br>Finalis
@@ -561,6 +562,7 @@
             }
         }
 
+        @unless (config('ifest.placeholder'))
         const start = new Date(@json($start->toIso8601String())).getTime();
         const end = new Date(@json($end->toIso8601String())).getTime();
 
@@ -632,6 +634,7 @@
 
         updateCountdown();
         setInterval(updateCountdown, 1000);
+        @endunless
     </script>
 
     <style>

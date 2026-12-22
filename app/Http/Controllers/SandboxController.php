@@ -11,13 +11,6 @@ class SandboxController extends Controller
 {
     use HandlesUploads;
 
-    private const PERSONAL_RULES = [
-        'institution' => 'required|string|max:255',
-        'phone' => 'required|string|max:20',
-        'gender' => 'required|in:pria,perempuan',
-        'birth_date' => 'required|date|before:today',
-    ];
-
     public function store(Request $request)
     {
         $now = now();
@@ -36,22 +29,16 @@ class SandboxController extends Controller
             return back()->withErrors(['error' => 'Anda sudah terdaftar pada sandbox.']);
         }
 
-        $data = $request->validate(self::PERSONAL_RULES);
+        $data = $request->validate(Sandbox::PERSONAL_RULES);
 
-        Sandbox::create([
-            'user_id' => Auth::id(),
-            'institution' => $data['institution'],
-            'phone' => $data['phone'],
-            'gender' => $data['gender'],
-            'birth_date' => $data['birth_date'],
-        ]);
+        Sandbox::create(['user_id' => Auth::id()] + $data);
 
         return back()->with('success', 'Pendaftaran sandbox berhasil!');
     }
 
     public function updatePersonal(Request $request)
     {
-        $data = $request->validate(self::PERSONAL_RULES);
+        $data = $request->validate(Sandbox::PERSONAL_RULES);
 
         if (now()->gt(config('events.sandbox.end'))) {
             return back()->withErrors(['error' => 'Pendaftaran sandbox sudah ditutup.']);
@@ -93,7 +80,7 @@ class SandboxController extends Controller
 
     public function uploadKtm(Request $request)
     {
-        return $this->upload($request, 'ktm', 'Kartu Tanda Mahasiswa');
+        return $this->upload($request, 'ktm', 'Kartu Pelajar');
     }
 
     public function uploadPayment(Request $request)
