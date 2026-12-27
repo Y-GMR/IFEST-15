@@ -53,10 +53,6 @@ Route::middleware(['auth', 'admin'])->group(function () {
 
     Route::get('/admin/sandbox/edit/{sandbox_id}', [AdminController::class, 'sandbox_edit_index'])->name('admin.sandbox.edit.index');
     Route::patch('/admin/sandbox/{sandbox_id}', [AdminController::class, 'updatePersonal'])->name('admin.sandbox.updatePersonal');
-    Route::post('/admin/upload/sandbox/ktm/{sandbox_id}', [AdminController::class, 'uploadKtm'])->name('admin.sandbox.upload.ktm');
-    Route::post('/admin/upload/sandbox/payment/{sandbox_id}', [AdminController::class, 'uploadPayment'])->name('admin.sandbox.upload.payment');
-    Route::post('/admin/upload/sandbox/twibbon/{sandbox_id}', [AdminController::class, 'uploadTwibbon'])->name('admin.sandbox.upload.twibbon');
-    Route::post('/admin/upload/sandbox/follow-story/{sandbox_id}', [AdminController::class, 'uploadFollowStory'])->name('admin.sandbox.upload.follow_story');
     Route::get('/admin/sandbox/export', [AdminController::class, 'exportSandboxExcel'])->name('admin.sandbox.export');
 
     Route::get('/admin/wdc', [AdminController::class, 'wdc'])->name('admin.wdc');
@@ -84,7 +80,6 @@ Route::middleware(['auth', 'admin'])->group(function () {
     Route::post('/admin/upload/ctf/payment/{team_id}', [AdminController::class, 'uploadPaymentCtf'])->name('admin.ctf.upload.payment');
     Route::post('/admin/upload/ctf/approval-letter/{team_id}', [AdminController::class, 'uploadApprovalLetterCtf'])->name('admin.ctf.upload.approval_letter');
     Route::post('/admin/upload/ctf/follow-story-twibbon/{team_id}', [AdminController::class, 'uploadFollowStoryTwibbonCtf'])->name('admin.ctf.upload.follow_story_twibbon');
-    Route::post('/admin/upload/ctf/project/{team_id}', [AdminController::class, 'uploadProjectCtf'])->name('admin.ctf.upload.project');
     Route::get('/admin/ctf/export', [AdminController::class, 'exportCtfExcel'])->name('admin.ctf.export');
 
     Route::post('/admin/announcement', [AnnouncementController::class, 'create'])->name('admin.announcement.create');
@@ -120,11 +115,6 @@ Route::middleware('auth')->group(function () {
     Route::post('/sandbox', [SandboxController::class, 'store'])->name('sandbox.store');
     Route::patch('/sandbox', [SandboxController::class, 'updatePersonal'])->name('sandbox.updatePersonal');
 
-    Route::post('/upload/sandbox/ktm', [SandboxController::class, 'uploadKtm'])->name('sandbox.upload.ktm');
-    Route::post('/upload/sandbox/payment', [SandboxController::class, 'uploadPayment'])->name('sandbox.upload.payment');
-    Route::post('/upload/sandbox/twibbon', [SandboxController::class, 'uploadTwibbon'])->name('sandbox.upload.twibbon');
-    Route::post('/upload/sandbox/follow-story', [SandboxController::class, 'uploadFollowStory'])->name('sandbox.upload.follow_story');
-
     Route::post('/upload/wdc/ktm', [TeamController::class, 'uploadKtmWdc'])->name('wdc.upload.ktm');
     Route::post('/upload/wdc/payment', [TeamController::class, 'uploadPaymentWdc'])->name('wdc.upload.payment');
     Route::post('/upload/wdc/approval-letter', [TeamController::class, 'uploadApprovalLetterWdc'])->name('wdc.upload.approval_letter');
@@ -134,7 +124,6 @@ Route::middleware('auth')->group(function () {
     Route::post('/upload/ctf/payment', [TeamController::class, 'uploadPaymentCtf'])->name('ctf.upload.payment');
     Route::post('/upload/ctf/approval-letter', [TeamController::class, 'uploadApprovalLetterCtf'])->name('ctf.upload.approval_letter');
     Route::post('/upload/ctf/follow-story-twibbon', [TeamController::class, 'uploadFollowStoryTwibbonCtf'])->name('ctf.upload.follow_story_twibbon');
-    Route::post('/upload/ctf/project', [TeamController::class, 'uploadProjectCtf'])->name('ctf.upload.project');
 });
 
 

@@ -679,13 +679,13 @@
                                     </form>
                                 </div>
                             @endforeach
-                            @if ($team->members->count() < 2)
+                            @if ($team->members->count() < 3)
                                 <div x-data="{ openAddMember: false }">
                                     <button type="button" @click="openAddMember = true"
                                         class="w-full disabled:opacity-50 disabled:cursor-not-allowed
                text-white mt-2 font-jersey text-xl p-3
                rounded-2xl bg-blue-600 hover:opacity-90 transition">
-                                        Tambah anggota [{{ $team->members->count() }}/2]
+                                        Tambah anggota [{{ $team->members->count() }}/3]
                                     </button>
 
                                     <div x-show="openAddMember" x-cloak
@@ -906,51 +906,6 @@
                                     </h3>
                                 </div>
                                 <div class="flex flex-col gap-4">
-                                    <form action="{{ route('admin.ctf.upload.project', $team->id) }}" method="POST"
-                                        enctype="multipart/form-data">
-                                        @csrf
-                                        <div class="flex flex-col font-jersey justify-center">
-                                            <div class="mb-2 flex items-center justify-between gap-2">
-                                                <label class="text-lg text-red-500">Proyek [Karya]
-                                                    *</label>
-                                            </div>
-
-                                            <div class="flex w-full">
-                                                <input type="file" name="file" accept=".pdf" required
-                                                    class="flex-1 border border-[#9195A4]
-                                                    rounded-l-2xl border-r-0
-                                                    p-3 min-w-0">
-                                                @if ($team->link_proj)
-                                                    <a href="{{ url('/files/' . basename($team->link_proj)) }}"
-                                                        target="_blank"
-                                                        class="flex items-center justify-center
-                                                        px-5 text-lg text-white bg-blue-600
-                                                        border border-[#9195A4]
-                                                        border-l-0 rounded-none
-                                                        -ml-px hover:opacity-90">
-                                                        Preview
-                                                    </a>
-                                                    <button type="submit"
-                                                        class="px-5 text-lg text-white bg-amber-400
-                                                        border border-[#9195A4]
-                                                        border-l-0 rounded-r-2xl
-                                                        -ml-px hover:opacity-90
-                                                        disabled:opacity-50 disabled:cursor-not-allowed">
-                                                        Ubah
-                                                    </button>
-                                                @else
-                                                    <button type="submit"
-                                                        class="px-5 text-lg text-white bg-green-600
-                                                        border border-[#9195A4]
-                                                        border-l-0 rounded-r-2xl
-                                                        -ml-px hover:opacity-90
-                                                        disabled:opacity-50 disabled:cursor-not-allowed">
-                                                        Simpan
-                                                    </button>
-                                                @endif
-                                            </div>
-                                        </div>
-                                    </form>
                                     <form action="{{ route('admin.ctf.upload.student_card', $team->id) }}" method="POST"
                                         enctype="multipart/form-data">
                                         @csrf

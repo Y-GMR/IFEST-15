@@ -111,13 +111,6 @@ class AdminController extends Controller
             return back()->with('error', 'Sandbox tidak ditemukan');
         }
 
-        $this->deleteStoredFiles([
-            $sandbox->ktm,
-            $sandbox->payment,
-            $sandbox->twibbon,
-            $sandbox->follow_story,
-        ]);
-
         $sandbox->delete();
 
         return back()->with('success', 'Sandbox berhasil dihapus');
@@ -130,53 +123,9 @@ class AdminController extends Controller
         return view('pages.admin.sandbox-edit', compact('sandbox'));
     }
 
-    protected function upload(Request $request, string $category, string $msg, int $sandbox_id)
-    {
-        $sandbox = Sandbox::findOrFail($sandbox_id);
-
-        $path = $this->storeValidatedFile(
-            $request,
-            "docs/sandbox/{$category}",
-            disk: 'local',
-            maxKb: 2048,
-            mimes: 'pdf',
-            oldPath: $sandbox->$category
-        );
-
-        $sandbox->$category = $path;
-        $sandbox->save();
-
-        return back()->with('success', "$msg berhasil diupload.");
-    }
-
-    public function uploadKtm(Request $request, int $sandbox_id)
-    {
-        return $this->upload($request, 'ktm', 'Kartu Tanda Mahasiswa', $sandbox_id);
-    }
-
-    public function uploadPayment(Request $request, int $sandbox_id)
-    {
-        return $this->upload($request, 'payment', 'Bukti Pembayaran', $sandbox_id);
-    }
-
-    public function uploadTwibbon(Request $request, int $sandbox_id)
-    {
-        return $this->upload($request, 'twibbon', 'Bukti Upload Twibbon', $sandbox_id);
-    }
-
-    public function uploadFollowStory(Request $request, int $sandbox_id)
-    {
-        return $this->upload($request, 'follow_story', 'Bukti Follow dan Upload Story', $sandbox_id);
-    }
-
     public function updatePersonal(Request $request, int $sandbox_id)
     {
-        $data = $request->validate([
-            'institution' => 'required|string|max:255',
-            'phone' => 'required|string|max:20',
-            'gender' => 'required|in:pria,perempuan',
-            'birth_date' => 'required|date|before:today',
-        ]);
+        $data = $request->validate(Sandbox::PERSONAL_RULES);
 
         $registeredSandbox = Sandbox::find($sandbox_id);
 
@@ -237,6 +186,11 @@ class AdminController extends Controller
 
         if (!$team) {
             return back()->with('error', 'Tim tidak ditemukan');
+        }
+
+        if ($team->competition === 'ctf' && $data['status'] === 'verified'
+            && $team->members()->count() > Team::CTF_SIZE) {
+            return back()->withErrors(['error' => 'Tim CTF maksimal 3 orang termasuk ketua.']);
         }
 
         $team->status = $data['status'];
@@ -344,11 +298,6 @@ class AdminController extends Controller
         return $this->team_upload($request, 'ctf', 'follow_story_twibbon', 'Bukti Follow, Upload Story, dan Twibbon', $team_id);
     }
 
-    public function uploadProjectCtf(Request $request, int $team_id)
-    {
-        return $this->team_upload($request, 'ctf', 'link_proj', 'Proyek', $team_id);
-    }
-
     public function updateTeam(Request $request, int $team_id)
     {
         $team = Team::findOrFail($team_id);
@@ -398,6 +347,10 @@ class AdminController extends Controller
             return back()->withErrors(['error' => 'Ketua tim tidak dapat dihapus.']);
         }
 
+        if ($member->team->competition === 'ctf' && $member->team->status === 'verified') {
+            return back()->withErrors(['error' => 'Hubungi admin untuk membuka revisi tim CTF terlebih dahulu.']);
+        }
+
         $member->delete();
 
         return back()->with('success', 'Anggota berhasil dihapus!');
@@ -416,18 +369,7 @@ class AdminController extends Controller
             return back()->withErrors(['error' => 'Tim tidak valid.']);
         }
 
-        if ($team->members()->count() >= $this->maxMembersFor($team->competition)) {
-            return back()->withErrors(['error' => 'Jumlah anggota tim sudah penuh']);
-        }
-
-        $team->members()->create([
-            'name' => $data['name'],
-            'phone' => $data['phone'],
-            'gender' => $data['gender'],
-            'birth_date' => $data['birth_date'],
-        ]);
-
-        return back()->with('success', 'Anggota berhasil ditambahkan!');
+        return $this->appendTeamMember($team, $data);
     }
 
     public function exportSandboxExcel()

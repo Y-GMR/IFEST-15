@@ -5,6 +5,7 @@
 @endsection
 
 @section('content')
+    {{-- TODO-JADWAL: atur placeholder di config/ifest.php. --}}
     @php
         use Carbon\Carbon;
 
@@ -45,7 +46,7 @@
                     <div class="flex gap-4 md:gap-8 mt-5 lg:mt-10 justify-center">
                         <div class="flex flex-col items-center">
                             <div id="cd-hours" class="text-6xl lg:text-7xl text-white font-bold tracking-wider"
-                                style="text-shadow: 0 0 20px rgba(255,255,255,0.5)">00</div>
+                                style="text-shadow: 0 0 20px rgba(255,255,255,0.5)">{{ config('ifest.placeholder') ? 'XX' : '00' }}</div>
                             <div class="text-white text-xl md:text-2xl mt-1">JAM</div>
                         </div>
 
@@ -53,7 +54,7 @@
 
                         <div class="flex flex-col items-center">
                             <div id="cd-minutes" class="text-6xl lg:text-7xl text-white font-bold tracking-wider"
-                                style="text-shadow: 0 0 20px rgba(255,255,255,0.5)">00</div>
+                                style="text-shadow: 0 0 20px rgba(255,255,255,0.5)">{{ config('ifest.placeholder') ? 'XX' : '00' }}</div>
                             <div class="text-white text-xl md:text-2xl mt-1">MENIT</div>
                         </div>
 
@@ -61,7 +62,7 @@
 
                         <div class="flex flex-col items-center">
                             <div id="cd-seconds" class="text-6xl lg:text-7xl text-white font-bold tracking-wider"
-                                style="text-shadow: 0 0 20px rgba(255,255,255,0.5)">00</div>
+                                style="text-shadow: 0 0 20px rgba(255,255,255,0.5)">{{ config('ifest.placeholder') ? 'XX' : '00' }}</div>
                             <div class="text-white text-xl md:text-2xl mt-1">DETIK</div>
                         </div>
                     </div>
@@ -69,12 +70,12 @@
                     <div class="flex mt-3 gap-3 items-center justify-center">
                         <div class="flex mt-3 gap-3 items-center justify-center">
                             <img id="cd-icon" src="/assets/deadtime.svg" alt="" class="w-5 lg:w-6">
-                            <h3 id="cd-label" class="font-jersey text-xl lg:text-2xl text-[#DB282F]"></h3>
+                            <h3 id="cd-label" class="font-jersey text-xl lg:text-2xl text-[#DB282F]">{{ config('ifest.placeholder') ? 'Jadwal akan diumumkan' : '' }}</h3>
                         </div>
                     </div>
 
                     <div class="flex flex-col items-center md:flex-row gap-4 lg:gap-6 mt-5 lg:mt-10">
-                        <a href="/register" class="transition-transform duration-300 hover:scale-105 hover:drop-shadow-lg">
+                        <a href="{{ auth()->check() ? '/dashboard' : '/register' }}" class="transition-transform duration-300 hover:scale-105 hover:drop-shadow-lg">
                             <img src="/assets/btn_daftar_detail.svg" class="w-[9rem]" alt="Button">
                         </a>
                     </div>
@@ -92,7 +93,7 @@
                     </div>
 
                     <p class="text-xl text-center my-5 mx-10">
-                        <span class="text-[#FF8800]">Sandbox Lokal 2026 </span> adalah kegiatan yang berfokus pada
+                        <span class="text-[#FF8800]">Sandbox Lokal 2026 </span> adalah kegiatan untuk siswa SMA kelas 10–12 yang berfokus pada
                         pengembangan perangkat lunak dengan
                         bantuan AI. Sandbox ini berkolaborasi dengan Devcode yang mengangkat
                         tema
@@ -108,7 +109,7 @@
                 </h2>
                 <div class="bg-[#000328] max-w-2xl border border-[#FF8800] font-jersey text-white rounded-2xl mt-8">
                     <p class="text-lg text-center py-8 px-5">
-                        <span class="text-[#FF8800]">Sandbox Lokal 2026 </span> adalah kegiatan yang berfokus pada
+                        <span class="text-[#FF8800]">Sandbox Lokal 2026 </span> adalah kegiatan untuk siswa SMA kelas 10–12 yang berfokus pada
                         pengembangan perangkat lunak dengan
                         bantuan AI. Sandbox ini berkolaborasi dengan Devcode yang mengangkat
                         tema
@@ -223,7 +224,7 @@
                                 <div
                                     class="w-8 h-8 rounded-full bg-[#EA7078] flex items-center justify-center text-[#030841] text-xl font-bold mx-auto mb-2">
                                     1</div>
-                                <h2 class="text-4xl text-[#EA7078] whitespace-nowrap">01 - 30 Apr 26</h2>
+                                <h2 class="text-4xl text-[#EA7078] whitespace-nowrap">{{ config('ifest.placeholder') ?? config('events.sandbox.timeline.0.end_date')->locale('id')->translatedFormat('d M y') }}</h2>
                                 <h3 class="text-xl text-[#1EC6C4] whitespace-nowrap">📌 Web IFEST #15</h3>
                                 <div class="flex gap-2">
                                     <img src="/assets/coin.svg" alt="" class="w-8 mb-10 lg:w-auto">
@@ -239,7 +240,7 @@
                                 <div
                                     class="w-8 h-8 rounded-full bg-[#E9C481] flex items-center justify-center text-[#030841] text-xl font-bold mx-auto mb-2">
                                     2</div>
-                                <h2 class="text-4xl text-[#E9C481] whitespace-nowrap">09 Mei 26</h2>
+                                <h2 class="text-4xl text-[#E9C481] whitespace-nowrap">{{ config('ifest.placeholder') ?? config('events.sandbox.timeline.1.end_date')->locale('id')->translatedFormat('d M y') }}</h2>
                                 <h3 class="text-xl text-[#1EC6C4] whitespace-nowrap">📌 Ruang Auditorium Gedung <br>
                                     St. Bonaventura Lt. 4 UAJY
                                 </h3>
@@ -267,7 +268,7 @@
                                         <div
                                             class="w-8 h-8 rounded-full bg-[#EA7078] flex items-center justify-center text-[#030841] text-xl font-bold mx-auto mb-2">
                                             1</div>
-                                        <h2 class="text-3xl lg:text-4xl text-[#EA7078]">01 - 30 Apr 26</h2>
+                                        <h2 class="text-3xl lg:text-4xl text-[#EA7078]">{{ config('ifest.placeholder') ?? config('events.sandbox.timeline.0.end_date')->locale('id')->translatedFormat('d M y') }}</h2>
                                         <h3 class="text-sm lg:text-xl text-[#1EC6C4]">📌 Website <br> IFEST #15</h3>
                                         <h3 class="text-sm lg:text-2xl text-white mt-8 lg:mt-16">Pendaftaran <br>Peserta
                                         </h3>
@@ -283,7 +284,7 @@
                                         <div
                                             class="w-8 h-8 rounded-full bg-[#E9C481] flex items-center justify-center text-[#030841] text-xl font-bold mx-auto mb-2">
                                             2</div>
-                                        <h2 class="text-3xl lg:text-4xl text-[#E9C481]">09 Mei 26</h2>
+                                        <h2 class="text-3xl lg:text-4xl text-[#E9C481]">{{ config('ifest.placeholder') ?? config('events.sandbox.timeline.1.end_date')->locale('id')->translatedFormat('d M y') }}</h2>
                                         <h3 class="text-sm lg:text-xl text-[#1EC6C4]">📌 Ruang Auditorium Gedung <br>
                                             St. Bonaventura Lt. 4 UAJY</h3>
                                         <h3 class="text-sm lg:text-2xl text-white mt-8 lg:mt-16">Pelaksanaan <br>Sandbox
@@ -329,7 +330,7 @@
                 <h2 class="text-5xl md:text-6xl lg:text-7xl [filter:drop-shadow(0_0_10px_#FF8800)]">Ayo segera daftar!
                 </h2>
                 <div class="flex flex-col justify-center items-center md:flex-row gap-4 lg:gap-6 mt-5 lg:mt-8">
-                    <a href="/register" class="transition-transform duration-300 hover:scale-105 hover:drop-shadow-lg">
+                    <a href="{{ auth()->check() ? '/dashboard' : '/register' }}" class="transition-transform duration-300 hover:scale-105 hover:drop-shadow-lg">
                         <img src="/assets/btn_daftar_detail.svg" class="w-[9rem]" alt="Button">
                     </a>
                 </div>
@@ -368,7 +369,7 @@
                 $faqs = [
                     [
                         'q' => 'Siapa saja yang boleh mendaftar?',
-                        'a' => 'Terbuka untuk seluruh mahasiswa di Yogyakarta ya.',
+                        'a' => 'Sandbox terbuka untuk siswa SMA kelas 10, 11, dan 12.',
                     ],
                     [
                         'q' => 'Apakah peserta akan mendapatkan sertifikat?',
@@ -425,6 +426,7 @@
             }
         }
 
+        @unless (config('ifest.placeholder'))
         const start = new Date(@json($start->toIso8601String())).getTime();
         const end = new Date(@json($end->toIso8601String())).getTime();
 
@@ -496,6 +498,7 @@
 
         updateCountdown();
         setInterval(updateCountdown, 1000);
+        @endunless
     </script>
 
     <style>

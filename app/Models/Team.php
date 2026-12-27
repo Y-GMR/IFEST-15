@@ -9,6 +9,8 @@ class Team extends Model
 {
     use HasFactory;
 
+    public const CTF_SIZE = 3;
+
     protected $attributes = [
         'status_note' => 'Terima kasih telah mendaftar. Silakan cek pengumuman secara berkala dan jangan lupa mengisi berkas pendaftaran.',
     ];

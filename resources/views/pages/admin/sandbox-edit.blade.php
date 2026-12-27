@@ -32,47 +32,7 @@
                                         class="absolute left-0 bottom-[-5px] rounded-lg h-[3px] w-1/2 bg-[#1B211A]"></span>
                                 </h3>
                                 <div class="flex flex-col gap-4">
-                                    <div class="flex flex-col font-jersey">
-                                        <label class="text-lg mb-2">Nama Lengkap</label>
-                                        <div class="p-3 rounded-2xl border border-[#9195A4] bg-gray-100">
-                                            {{ $sandbox->user->name }}
-                                        </div>
-                                    </div>
-                                    <div class="flex flex-col font-jersey">
-                                        <label class="text-lg mb-2">Institusi *</label>
-                                        <input type="text" name="institution" required
-                                            placeholder="Masukkan institusi pendidikan Anda"
-                                            value="{{ $sandbox->institution }}"
-                                            class="p-3 rounded-2xl border border-[#9195A4] bg-transparent focus:outline-none focus:ring-2 focus:ring-black">
-                                    </div>
-                                    <div class="flex flex-col font-jersey">
-                                        <label class="text-lg mb-2">Nomor Telepon *</label>
-                                        <input type="tel" name="phone" required
-                                            placeholder="Masukkan nomor telepon Anda" value="{{ $sandbox->phone }}"
-                                            class="p-3 rounded-2xl border border-[#9195A4] bg-transparent focus:outline-none focus:ring-2 focus:ring-black">
-                                    </div>
-                                    <div class="flex flex-col font-jersey">
-                                        <label class="text-lg mb-2">Gender *</label>
-                                        <div class="flex gap-6 items-center h-8">
-                                            <label class="flex items-center gap-2 cursor-pointer">
-                                                <input type="radio" name="gender" value="pria"
-                                                    class="accent-black w-5 h-5"
-                                                    {{ isset($sandbox) && $sandbox->gender === 'pria' ? 'checked' : '' }}>
-                                                <span>Pria</span>
-                                            </label>
-                                            <label class="flex items-center gap-2 cursor-pointer">
-                                                <input type="radio" name="gender" value="perempuan"
-                                                    class="accent-black w-5 h-5"
-                                                    {{ isset($sandbox) && $sandbox->gender === 'perempuan' ? 'checked' : '' }}>
-                                                <span>Perempuan</span>
-                                            </label>
-                                        </div>
-                                    </div>
-                                    <div class="flex flex-col font-jersey">
-                                        <label class="text-lg mb-2">Tanggal Lahir *</label>
-                                        <input type="date" name="birth_date" value="{{ $sandbox->birth_date }}" required
-                                            class="p-3 rounded-2xl border border-[#9195A4] bg-transparent focus:outline-none focus:ring-2 focus:ring-black">
-                                    </div>
+                                    @include('partials.sandbox-fields', ['entry' => $sandbox, 'participant' => $sandbox->user])
                                     <button id="submitSandbox" type="submit"
                                         class="disabled:opacity-50 disabled:cursor-not-allowed text-white mt-2 font-jersey text-xl p-3 flex items-center justify-center rounded-2xl bg-green-600 hover:opacity-90 transition ">
                                         <span class="btn-text">Simpan</span>
@@ -96,7 +56,7 @@
 
                             <div class="flex justify-between items-start">
                                 <h3 class="font-jersey text-2xl mb-6 relative inline-block">
-                                    Berkas Pendaftaran
+                                    Status Pendaftaran
                                     <span
                                         class="absolute left-0 bottom-[-5px] rounded-lg h-[3px] w-1/2 bg-[#1B211A]"></span>
                                 </h3>
@@ -151,184 +111,10 @@
 
                                 </button>
                             </div>
-                            <div class="flex flex-col gap-4">
-                                <form action="{{ route('admin.sandbox.upload.ktm', $sandbox->id) }}" method="POST"
-                                    enctype="multipart/form-data">
-                                    @csrf
-                                    <div class="flex flex-col font-jersey justify-center">
-                                        <div class="mb-2 flex items-center justify-between gap-2">
-                                            <label class="text-lg">Kartu Tanda Mahasiswa *</label>
-                                        </div>
-
-                                        <div class="flex w-full">
-                                            <input type="file" name="file" accept=".pdf" required
-                                                class="flex-1 border border-[#9195A4]
-                                                    rounded-l-2xl border-r-0
-                                                    p-3 min-w-0">
-                                            @if ($sandbox->ktm)
-                                                <a href="{{ url('/files/' . basename($sandbox->ktm)) }}" target="_blank"
-                                                    class="flex items-center justify-center
-                                                        px-5 text-lg text-white bg-blue-600
-                                                        border border-[#9195A4]
-                                                        border-l-0 rounded-none
-                                                        -ml-px hover:opacity-90">
-                                                    Preview
-                                                </a>
-                                                <button type="submit"
-                                                    class="px-5 text-lg text-white bg-amber-400
-                                                        border border-[#9195A4]
-                                                        border-l-0 rounded-r-2xl
-                                                        -ml-px hover:opacity-90
-                                                        disabled:opacity-50 disabled:cursor-not-allowed">
-                                                    Ubah
-                                                </button>
-                                            @else
-                                                <button type="submit"
-                                                    class="px-5 text-lg text-white bg-green-600
-                                                        border border-[#9195A4]
-                                                        border-l-0 rounded-r-2xl
-                                                        -ml-px hover:opacity-90
-                                                        disabled:opacity-50 disabled:cursor-not-allowed">
-                                                    Simpan
-                                                </button>
-                                            @endif
-
-
-                                        </div>
-                                    </div>
-                                </form>
-                                <form action="{{ route('admin.sandbox.upload.payment', $sandbox->id) }}" method="POST"
-                                    enctype="multipart/form-data">
-                                    @csrf
-                                    <div class="flex flex-col font-jersey justify-center">
-                                        <div class="mb-2 flex items-center justify-between gap-2">
-                                            <label class="text-lg">Bukti Pembayaran *</label>
-                                        </div>
-
-                                        <div class="flex w-full">
-                                            <input type="file" name="file" accept=".pdf" required
-                                                class="flex-1 border border-[#9195A4]
-                                                    rounded-l-2xl border-r-0
-                                                    p-3 min-w-0">
-                                            @if ($sandbox->payment)
-                                                <a href="{{ url('/files/' . basename($sandbox->payment)) }}"
-                                                    target="_blank"
-                                                    class="flex items-center justify-center
-                                                        px-5 text-lg text-white bg-blue-600
-                                                        border border-[#9195A4]
-                                                        border-l-0 rounded-none
-                                                        -ml-px hover:opacity-90">
-                                                    Preview
-                                                </a>
-                                                <button type="submit"
-                                                    class="px-5 text-lg text-white bg-amber-400
-                                                        border border-[#9195A4]
-                                                        border-l-0 rounded-r-2xl
-                                                        -ml-px hover:opacity-90
-                                                        disabled:opacity-50 disabled:cursor-not-allowed">
-                                                    Ubah
-                                                </button>
-                                            @else
-                                                <button type="submit"
-                                                    class="px-5 text-lg text-white bg-green-600
-                                                        border border-[#9195A4]
-                                                        border-l-0 rounded-r-2xl
-                                                        -ml-px hover:opacity-90
-                                                        disabled:opacity-50 disabled:cursor-not-allowed">
-                                                    Simpan
-                                                </button>
-                                            @endif
-                                        </div>
-                                    </div>
-                                </form>
-                                <form action="{{ route('admin.sandbox.upload.twibbon', $sandbox->id) }}" method="POST"
-                                    enctype="multipart/form-data">
-                                    @csrf
-                                    <div class="flex flex-col font-jersey justify-center">
-                                        <div class="mb-2 flex items-center justify-between gap-2">
-                                            <label class="text-lg">Bukti Upload Twibbon *</label>
-                                        </div>
-
-                                        <div class="flex w-full">
-                                            <input type="file" name="file" accept=".pdf" required
-                                                class="flex-1 border border-[#9195A4]
-                                                    rounded-l-2xl border-r-0
-                                                    p-3 min-w-0">
-                                            @if ($sandbox->twibbon)
-                                                <a href="{{ url('/files/' . basename($sandbox->twibbon)) }}"
-                                                    target="_blank"
-                                                    class="flex items-center justify-center
-                                                        px-5 text-lg text-white bg-blue-600
-                                                        border border-[#9195A4]
-                                                        border-l-0 rounded-none
-                                                        -ml-px hover:opacity-90">
-                                                    Preview
-                                                </a>
-                                                <button type="submit"
-                                                    class="px-5 text-lg text-white bg-amber-400
-                                                        border border-[#9195A4]
-                                                        border-l-0 rounded-r-2xl
-                                                        -ml-px hover:opacity-90
-                                                        disabled:opacity-50 disabled:cursor-not-allowed">
-                                                    Ubah
-                                                </button>
-                                            @else
-                                                <button type="submit"
-                                                    class="px-5 text-lg text-white bg-green-600
-                                                        border border-[#9195A4]
-                                                        border-l-0 rounded-r-2xl
-                                                        -ml-px hover:opacity-90
-                                                        disabled:opacity-50 disabled:cursor-not-allowed">
-                                                    Simpan
-                                                </button>
-                                            @endif
-                                        </div>
-                                    </div>
-                                </form>
-                                <form action="{{ route('admin.sandbox.upload.follow_story', $sandbox->id) }}"
-                                    method="POST" enctype="multipart/form-data">
-                                    @csrf
-                                    <div class="flex flex-col font-jersey justify-center">
-                                        <div class="mb-2 flex items-center justify-between gap-2">
-                                            <label class="text-lg">Bukti Follow & Upload Story *</label>
-                                        </div>
-
-                                        <div class="flex w-full">
-                                            <input type="file" name="file" accept=".pdf" required
-                                                class="flex-1 border border-[#9195A4]
-                                                    rounded-l-2xl border-r-0
-                                                    p-3 min-w-0">
-                                            @if ($sandbox->follow_story)
-                                                <a href="{{ url('/files/' . basename($sandbox->follow_story)) }}"
-                                                    target="_blank"
-                                                    class="flex items-center justify-center
-                                                        px-5 text-lg text-white bg-blue-600
-                                                        border border-[#9195A4]
-                                                        border-l-0 rounded-none
-                                                        -ml-px hover:opacity-90">
-                                                    Preview
-                                                </a>
-                                                <button type="submit"
-                                                    class="px-5 text-lg text-white bg-amber-400
-                                                        border border-[#9195A4]
-                                                        border-l-0 rounded-r-2xl
-                                                        -ml-px hover:opacity-90
-                                                        disabled:opacity-50 disabled:cursor-not-allowed">
-                                                    Ubah
-                                                </button>
-                                            @else
-                                                <button type="submit"
-                                                    class="px-5 text-lg text-white bg-green-600
-                                                        border border-[#9195A4]
-                                                        border-l-0 rounded-r-2xl
-                                                        -ml-px hover:opacity-90
-                                                        disabled:opacity-50 disabled:cursor-not-allowed">
-                                                    Simpan
-                                                </button>
-                                            @endif
-                                        </div>
-                                    </div>
-                                </form>
+                            <div class="min-w-full p-4 rounded-lg bg-blue-50 border border-l-8 border-blue-500 shadow">
+                                <p class="text-[#1B211A] text-sm">
+                                    Sandbox gratis dan tidak memerlukan unggahan berkas (kartu pelajar, bukti pembayaran, twibbon, atau follow/story).
+                                </p>
                             </div>
                         </div>
                     </div>

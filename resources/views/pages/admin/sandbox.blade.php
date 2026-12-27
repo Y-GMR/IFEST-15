@@ -179,11 +179,8 @@
                     <tr class="font-jersey text-lg">
                         <th class="p-3 font-medium text-left">#</th>
                         <th class="p-3 font-medium text-left">Nama</th>
-                        <th class="p-3 font-medium text-left">Institusi</th>
-                        <th class="p-3 font-medium text-left">KTM</th>
-                        <th class="p-3 font-medium text-left">Payment</th>
-                        <th class="p-3 font-medium text-left">Twibbon</th>
-                        <th class="p-3 font-medium text-left">Follow & Story</th>
+                        <th class="p-3 font-medium text-left">Asal Sekolah</th>
+                        <th class="p-3 font-medium text-left">Kelas</th>
                         <th class="p-3 font-medium text-left">Status</th>
                         <th class="p-3 font-medium text-left">Presensi</th>
                     </tr>
@@ -205,61 +202,7 @@
                                     'font-jersey inline-block px-3 py-1 rounded-lg border border-l-4 transition';
                             @endphp
 
-                            {{-- KTM --}}
-                            <td class="p-3">
-                                @if ($sandbox->ktm)
-                                    <a href="{{ url('/files/' . basename($sandbox->ktm)) }}" target="_blank"
-                                        class="{{ $fileClass }} bg-blue-100 text-blue-800 border-blue-500 hover:bg-blue-200">
-                                        Preview
-                                    </a>
-                                @else
-                                    <span class="{{ $fileClass }} bg-red-100 text-red-600 border-red-500">
-                                        Empty
-                                    </span>
-                                @endif
-                            </td>
-
-                            {{-- Payment --}}
-                            <td class="p-3">
-                                @if ($sandbox->payment)
-                                    <a href="{{ url('/files/' . basename($sandbox->payment)) }}" target="_blank"
-                                        class="{{ $fileClass }} bg-blue-100 text-blue-800 border-blue-500 hover:bg-blue-200">
-                                        Preview
-                                    </a>
-                                @else
-                                    <span class="{{ $fileClass }} bg-red-100 text-red-600 border-red-500">
-                                        Empty
-                                    </span>
-                                @endif
-                            </td>
-
-                            {{-- Twibbon --}}
-                            <td class="p-3">
-                                @if ($sandbox->twibbon)
-                                    <a href="{{ url('/files/' . basename($sandbox->twibbon)) }}" target="_blank"
-                                        class="{{ $fileClass }} bg-blue-100 text-blue-800 border-blue-500 hover:bg-blue-200">
-                                        Preview
-                                    </a>
-                                @else
-                                    <span class="{{ $fileClass }} bg-red-100 text-red-600 border-red-500">
-                                        Empty
-                                    </span>
-                                @endif
-                            </td>
-
-                            {{-- Follow Story --}}
-                            <td class="p-3">
-                                @if ($sandbox->follow_story)
-                                    <a href="{{ url('/files/' . basename($sandbox->follow_story)) }}" target="_blank"
-                                        class="{{ $fileClass }} bg-blue-100 text-blue-800 border-blue-500 hover:bg-blue-200">
-                                        Preview
-                                    </a>
-                                @else
-                                    <span class="{{ $fileClass }} bg-red-100 text-red-600 border-red-500">
-                                        Empty
-                                    </span>
-                                @endif
-                            </td>
+                            <td class="p-3">{{ $sandbox->grade ?? '-' }}</td>
 
                             {{-- Status --}}
                             <td id="sandbox-{{ $sandbox->id }}" class="p-3">
@@ -407,7 +350,7 @@
                         </form>
                     @empty
                         <tr>
-                            <td colspan="9" class="p-3 text-lg text-center text-gray-500 font-jersey">
+                            <td colspan="10" class="p-3 text-lg text-center text-gray-500 font-jersey">
                                 Belum ada yang mendaftar
                             </td>
                         </tr>

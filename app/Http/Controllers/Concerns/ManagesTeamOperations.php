@@ -4,7 +4,9 @@ namespace App\Http\Controllers\Concerns;
 
 use App\Models\Member;
 use App\Models\Team;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 
 trait ManagesTeamOperations
 {
@@ -19,9 +21,20 @@ trait ManagesTeamOperations
         ];
     }
 
-    protected function maxMembersFor(string $competition): int
+    protected function appendTeamMember(Team $team, array $data): RedirectResponse
     {
-        return $competition === 'ctf' ? 2 : 3;
+        // Serialisasi penambahan oleh peserta dan admin agar kuota tidak terlampaui.
+        return DB::transaction(function () use ($team, $data) {
+            $team = Team::lockForUpdate()->findOrFail($team->id);
+            $limit = $team->competition === 'ctf' ? Team::CTF_SIZE : 3;
+            if ($team->members()->count() >= $limit) {
+                return back()->withErrors(['error' => 'Jumlah anggota tim sudah penuh']);
+            }
+
+            $team->members()->create(array_intersect_key($data, $this->memberRules()));
+
+            return back()->with('success', 'Anggota berhasil ditambahkan!');
+        });
     }
 
     protected function isTeamLeader(Member $member): bool
@@ -64,13 +77,11 @@ trait ManagesTeamOperations
         string $competition,
         string $category
     ): void {
-        $maxSize = $category === 'link_proj' ? 25600 : 2048;
-
         $path = $this->storeValidatedFile(
             $request,
             "docs/{$competition}/{$category}",
             disk: 'local',
-            maxKb: $maxSize,
+            maxKb: 2048,
             mimes: 'pdf',
             oldPath: $team->$category
         );

@@ -5,7 +5,6 @@ namespace App\Http\Controllers;
 use App\Models\Announcement;
 use App\Models\Team;
 use App\Models\User;
-use App\Models\Sandbox;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
@@ -24,10 +23,6 @@ class AccountController extends Controller
         'docs/wdc/follow_story_twibbon',
         'docs/wdc/payment',
         'docs/wdc/ktm',
-        'docs/sandbox/follow_story',
-        'docs/sandbox/twibbon',
-        'docs/sandbox/ktm',
-        'docs/sandbox/payment',
     ];
 
     public function dashboard(Request $request)
@@ -88,21 +83,9 @@ class AccountController extends Controller
 
     private function userOwnsDocument(int $userId, string $path): bool
     {
-        $ownsTeamDoc = Team::where('user_id', $userId)
+        return Team::where('user_id', $userId)
             ->where(function ($query) use ($path) {
                 foreach (['ktm', 'student_card', 'payment', 'approval_letter', 'follow_story_twibbon', 'link_proj'] as $col) {
-                    $query->orWhere($col, $path);
-                }
-            })
-            ->exists();
-
-        if ($ownsTeamDoc) {
-            return true;
-        }
-
-        return Sandbox::where('user_id', $userId)
-            ->where(function ($query) use ($path) {
-                foreach (['ktm', 'payment', 'twibbon', 'follow_story'] as $col) {
                     $query->orWhere($col, $path);
                 }
             })

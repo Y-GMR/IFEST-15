@@ -1,5 +1,6 @@
 <?php
 
+// TODO-JADWAL: sesuaikan periode pendaftaran dan tahapan sebelum membuka acara.
 return [
     'sandbox' => [
         'start' => \Carbon\Carbon::create(2026, 1, 1, 0, 0, 0, 'Asia/Jakarta'),
@@ -58,28 +59,28 @@ return [
         'end'   => \Carbon\Carbon::create(2026, 10, 4, 23, 59, 59, 'Asia/Jakarta'),
         'timeline' => [
             [
-                'title' => 'Pendaftaran dan Pengumpulan Karya',
-                'desc'  => 'Peserta mendaftar dan mengirim karya.',
+                'title' => 'Pendaftaran Tim',
+                'desc'  => 'Ketua mendaftarkan tim berisi 1–3 orang.',
                 'end_date' => \Carbon\Carbon::create(2026, 3, 4, 23, 59, 59, 'Asia/Jakarta'),
             ],
             [
-                'title' => 'Seleksi & Penilaian',
-                'desc'  => 'Juri menilai karya peserta.',
+                'title' => 'Verifikasi Tim',
+                'desc'  => 'Panitia memeriksa berkas pendaftaran.',
                 'end_date' => \Carbon\Carbon::create(2026, 3, 13, 23, 59, 59, 'Asia/Jakarta'),
             ],
             [
-                'title' => 'Pengumuman Finalis',
-                'desc'  => 'Finalis diumumkan secara online melalui Instagram @ifest_uajy.',
+                'title' => 'Informasi Akses',
+                'desc'  => 'Cek pengumuman akses platform JCS.',
                 'end_date' => \Carbon\Carbon::create(2026, 3, 15, 12, 0, 0, 'Asia/Jakarta'),
             ],
             [
                 'title' => 'Technical Meeting',
-                'desc'  => 'Technical meeting finalis via Teams.',
+                'desc'  => 'Peserta mengikuti arahan teknis JCS.',
                 'end_date' => \Carbon\Carbon::create(2026, 3, 15, 19, 0, 0, 'Asia/Jakarta'),
             ],
             [
-                'title' => 'Pameran Produk',
-                'desc'  => 'Finalis menampilkan dan memamerkan produk/karya mereka.',
+                'title' => 'Kompetisi CTF',
+                'desc'  => 'Kerjakan soal dan kirim jawaban di platform JCS.',
                 'end_date' => \Carbon\Carbon::create(2026, 3, 27, 17, 0, 0, 'Asia/Jakarta'),
             ],
         ],
