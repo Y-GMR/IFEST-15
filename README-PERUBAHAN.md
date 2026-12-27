@@ -4,7 +4,7 @@
 
 - Formulir pendaftaran dan edit menampilkan nama lengkap dari akun, tanggal lahir, nomor telepon, asal sekolah, kelas (10, 11, atau 12), dan gender. Nama diubah melalui akun.
 - `institution` tetap menyimpan nama sekolah. Kolom baru `sandboxes.grade` wajib diisi saat mendaftar atau menyimpan perubahan. Data lama boleh kosong sampai diperbarui.
-- Admin dan ekspor Excel menampilkan kelas. Label KTM Sandbox menjadi Kartu Pelajar; berkas lama tidak dipindahkan.
+- Admin dan ekspor Excel menampilkan kelas. Sandbox gratis dan tidak lagi memerlukan unggahan berkas (`ktm`, `payment`, `twibbon`, `follow_story` dihapus lewat migrasi `2026_12_27_000000_drop_uploads_from_sandboxes.php`).
 
 ## CTF dan JCS
 

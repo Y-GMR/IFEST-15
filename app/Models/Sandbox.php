@@ -18,17 +18,13 @@ class Sandbox extends Model
     ];
 
     protected $attributes = [
-        'status_note' => 'Terima kasih telah mendaftar. Silakan cek pengumuman secara berkala dan jangan lupa mengisi berkas pendaftaran.',
+        'status_note' => 'Terima kasih telah mendaftar. Silakan cek pengumuman secara berkala.',
     ];
 
     protected $fillable = [
         'user_id',
         'grade',
         'institution',
-        'payment',
-        'twibbon',
-        'ktm',
-        'follow_story',
         'phone',
         'gender',
         'birth_date',

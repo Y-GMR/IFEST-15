@@ -2,15 +2,12 @@
 
 namespace App\Http\Controllers;
 
-use App\Http\Controllers\Concerns\HandlesUploads;
 use App\Models\Sandbox;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
 class SandboxController extends Controller
 {
-    use HandlesUploads;
-
     public function store(Request $request)
     {
         $now = now();
@@ -53,48 +50,5 @@ class SandboxController extends Controller
         $registeredSandbox->update($data);
 
         return back()->with('success', 'Informasi pribadi berhasil diperbarui.');
-    }
-
-    protected function upload(Request $request, string $category, string $msg)
-    {
-        if (now()->gt(config('events.sandbox.end'))) {
-            return back()->withErrors(['error' => 'Pendaftaran sandbox sudah ditutup.']);
-        }
-
-        $sandbox = Sandbox::where('user_id', Auth::id())->firstOrFail();
-
-        $path = $this->storeValidatedFile(
-            $request,
-            "docs/sandbox/{$category}",
-            disk: 'local',
-            maxKb: 2048,
-            mimes: 'pdf',
-            oldPath: $sandbox->$category
-        );
-
-        $sandbox->$category = $path;
-        $sandbox->save();
-
-        return back()->with('success', "$msg berhasil diupload.");
-    }
-
-    public function uploadKtm(Request $request)
-    {
-        return $this->upload($request, 'ktm', 'Kartu Pelajar');
-    }
-
-    public function uploadPayment(Request $request)
-    {
-        return $this->upload($request, 'payment', 'Bukti Pembayaran');
-    }
-
-    public function uploadTwibbon(Request $request)
-    {
-        return $this->upload($request, 'twibbon', 'Bukti Upload Twibbon');
-    }
-
-    public function uploadFollowStory(Request $request)
-    {
-        return $this->upload($request, 'follow_story', 'Bukti Follow dan Upload Story');
     }
 }

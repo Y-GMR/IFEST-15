@@ -111,13 +111,6 @@ class AdminController extends Controller
             return back()->with('error', 'Sandbox tidak ditemukan');
         }
 
-        $this->deleteStoredFiles([
-            $sandbox->ktm,
-            $sandbox->payment,
-            $sandbox->twibbon,
-            $sandbox->follow_story,
-        ]);
-
         $sandbox->delete();
 
         return back()->with('success', 'Sandbox berhasil dihapus');
@@ -128,45 +121,6 @@ class AdminController extends Controller
         $sandbox = Sandbox::findOrFail($sandbox_id);
 
         return view('pages.admin.sandbox-edit', compact('sandbox'));
-    }
-
-    protected function upload(Request $request, string $category, string $msg, int $sandbox_id)
-    {
-        $sandbox = Sandbox::findOrFail($sandbox_id);
-
-        $path = $this->storeValidatedFile(
-            $request,
-            "docs/sandbox/{$category}",
-            disk: 'local',
-            maxKb: 2048,
-            mimes: 'pdf',
-            oldPath: $sandbox->$category
-        );
-
-        $sandbox->$category = $path;
-        $sandbox->save();
-
-        return back()->with('success', "$msg berhasil diupload.");
-    }
-
-    public function uploadKtm(Request $request, int $sandbox_id)
-    {
-        return $this->upload($request, 'ktm', 'Kartu Pelajar', $sandbox_id);
-    }
-
-    public function uploadPayment(Request $request, int $sandbox_id)
-    {
-        return $this->upload($request, 'payment', 'Bukti Pembayaran', $sandbox_id);
-    }
-
-    public function uploadTwibbon(Request $request, int $sandbox_id)
-    {
-        return $this->upload($request, 'twibbon', 'Bukti Upload Twibbon', $sandbox_id);
-    }
-
-    public function uploadFollowStory(Request $request, int $sandbox_id)
-    {
-        return $this->upload($request, 'follow_story', 'Bukti Follow dan Upload Story', $sandbox_id);
     }
 
     public function updatePersonal(Request $request, int $sandbox_id)

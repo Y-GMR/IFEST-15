@@ -11,7 +11,7 @@ class AnnouncementController extends Controller
     {
         $data = $request->validate([
             'content' => 'required|string',
-            'type' => 'required|string'
+            'type' => 'required|in:wdc,ctf,sandbox',
         ]);
 
         Announcement::create($data);

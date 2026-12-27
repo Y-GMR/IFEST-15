@@ -53,10 +53,6 @@ Route::middleware(['auth', 'admin'])->group(function () {
 
     Route::get('/admin/sandbox/edit/{sandbox_id}', [AdminController::class, 'sandbox_edit_index'])->name('admin.sandbox.edit.index');
     Route::patch('/admin/sandbox/{sandbox_id}', [AdminController::class, 'updatePersonal'])->name('admin.sandbox.updatePersonal');
-    Route::post('/admin/upload/sandbox/ktm/{sandbox_id}', [AdminController::class, 'uploadKtm'])->name('admin.sandbox.upload.ktm');
-    Route::post('/admin/upload/sandbox/payment/{sandbox_id}', [AdminController::class, 'uploadPayment'])->name('admin.sandbox.upload.payment');
-    Route::post('/admin/upload/sandbox/twibbon/{sandbox_id}', [AdminController::class, 'uploadTwibbon'])->name('admin.sandbox.upload.twibbon');
-    Route::post('/admin/upload/sandbox/follow-story/{sandbox_id}', [AdminController::class, 'uploadFollowStory'])->name('admin.sandbox.upload.follow_story');
     Route::get('/admin/sandbox/export', [AdminController::class, 'exportSandboxExcel'])->name('admin.sandbox.export');
 
     Route::get('/admin/wdc', [AdminController::class, 'wdc'])->name('admin.wdc');
@@ -118,11 +114,6 @@ Route::middleware('auth')->group(function () {
 
     Route::post('/sandbox', [SandboxController::class, 'store'])->name('sandbox.store');
     Route::patch('/sandbox', [SandboxController::class, 'updatePersonal'])->name('sandbox.updatePersonal');
-
-    Route::post('/upload/sandbox/ktm', [SandboxController::class, 'uploadKtm'])->name('sandbox.upload.ktm');
-    Route::post('/upload/sandbox/payment', [SandboxController::class, 'uploadPayment'])->name('sandbox.upload.payment');
-    Route::post('/upload/sandbox/twibbon', [SandboxController::class, 'uploadTwibbon'])->name('sandbox.upload.twibbon');
-    Route::post('/upload/sandbox/follow-story', [SandboxController::class, 'uploadFollowStory'])->name('sandbox.upload.follow_story');
 
     Route::post('/upload/wdc/ktm', [TeamController::class, 'uploadKtmWdc'])->name('wdc.upload.ktm');
     Route::post('/upload/wdc/payment', [TeamController::class, 'uploadPaymentWdc'])->name('wdc.upload.payment');

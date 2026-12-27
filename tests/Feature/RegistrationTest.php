@@ -15,15 +15,28 @@ test('sandbox requires a high school grade on registration and edit', function (
     $data = ['institution' => 'SMA Contoh', 'phone' => '0812345678', 'gender' => 'pria', 'birth_date' => '2009-03-10'];
     $this->actingAs($user)->post('/sandbox', $data)->assertSessionHasErrors('grade');
     $this->post('/sandbox', $data + ['grade' => 10])->assertSessionHasNoErrors();
-    $this->get('/dashboard')->assertOk()->assertSee('Asal Sekolah')->assertSee('Kartu Pelajar');
+    $this->get('/dashboard')->assertOk()
+        ->assertSee('Asal Sekolah')
+        ->assertDontSee('sandbox/upload')
+        ->assertDontSee('Bukti Upload Twibbon')
+        ->assertDontSee('Bukti Follow & Upload Story', false);
     $this->patch('/sandbox', $data + ['grade' => 9])->assertSessionHasErrors('grade');
     $this->patch('/sandbox', $data + ['grade' => 11])->assertSessionHasNoErrors();
     $entry = Sandbox::sole();
     expect($entry->grade)->toBe(11);
+    foreach (['/upload/sandbox/ktm', '/upload/sandbox/payment', '/upload/sandbox/twibbon', '/upload/sandbox/follow-story'] as $removed) {
+        $this->post($removed)->assertNotFound();
+    }
     $admin = User::factory()->create(['role' => User::ROLE_ADMIN]);
-    $this->actingAs($admin)->get(route('admin.sandbox.edit.index', $entry))->assertOk()->assertSee('Kelas');
+    $this->actingAs($admin)->get(route('admin.sandbox.edit.index', $entry))->assertOk()
+        ->assertSee('Kelas')
+        ->assertDontSee('admin/upload/sandbox');
+    $this->get(route('admin.sandbox'))->assertOk()
+        ->assertDontSee('Kartu Pelajar')
+        ->assertDontSee('Twibbon');
     $this->patch(route('admin.sandbox.updatePersonal', $entry), $data + ['grade' => 12])->assertSessionHasNoErrors();
     expect($entry->refresh()->grade)->toBe(12);
+    expect((new \App\Exports\SandboxesExport)->headings())->not->toContain('Kartu Pelajar', 'Pembayaran', 'Twibbon', 'Follow & Upload Story');
 });
 
 test('CTF counts the leader and two members and rejects a fourth person', function () {
